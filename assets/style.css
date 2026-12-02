@@ -1453,7 +1453,8 @@ html[dir=rtl] :is(body.fc-page,body.tc-page) main .fc-ask{font-family:"Tajawal",
   .hero.case-hero h1,.hero.case-hero h1.long{font-size:clamp(30px,8.4vw,44px)}
 }
 .h-work{margin-top:34px;max-width:520px}
-.h-work .h-work-t{margin:0 0 12px}
+.h-work .h-work-t{display:inline-block;margin:0 0 12px;color:var(--gold);font-weight:600;font-size:13px;letter-spacing:1px;text-transform:uppercase}
+html[lang=ar] .h-work .h-work-t{letter-spacing:0;font-size:14px}
 .h-work>div{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .h-work>div a{position:relative;display:block;overflow:hidden;aspect-ratio:4/5;background:#111}
 .h-work>div img{width:100%;height:100%;object-fit:cover;transition:transform .5s}

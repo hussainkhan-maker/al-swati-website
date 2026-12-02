@@ -256,8 +256,8 @@
 })();
 // project photos: tap or click a photo to see it whole and large; arrows, swipe or the keyboard move between them
 (function(){
-  var pics=[].slice.call(document.querySelectorAll('.area-gallery img,.case-hero>img'));if(!pics.length)return;
-  var seen={};pics=pics.filter(function(i){var k=i.getAttribute('src');if(seen[k])return false;seen[k]=1;return true});
+  var all=[].slice.call(document.querySelectorAll('.area-gallery img,.case-hero>img'));if(!all.length)return;
+  var pics=[],idx={};all.forEach(function(i){var k=i.getAttribute('src');if(!(k in idx)){idx[k]=pics.length;pics.push(i)}}); // the cover is also the gallery's first photo: one entry
   var ar=document.documentElement.lang==='ar',box=null,at=0,last=null,x0=null;
   function cap(i){var f=i.closest('figure'),c=f&&f.querySelector('figcaption');return c?c.textContent:(i.alt||'')}
   function show(k){at=(k+pics.length)%pics.length;var i=pics[at];box.querySelector('img').src=i.currentSrc||i.src;box.querySelector('img').alt=i.alt||'';box.querySelector('p').textContent=cap(i)}
@@ -268,6 +268,6 @@
     box.addEventListener('click',function(e){var t=e.target;if(t.classList.contains('pv'))show(at-1);else if(t.classList.contains('nx'))show(at+1);else if(t.tagName!=='IMG')close()});
     box.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
     box.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>50)show(at+(dx<0?1:-1))},{passive:true})}
-  pics.forEach(function(i,k){i.setAttribute('tabindex','0');i.setAttribute('role','button');i.addEventListener('click',function(){open(k)});i.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open(k)}})});
+  all.forEach(function(i){var k=idx[i.getAttribute('src')];i.setAttribute('tabindex','0');i.setAttribute('role','button');i.addEventListener('click',function(){open(k)});i.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open(k)}})});
   document.addEventListener('keydown',function(e){if(!box)return;if(e.key==='Escape')close();else if(e.key==='ArrowRight')show(at+1);else if(e.key==='ArrowLeft')show(at-1)});
 })();
