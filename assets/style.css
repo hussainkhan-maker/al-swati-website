@@ -1434,3 +1434,45 @@ html[dir=rtl] :is(body.fc-page,body.tc-page) main .fc-ask{font-family:"Tajawal",
 @media (max-width:640px){.fc-cmp,.fc-cmp.fc-cmp3{grid-template-columns:repeat(2,minmax(0,1fr))}.fc-cmp figure{border-top:1px solid #3d3d3d}.fc-cmp figure:nth-child(-n+2){border-top:0}.fc-cmp figure:nth-child(odd){border-inline-start:0}.fc-cmp figure:nth-child(even){border-inline-start:1px solid #3d3d3d}}
 
 .vshort{margin:34px auto 0;max-width:320px;text-align:center}.vshort-f{position:relative;aspect-ratio:9/16;background:#111;border:1px solid rgba(201,167,74,.5)}.vshort-f iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.vshort figcaption{margin-top:10px;font-size:14px;color:var(--muted)}.post .vshort{margin:28px auto}
+
+/* ── 2 Dec 2026 ── project photos are shown whole; a project page shows its cover photo beside the title (laptop) or under
+   it (phone) instead of behind a dark layer; the home page shows recent work on its first screen; social links in the footer */
+.nw{white-space:nowrap}
+.area-gallery{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.area-gallery img{aspect-ratio:3/4;object-fit:contain;background:#141414;cursor:zoom-in}
+.hero.case-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.74fr);align-items:center;min-height:0;padding:124px 0 64px;background:var(--bg2)}
+.hero.case-hero:before{display:none}
+.hero.case-hero>img{position:static;grid-column:2;grid-row:1;width:auto;height:auto;max-width:calc(100% - 48px);max-height:74vh;object-fit:contain;justify-self:center;cursor:zoom-in;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.hero.case-hero .wrap{grid-column:1;grid-row:1}
+.hero.case-hero .inner{padding-inline-start:0;max-width:680px}
+.hero.case-hero h1{font-size:clamp(38px,3.9vw,62px);line-height:1}
+.hero.case-hero h1.long{font-size:clamp(32px,3.2vw,50px)}
+@media (max-width:900px){
+  .hero.case-hero{grid-template-columns:1fr;padding:108px 0 0}
+  .hero.case-hero>img{grid-column:1;grid-row:2;width:100%;max-width:100%;max-height:none;margin-top:30px;box-shadow:none}
+  .hero.case-hero h1,.hero.case-hero h1.long{font-size:clamp(30px,8.4vw,44px)}
+}
+.h-work{margin-top:34px;max-width:520px}
+.h-work .h-work-t{margin:0 0 12px}
+.h-work>div{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.h-work>div a{position:relative;display:block;overflow:hidden;aspect-ratio:4/5;background:#111}
+.h-work>div img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.h-work>div a:hover img{transform:scale(1.05)}
+.h-work>div span{position:absolute;inset:auto 0 0 0;padding:20px 8px 7px;font-size:12px;line-height:1.3;color:#fff;background:linear-gradient(0deg,rgba(0,0,0,.8),rgba(0,0,0,0))}
+@media (max-width:900px){.h-work{max-width:none}}
+@media (prefers-reduced-motion:reduce){.h-work>div img{transition:none}}
+.lbx{position:fixed;inset:0;z-index:3000;background:rgba(8,8,8,.95);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:60px 12px 20px}
+.lbx img{max-width:100%;max-height:calc(100vh - 140px);object-fit:contain}
+.lbx p{color:rgba(245,245,245,.82);font-size:14px;margin:14px auto 0;max-width:760px;text-align:center;line-height:1.5}
+.lbx button{position:absolute;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.25);color:#fff;width:46px;height:46px;font-size:24px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0}
+.lbx .x{top:10px;inset-inline-end:10px}
+.lbx .pv{top:50%;left:10px;transform:translateY(-50%)}
+.lbx .nx{top:50%;right:10px;transform:translateY(-50%)}
+.lbx button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.ftr .social{display:flex;gap:10px;margin-top:4px}
+.ftr .social a{width:40px;height:40px;display:grid;place-items:center;border:1px solid rgba(201,167,74,.45);color:var(--gold);transition:background-color .2s,color .2s}
+.ftr .social a:hover,.ftr .social a:focus-visible{background:var(--gold);color:#1a1a1a}
+.ftr .social svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+/* small labels a little larger, easier to read on a phone */
+.form label,.mbar a,.pcard .tag,.est-fields label,.cbox small{font-size:12px}
+.bmeta .cat,.pcard .r3d,.ec-dock small,.fc-tb dt,body.tc-page .tc-spec thead th{font-size:11px}

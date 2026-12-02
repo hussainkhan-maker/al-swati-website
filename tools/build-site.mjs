@@ -104,7 +104,7 @@ export function faqs(src) {
 }
 
 // ───────── one post page, in the site's own look ─────────
-const dateText = (d, ar) => new Intl.DateTimeFormat(ar ? "ar-EG" : "en-US", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Riyadh" }).format(new Date(d));
+const dateText = (d, ar) => new Intl.DateTimeFormat(ar ? "ar-EG-u-nu-latn" : "en-US", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Riyadh" }).format(new Date(d));
 const norm = (t) => { let s = String(t || "").trim().replace(/^https?:\/\/[^/]+/i, "").split(/[?#]/)[0]; if (!s.startsWith("/")) s = "/" + s; if (!/\.[a-z0-9]+$/i.test(s) && !s.endsWith("/")) s += "/"; return s; };
 const pathOf = (post) => (post.target_path ? norm(post.target_path) : post.lang === "ar" ? `/ar/blog/${post.slug.replace(/-ar$/, "")}/` : `/blog/${post.slug}/`);
 const imgOf = (post) => post.image_url || DEFAULT_IMG;
@@ -449,17 +449,21 @@ const CASE_IMG = "images/cases";
 const isCase = (x) => x?.area?.type === "case";
 const BUILD_NAME = { villa: ["Villa", "فيلا"], compound: ["Residential compound", "مجمع سكني"], commercial: ["Commercial building", "مبنى تجاري"], tower: ["Tower", "برج"], villas: ["Villas", "فلل"], government: ["Government building", "مبنى حكومي"] };
 const n0 = (v) => Number(v || 0).toLocaleString("en-US");
-const casePhoto = (x) => {
-  if (!x.area?.photos?.[0]) return "/images/pages/projects/hero.webp";
+const casePhoto = (x) => casePic(x).src;
+function casePic(x) { // the cover photo of a case study, with its size so the page keeps the space while it loads
+  if (!x.area?.photos?.[0]) return { src: "/images/pages/projects/hero.webp", size: null };
   const f = photoFile(x, x.area.photos[0], 0);
-  try { return "/" + f + photoVer(readFileSync(p(f))); } catch { return "/" + f; }
-};
+  try { const b = readFileSync(p(f)); return { src: "/" + f + photoVer(b), size: jpegSize(b) }; } catch { return { src: "/" + f, size: null }; }
+}
+// "C-Channel" never breaks at its hyphen in a title
+const nb = (html) => html.replace(/C-Channel/g, '<span class="nw">C-Channel</span>');
 
 function caseCards(cases, lang) { // cards in the Projects page grid (the page's own filters work on them)
   const ar = lang === "ar";
   return cases.filter((x) => x.lang === lang).map((x) => {
     const a = x.area, stone = ar ? STONE_AR[a.stone] || a.stone : a.stone;
-    return `<a class="pcard" data-c="${esc(a.cat || "residential")}" href="${pathOf(x)}"><img src="${casePhoto(x)}" alt="${esc(a.photos?.[0]?.alt || x.title)}" loading="lazy" decoding="async"><span class="tag">${ar ? "دراسة حالة" : "Case Study"}</span><div class="info"><h3>${esc(x.title)}</h3><div class="meta"><span>⌖ ${esc(placeName(a, ar))}${ar ? "، الرياض" : ", Riyadh"}</span><span>▣ ${esc(a.ongoing ? (ar ? `قيد التنفيذ ${a.year}` : `In progress ${a.year}`) : a.year)}</span></div><div class="work">${esc(stone)}${a.m2 ? ` · ${n0(a.m2)} ${ar ? "م²" : "m²"}` : ""}</div></div></a>`;
+    const pic = casePic(x);
+    return `<a class="pcard" data-c="${esc(a.cat || "residential")}" href="${pathOf(x)}"><img src="${pic.src}" alt="${esc(a.photos?.[0]?.alt || x.title)}"${pic.size ? ` width="${pic.size.w}" height="${pic.size.h}"` : ""} loading="lazy" decoding="async"><span class="tag">${ar ? "دراسة حالة" : "Case Study"}</span><div class="info"><h3>${nb(esc(x.title))}</h3><div class="meta"><span>⌖ ${esc(placeName(a, ar))}${ar ? "، الرياض" : ", Riyadh"}</span><span>▣ ${esc(a.ongoing ? (ar ? `قيد التنفيذ ${a.year}` : `In progress ${a.year}`) : a.year)}</span></div><div class="work">${esc(stone)}${a.m2 ? ` · ${n0(a.m2)} ${ar ? "م²" : "m²"}` : ""}</div></div></a>`;
   }).join("");
 }
 function withCases(html, cases, lang) { // the cards go first in the grid, between <!--erp-cases--> markers
@@ -471,6 +475,55 @@ function withCases(html, cases, lang) { // the cards go first in the grid, betwe
   if (g < 0) return html;
   const at = g + '<div class="pgrid">'.length;
   return html.slice(0, at) + open + inner + close + html.slice(at);
+}
+
+// ───────── the home page: the newest projects, from the ERP ─────────
+// "Selected Projects" shows the three newest finished case studies (from different districts when there are enough), and
+// the first screen a row of small photos of the same three, so a visitor sees real work at once. Only the parts between
+// the <!--erp-home-cases--> and <!--erp-home-work--> markers change; the rest of the home page is hand-made.
+const HOME = { en: "index.html", ar: "ar/index.html" };
+const HOME_IMG = "images/home";
+const CAT_NAME = { commercial: ["Commercial", "تجاري"], residential: ["Residential", "سكني"], government: ["Government", "حكومي"] };
+function homePicks(cases, lang) {
+  const mine = cases.filter((x) => x.lang === lang);
+  const order = [...mine.filter((x) => !x.area.ongoing), ...mine.filter((x) => x.area.ongoing)]; // newest first within each
+  const out = [], seen = new Set();
+  for (const x of order) if (out.length < 3 && !seen.has(x.area.district)) { out.push(x); seen.add(x.area.district); }
+  for (const x of order) if (out.length < 3 && !out.includes(x)) out.push(x);
+  return out;
+}
+async function homeThumb(x) { // a small copy of the cover photo for the first screen (440 px), made once per photo
+  const pic = casePic(x);
+  if (!pic.size) return pic;
+  const ver = (pic.src.split("?v=")[1] || "0"), f = `${HOME_IMG}/${x.area.slug}-${ver}.jpg`;
+  let b = await readFile(p(f)).catch(() => null);
+  if (!b) {
+    try {
+      const py = "import sys,io\nfrom PIL import Image\nim=Image.open(io.BytesIO(sys.stdin.buffer.read())).convert('RGB')\nim.thumbnail((440,560),Image.LANCZOS)\nb=io.BytesIO();im.save(b,'JPEG',quality=80,optimize=True,progressive=True);sys.stdout.buffer.write(b.getvalue())";
+      b = Buffer.from(execFileSync("python3", ["-c", py], { input: await readFile(p(pic.src.slice(1).split("?")[0])), maxBuffer: 64 << 20 }));
+      await mkdir(p(HOME_IMG), { recursive: true }); await writeFile(p(f), b);
+    } catch (e) { console.log("home photo kept large:", e.message); return pic; }
+  }
+  return { src: "/" + f, size: jpegSize(b), file: f };
+}
+function homeCards(picks, lang) {
+  const ar = lang === "ar";
+  return picks.map((x) => {
+    const a = x.area, pic = casePic(x), cat = (CAT_NAME[a.cat] || [a.cat || "", a.cat || ""])[ar ? 1 : 0];
+    return `<a class="pcard h" href="${pathOf(x)}"><img src="${pic.src}" alt="${esc(a.photos?.[0]?.alt || x.title)}"${pic.size ? ` width="${pic.size.w}" height="${pic.size.h}"` : ""} loading="lazy" decoding="async"><div class="info"><div class="cat">${esc(ar ? cat : cat.toUpperCase())}</div><h3>${nb(esc(x.title))}</h3><div class="meta">${esc(placeName(a, ar))}${ar ? "، الرياض" : ", Riyadh"} · ${esc(a.ongoing ? (ar ? `قيد التنفيذ ${a.year}` : `In progress ${a.year}`) : a.year)}</div></div></a>`;
+  }).join("");
+}
+function homeWork(picks, thumbs, lang) {
+  const ar = lang === "ar";
+  return `<div class="h-work"><a class="h-work-t" href="${ar ? "/ar" : ""}/projects/">${ar ? "من أعمالنا الأخيرة" : "Our recent projects"}</a><div>${picks.map((x, i) => `<a href="${pathOf(x)}" title="${esc(x.title)}"><img src="${thumbs[i].src}" alt="${esc(x.area.photos?.[0]?.alt || x.title)}"${thumbs[i].size ? ` width="${thumbs[i].size.w}" height="${thumbs[i].size.h}"` : ""} loading="lazy" decoding="async"><span>${esc(placeName(x.area, ar))}</span></a>`).join("")}</div></div>`;
+}
+async function withHome(html, cases, lang, keep) {
+  const picks = homePicks(cases, lang);
+  if (!picks.length) return html;
+  const thumbs = []; for (const x of picks) { const t = await homeThumb(x); thumbs.push(t); if (t.file) keep.add(t.file); }
+  const put = (h, open, close, inner) => { const a = h.indexOf(open), b = h.indexOf(close); return a >= 0 && b > a ? h.slice(0, a + open.length) + inner + h.slice(b) : h; };
+  html = put(html, "<!--erp-home-cases-->", "<!--/erp-home-cases-->", homeCards(picks, lang));
+  return put(html, "<!--erp-home-work-->", "<!--/erp-home-work-->", homeWork(picks, thumbs, lang));
 }
 
 function caseHead(post, twin, url, photos, business) {
@@ -536,8 +589,8 @@ function caseMain(post, twin, photos, areas, cases) {
     + cases.filter((x) => x.lang === post.lang && pathOf(x) !== url).slice(0, 6).map((x) => tagLink(pathOf(x), x.title)).join("")
     + tagLink(pre + "/stone-cladding-riyadh/", ar ? "تركيب الحجر في الرياض" : "Stone cladding in Riyadh") + tagLink(pre + "/projects/", ar ? "جميع المشاريع" : "All projects");
   return `<main>
-<section class="hero short"><img src="${esc(hero.src)}" alt="${esc(hero.alt)}"${wh(hero)} fetchpriority="high" decoding="async">
-<div class="wrap"><div class="inner"><div class="eyebrow">${ar ? "دراسة حالة" : "Case Study"} · ${esc(place)}${ar ? "، الرياض" : ", Riyadh"}</div><h1>${esc(a.h1 || post.title)}</h1><div class="rule"></div>${post.meta_description ? `<p>${esc(post.meta_description)}</p>` : ""}<div class="btns"><a class="btn btn-gold" href="${pre}/contact/"><span>${ar ? "اطلب مشروعًا مماثلًا" : "Start a Similar Project"}</span><span class="arrow"></span></a><a class="btn btn-line" href="${pre}/projects/"><span>${ar ? "جميع المشاريع" : "All Projects"}</span><span class="chev"></span></a></div></div></div></section>
+<section class="hero short case-hero"><img src="${esc(hero.src)}" alt="${esc(hero.alt)}"${wh(hero)} fetchpriority="high" decoding="async">
+<div class="wrap"><div class="inner"><div class="eyebrow">${ar ? "دراسة حالة" : "Case Study"} · ${esc(place)}${ar ? "، الرياض" : ", Riyadh"}</div><h1${(a.h1 || post.title).length > 58 ? ' class="long"' : ""}>${nb(esc(a.h1 || post.title))}</h1><div class="rule"></div>${post.meta_description ? `<p>${esc(post.meta_description)}</p>` : ""}<div class="btns"><a class="btn btn-gold" href="${pre}/contact/"><span>${ar ? "اطلب مشروعًا مماثلًا" : "Start a Similar Project"}</span><span class="arrow"></span></a><a class="btn btn-line" href="${pre}/projects/"><span>${ar ? "جميع المشاريع" : "All Projects"}</span><span class="chev"></span></a></div></div></div></section>
 <section class="bt"><div class="wrap"><dl class="case-facts">${facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl></div></section>
 <section class="bt"><div class="wrap"><article class="post area-text"${ar ? ' dir="rtl"' : ""}>${twinLink}<div class="body">${md(post.body)}</div></article></div></section>
 ${gallery}
@@ -660,9 +713,62 @@ function withVisits(h) {
   const i = h.lastIndexOf("</body>");
   return i < 0 ? h : h.slice(0, i) + VISITS + h.slice(i);
 }
+// The company's own social accounts: icons in every page's footer (under the contact lines), and in the business data
+// that Google reads (sameAs), so the website, Instagram, YouTube and TikTok are known to be one company.
+const SOCIAL = [
+  ["Instagram", "https://www.instagram.com/alswati.contracting/", '<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor" stroke="none"/>'],
+  ["YouTube", "https://www.youtube.com/@al-swaticontracting", '<rect x="2.5" y="5.5" width="19" height="13" rx="3.5"/><path d="M10 9.3v5.4l4.6-2.7z" fill="currentColor" stroke="none"/>'],
+  ["TikTok", "https://www.tiktok.com/@alswati.contracting", '<path d="M13.5 3.5v11a3.6 3.6 0 1 1-3.6-3.6"/><path d="M13.5 3.5c.4 2.7 2.3 4.5 5 4.7"/>'],
+];
+function withSocial(h) {
+  h = h.replace(/<!--social-->[\s\S]*?<!--\/social-->/g, "");
+  const f = h.indexOf('<footer class="ftr">'), ci = f < 0 ? -1 : h.indexOf('<ul class="ci">', f), end = ci < 0 ? -1 : h.indexOf("</ul>", ci);
+  if (end < 0) return h;
+  const ar = /<html[^>]*lang="ar/.test(h);
+  const icons = SOCIAL.map(([n, u, svg]) => `<a href="${u}" target="_blank" rel="noopener me" aria-label="${n}${ar ? " - شركة السواتي" : " - AL-Swati Contracting"}"><svg viewBox="0 0 24 24" aria-hidden="true">${svg}</svg></a>`).join("");
+  return h.slice(0, end + 5) + `<!--social--><div class="social">${icons}</div><!--/social-->` + h.slice(end + 5);
+}
+function withSameAs(h) {
+  return h.replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g, (m, j) => {
+    if (!j.includes("/#business")) return m;
+    let o; try { o = JSON.parse(j); } catch { return m; }
+    let hit = false;
+    const fix = (x) => { if (x && x["@id"] === SITE + "/#business") { const s = [].concat(x.sameAs || []); for (const [, u] of SOCIAL) if (!s.includes(u)) { s.push(u); hit = true; } x.sameAs = s; } };
+    if (Array.isArray(o)) o.forEach(fix); else { fix(o); (o["@graph"] || []).forEach(fix); }
+    return hit ? `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, "\\u" + "003c")}</script>` : m;
+  });
+}
+// Numbers are always written with Western digits (1 2 3), the Arabic pages too.
+function withLatinDigits(h) {
+  if (!/[٠-٩]/.test(h)) return h;
+  return h.split(/(<script[\s\S]*?<\/script>)/).map((part, i) => (i % 2 ? part : part.replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x660)))).join("");
+}
+// A page in one language only still names its language for Google (hreflang to itself, and as the default).
+function withSelfLang(h) {
+  const he = h.indexOf("</head>");
+  if (he < 0 || /hreflang=/.test(h.slice(0, he)) || /<meta name="robots" content="noindex/.test(h)) return h;
+  const c = h.match(/<link rel="canonical" href="([^"]+)">/);
+  if (!c) return h;
+  const lang = (h.match(/<html[^>]*lang="(ar|en)/) || [])[1] || "en";
+  return h.replace(c[0], `${c[0]}\n<link rel="alternate" hreflang="${lang}" href="${c[1]}">\n<link rel="alternate" hreflang="x-default" href="${c[1]}">`);
+}
+// Google shows about 60 characters of a title: a long one loses the company name at the end rather than its meaning.
+function withShortTitle(h) {
+  return h.replace(/<title>([^<]*)<\/title>/, (m, t) => {
+    if (t.replace(/&amp;/g, "&").length <= 65) return m;
+    return `<title>${t.replace(/\s+[|—–]\s+(AL-Swati( Contracting)?|شركة السواتي( للمقاولات)?)\s*$/, "")}</title>`;
+  });
+}
+// The style sheet and the page script carry a short mark of their content, so a changed design reaches every visitor at
+// once instead of after the browser's cache runs out.
+const ASSET_VER = {};
+function withAssetVer(h) {
+  return h.replace(/(href|src)="\/assets\/(style\.css|main\.js)(\?v=[0-9a-f]+)?"/g, (m, a, f) => (ASSET_VER[f] ? `${a}="/assets/${f}?v=${ASSET_VER[f]}"` : m));
+}
 /** Square icon for Google, JPG share picture for WhatsApp, the cost calculator, Technical Hub and consultants-section links, the visit counter: the same fix for every page, made or hand-written. */
 function fixHtml(h) {
   h = withVisits(withConsult(withTech(withCalc(h))));
+  h = withAssetVer(withShortTitle(withSelfLang(withLatinDigits(withSameAs(withSocial(h))))));
   if (ICONS) h = h.replace(/<link rel="icon" href="\/images\/logo\/horizontal\/dark\.png">/g,
     '<link rel="icon" href="/favicon.ico" sizes="48x48">\n<link rel="icon" type="image/png" sizes="192x192" href="/images/icons/icon-192.png">\n<link rel="apple-touch-icon" href="/apple-touch-icon.png">\n<meta name="theme-color" content="#1a1a1a">');
   if (HAS_SHARE && /<meta property="og:image" content="[^"]+\.webp">/.test(h)) {
@@ -682,6 +788,7 @@ async function fixHead() {
 
 // ───────── run ─────────
 HAS_SHARE = await exists(SHARE_JPG.slice(1));
+for (const f of ["style.css", "main.js"]) { const b = await readFile(p("assets", f)).catch(() => null); if (b) ASSET_VER[f] = createHash("sha1").update(b).digest("hex").slice(0, 8); }
 ICONS = (await exists("favicon.ico")) && (await exists("images/icons/icon-192.png")) && (await exists("apple-touch-icon.png"));
 const all = (await posts(process.argv[3])).filter((x) => x.slug && x.title && x.body && x.published_at);
 const src = async (file) => readFile(p((await exists(`${ORIG}/${file}`)) ? `${ORIG}/${file}` : file), "utf8"); // the hand-made version, even when an upgrade replaced it
@@ -742,6 +849,14 @@ for (const [lang, file] of Object.entries(CASE_TPL)) {
   const before = await readFile(p(file), "utf8"), next = withCases(before, cases.filter((x) => made.includes(pathOf(x).slice(1) + "index.html")), lang);
   if (next !== before) { await writeFile(p(file), next); changed.push(abs("/" + file.replace(/index\.html$/, ""))); }
 }
+// the home page shows the newest case studies (only the parts between the markers change)
+const homeKeep = new Set();
+for (const [lang, file] of Object.entries(HOME)) {
+  if (!(await exists(file))) continue;
+  const before = await readFile(p(file), "utf8"), next = await withHome(before, cases.filter((x) => made.includes(pathOf(x).slice(1) + "index.html")), lang, homeKeep);
+  if (next !== before) { await writeFile(p(file), next); changed.push(abs("/" + file.replace(/index\.html$/, ""))); }
+}
+if (homeKeep.size) for (const f of await readdir(p(HOME_IMG)).catch(() => [])) if (!homeKeep.has(`${HOME_IMG}/${f}`)) await rm(p(HOME_IMG, f), { force: true });
 // photos of district pages and case studies that are no longer published
 const usedImgs = new Set([...areas, ...cases].flatMap((x) => (x.area.photos || []).map((ph, i) => photoFile(x, ph, i))));
 for (const root of [AREA_IMG, CASE_IMG]) for (const dir of await readdir(p(root)).catch(() => [])) {
