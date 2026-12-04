@@ -600,8 +600,9 @@ ${gallery}
 
 // ───────── lists and sitemap ─────────
 // Blog cards show a small JPEG of each post's picture (the originals are up to 6 MB PNGs), made once per picture and kept in
-// images/blog/. A picture that cannot be fetched (moved or deleted) shows the site's own photo instead of a broken box.
-const BLOG_IMG = "images/blog", blogKeep = new Set();
+// images/blog/cards/ (a folder of their own: the build removes the ones no card uses, and never touches anything else).
+// A picture that cannot be fetched (moved or deleted) shows the site's own photo instead of a broken box.
+const BLOG_IMG = "images/blog/cards", blogKeep = new Set();
 async function blogThumb(post) {
   const src = imgOf(post), f = `${BLOG_IMG}/${post.slug}-${hash8(src)}.jpg`;
   let b = await readFile(p(f)).catch(() => null);
