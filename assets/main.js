@@ -132,12 +132,13 @@
     // WhatsApp: the message starts written, with the page and a short reference code; the ERP keeps the code with the tap,
     // so the owner sees which page the chat came from
     var code='';
-    if(k==='whatsapp')try{
+    if(k==='whatsapp'&&/966511826313/.test(h))try{ // our own number only (not the share buttons)
       var base=a.getAttribute('data-wa')||h;a.setAttribute('data-wa',base);
       code='W'+('000'+(Date.now()%1679616).toString(36)).slice(-4).toUpperCase()+Math.floor(Math.random()*36).toString(36).toUpperCase();
       var u=new URL(base,location.href),pg=(document.title||'').split(/\s[|\u2013\u2014-]\s/)[0].slice(0,60);
       var t=u.searchParams.get('text')||(ar?'السلام عليكم، أرغب في الاستفسار عن تركيب الحجر لمشروعي.':'Hello, I would like to ask about stone cladding for my project.');
-      u.searchParams.set('text',t+'\n\n'+(ar?'(رقم المرجع ':'(Ref ')+code+' - '+pg+')');a.href=u.toString();
+      u.searchParams.delete('text');var q=u.searchParams.toString();
+      a.href=u.origin+u.pathname+'?'+(q?q+'&':'')+'text='+encodeURIComponent(t+'\n\n'+(ar?'(رقم المرجع ':'(Ref ')+code+' - '+pg+')');
     }catch(x){code=''}
     if(k)try{erp({action:'event',kind:k,code:code,page:location.pathname,lang:ar?'ar':'en',ref:document.referrer,utm:utm})}catch(x){}
   });
