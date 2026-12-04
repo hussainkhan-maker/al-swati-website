@@ -129,7 +129,17 @@
     var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href');
     var k=/wa\.me|whatsapp/.test(h)?'whatsapp':/^tel:/.test(h)?'call':/^mailto:/.test(h)?'email':null;
     if(k==='whatsapp'&&!a.target){a.target='_blank';a.rel='noopener'} // WhatsApp opens in a new tab: the page stays open and the count always gets through
-    if(k)try{erp({action:'event',kind:k,page:location.pathname,lang:ar?'ar':'en',ref:document.referrer,utm:utm})}catch(x){}
+    // WhatsApp: the message starts written, with the page and a short reference code; the ERP keeps the code with the tap,
+    // so the owner sees which page the chat came from
+    var code='';
+    if(k==='whatsapp')try{
+      var base=a.getAttribute('data-wa')||h;a.setAttribute('data-wa',base);
+      code='W'+(Date.now()%1679616).toString(36).toUpperCase()+Math.floor(Math.random()*36).toString(36).toUpperCase();
+      var u=new URL(base,location.href),pg=(document.title||'').split(/\s[|\u2013\u2014-]\s/)[0].slice(0,60);
+      var t=u.searchParams.get('text')||(ar?'السلام عليكم، أرغب في الاستفسار عن تركيب الحجر لمشروعي.':'Hello, I would like to ask about stone cladding for my project.');
+      u.searchParams.set('text',t+'\n\n'+(ar?'(رقم المرجع ':'(Ref ')+code+' - '+pg+')');a.href=u.toString();
+    }catch(x){code=''}
+    if(k)try{erp({action:'event',kind:k,code:code,page:location.pathname,lang:ar?'ar':'en',ref:document.referrer,utm:utm})}catch(x){}
   });
   // share
   document.querySelectorAll('[data-copy]').forEach(function(x){x.addEventListener('click',function(){
