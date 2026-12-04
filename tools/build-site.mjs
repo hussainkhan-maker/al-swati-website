@@ -741,13 +741,15 @@ const SOCIAL = [
   ["Instagram", "https://www.instagram.com/alswati.contracting/", '<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor" stroke="none"/>'],
   ["YouTube", "https://www.youtube.com/@al-swaticontracting", '<rect x="2.5" y="5.5" width="19" height="13" rx="3.5"/><path d="M10 9.3v5.4l4.6-2.7z" fill="currentColor" stroke="none"/>'],
   ["TikTok", "https://www.tiktok.com/@alswati.contracting", '<path d="M13.5 3.5v11a3.6 3.6 0 1 1-3.6-3.6"/><path d="M13.5 3.5c.4 2.7 2.3 4.5 5 4.7"/>'],
+  // the owner's own profile (the company has no LinkedIn page yet): shown in the footer, but not listed as the company's profile
+  ["LinkedIn", "https://www.linkedin.com/in/hussain-khan-456872452", '<rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8 10.5v6M8 7.4v.2M11.5 16.5v-6M11.5 13.2c0-1.7 1-2.7 2.4-2.7s2.1 1 2.1 2.7v3.3"/>', { en: "Hussain Khan", ar: "حسين خان" }],
 ];
 function withSocial(h) {
   h = h.replace(/<!--social-->[\s\S]*?<!--\/social-->/g, "");
   const f = h.indexOf('<footer class="ftr">'), ci = f < 0 ? -1 : h.indexOf('<ul class="ci">', f), end = ci < 0 ? -1 : h.indexOf("</ul>", ci);
   if (end < 0) return h;
   const ar = /<html[^>]*lang="ar/.test(h);
-  const icons = SOCIAL.map(([n, u, svg]) => `<a href="${u}" target="_blank" rel="noopener me" aria-label="${n}${ar ? " - شركة السواتي" : " - AL-Swati Contracting"}"><svg viewBox="0 0 24 24" aria-hidden="true">${svg}</svg></a>`).join("");
+  const icons = SOCIAL.map(([n, u, svg, who]) => `<a href="${u}" target="_blank" rel="noopener me" aria-label="${n}${who ? " - " + (ar ? who.ar : who.en) : ar ? " - شركة السواتي" : " - AL-Swati Contracting"}"><svg viewBox="0 0 24 24" aria-hidden="true">${svg}</svg></a>`).join("");
   return h.slice(0, end + 5) + `<!--social--><div class="social">${icons}</div><!--/social-->` + h.slice(end + 5);
 }
 function withSameAs(h) {
@@ -755,7 +757,7 @@ function withSameAs(h) {
     if (!j.includes("/#business")) return m;
     let o; try { o = JSON.parse(j); } catch { return m; }
     let hit = false;
-    const fix = (x) => { if (x && x["@id"] === SITE + "/#business") { const s = [].concat(x.sameAs || []); for (const [, u] of SOCIAL) if (!s.includes(u)) { s.push(u); hit = true; } x.sameAs = s; } };
+    const fix = (x) => { if (x && x["@id"] === SITE + "/#business") { const s = [].concat(x.sameAs || []); for (const [, u, , who] of SOCIAL) if (!who && !s.includes(u)) { s.push(u); hit = true; } x.sameAs = s; } };
     if (Array.isArray(o)) o.forEach(fix); else { fix(o); (o["@graph"] || []).forEach(fix); }
     return hit ? `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, "\\u" + "003c")}</script>` : m;
   });
