@@ -1083,6 +1083,8 @@ body.fc-page section[id]{scroll-margin-top:150px}
   .mbar a+a{border-inline-start:1px solid var(--line)}
   .mbar svg{width:20px;height:20px;fill:none;stroke:var(--gold);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
   .mbar .w svg{stroke:#25d366}
+  .mbar a.w.ec-send{background:#1fa855;color:#fff}
+  .mbar a.w.ec-send svg{stroke:#fff}
   body.has-mbar{padding-bottom:calc(57px + env(safe-area-inset-bottom))}
   body.has-mbar .wa{display:none}
   body.ec-docked .mbar{display:none}
