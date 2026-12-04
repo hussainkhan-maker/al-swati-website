@@ -599,9 +599,30 @@ ${gallery}
 }
 
 // ───────── lists and sitemap ─────────
-const card = (post) => {
+// Blog cards show a small JPEG of each post's picture (the originals are up to 6 MB PNGs), made once per picture and kept in
+// images/blog/. A picture that cannot be fetched (moved or deleted) shows the site's own photo instead of a broken box.
+const BLOG_IMG = "images/blog", blogKeep = new Set();
+async function blogThumb(post) {
+  const src = imgOf(post), f = `${BLOG_IMG}/${post.slug}-${hash8(src)}.jpg`;
+  let b = await readFile(p(f)).catch(() => null);
+  if (!b) {
+    try {
+      const raw = src.startsWith("/") ? await readFile(p(src.slice(1).split("?")[0]))
+        : await fetch(src, { signal: AbortSignal.timeout(30000) }).then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.arrayBuffer(); }).then((a) => Buffer.from(a));
+      if (!pillow) { try { execFileSync("python3", ["-c", "import PIL"], { stdio: "ignore" }); } catch { execFileSync("python3", ["-m", "pip", "install", "--quiet", "pillow"], { stdio: "ignore" }); } pillow = true; }
+      const py = "import sys,io\nfrom PIL import Image, ImageOps\nim = ImageOps.exif_transpose(Image.open(io.BytesIO(sys.stdin.buffer.read()))).convert('RGB')\nim.thumbnail((720, 720), Image.LANCZOS)\nb = io.BytesIO(); im.save(b, 'JPEG', quality=78, optimize=True, progressive=True); sys.stdout.buffer.write(b.getvalue())";
+      b = Buffer.from(execFileSync("python3", ["-c", py], { input: raw, maxBuffer: 64 << 20 }));
+      await mkdir(p(BLOG_IMG), { recursive: true }); await writeFile(p(f), b);
+    } catch (e) { console.log("blog picture not reachable, the card shows the site's photo:", post.slug, e.message); return null; }
+  }
+  blogKeep.add(f);
+  return { src: "/" + f, size: jpegSize(b) };
+}
+const card = (post, th) => {
   const ar = post.lang === "ar", url = pathOf(post);
-  return `<article class="bcard"><a href="${url}"><img src="${esc(imgOf(post))}" alt="${esc(post.image_alt || post.title)}" loading="lazy" width="1280" height="720" decoding="async"></a><div class="tx"${ar ? ' dir="rtl"' : ""}>
+  const img = th ? `<img src="${th.src}" alt="${esc(post.image_alt || post.title)}" loading="lazy"${th.size ? ` width="${th.size.w}" height="${th.size.h}"` : ""} decoding="async">`
+    : `<img src="${DEFAULT_IMG}" alt="${esc(post.image_alt || post.title)}" loading="lazy" width="1280" height="720" decoding="async">`;
+  return `<article class="bcard"><a href="${url}">${img}</a><div class="tx"${ar ? ' dir="rtl"' : ""}>
 <div class="bmeta"><span class="cat">${ar ? "دليل عملي" : "Guide"}</span><span>▣ ${dateText(post.published_at, ar)}</span></div><h3><a href="${url}">${esc(post.title)}</a></h3><p>${esc(post.meta_description || "")}</p>
 <a class="link-gold arrow" href="${url}">${ar ? "اقرأ المقال" : "Read More"} </a></div></article>`;
 };
@@ -616,8 +637,8 @@ async function lists(all, areas = []) {
   for (const [file, lang] of [["blog/index.html", "en"], ["ar/blog/index.html", "ar"]]) {
     if (!(await exists(file))) continue;
     const html = await readFile(p(file), "utf8");
-    const cards = all.filter((x) => x.lang === lang).map(card).join("");
-    await writeFile(p(file), between(html, "<!--erp-posts-->", "<!--/erp-posts-->", cards, '<div class="bgrid">'));
+    const cards = []; for (const x of all.filter((y) => y.lang === lang)) cards.push(card(x, await blogThumb(x)));
+    await writeFile(p(file), between(html, "<!--erp-posts-->", "<!--/erp-posts-->", cards.join(""), '<div class="bgrid">'));
   }
   if (await exists("sitemap.xml")) {
     const sm = await readFile(p("sitemap.xml"), "utf8");
@@ -870,6 +891,7 @@ if (changed.length) changed.push(SITE + "/blog/", SITE + "/ar/blog/", SITE + "/s
 await writeFile(CHANGED, [...new Set(changed)].join("\n") + (changed.length ? "\n" : ""));
 const built = (x) => made.includes(pathOf(x).slice(1) + "index.html");
 await lists(all.filter((x) => !x.target_path && built(x)), [...areas, ...cases].filter(built)); // upgrades keep their page's own place in the sitemap; district pages and case studies get theirs
+if (blogKeep.size) for (const f of await readdir(p(BLOG_IMG)).catch(() => [])) if (!blogKeep.has(`${BLOG_IMG}/${f}`)) await rm(p(BLOG_IMG, f), { force: true });
 console.log(`ERP posts on the website: ${made.length}; pages with a fixed head: ${await fixHead()}`);
 // ───────── the company's Arabic name ─────────
 // It is السواتي (the family is from Swat). One pass over every file of the site, the hand-made pages too, so no page keeps
