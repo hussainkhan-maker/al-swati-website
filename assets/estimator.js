@@ -229,6 +229,31 @@
     var dock = f.querySelector('.ec-dock'), panel = f.querySelector('.est-out'), nav = f.querySelector('.ec-nav'), dbtn = dock && dock.querySelector('button');
     var wiz = false, cur = 0, seenForm = false, seenPanel = false, hop = 0;
     function steps() { return [].slice.call(f.querySelectorAll('.est-step:not(.ec-off)')); }
+    // phones: every step named in a strip, and one line saying what the visitor gets at the end,
+    // so the first question (villa, building or tower) does not look like the whole calculator
+    var SHORT = ar ? { type: 'المشروع', material: 'الحجر', size: 'المقاس', fixing: 'التثبيت', area: 'المساحة', frame: 'إضافات' }
+      : { type: 'Project', material: 'Stone', size: 'Size', fixing: 'Fixing', area: 'Area', frame: 'Extras' };
+    var strip = null, intro = null, inn = f.querySelector('.est-in');
+    if (nav && inn) {
+      strip = document.createElement('ol'); strip.className = 'ec-steps';
+      strip.setAttribute('aria-label', ar ? 'خطوات الحاسبة' : 'Calculator steps');
+      nav.parentNode.insertBefore(strip, nav.nextSibling);
+      strip.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) go(+b.getAttribute('data-i'), true); });
+      intro = document.createElement('p'); intro.className = 'ec-intro';
+      inn.insertBefore(intro, inn.firstChild);
+    }
+    function stripUpd(end) {
+      if (!strip) return; var st = steps();
+      strip.style.setProperty('--n', st.length);
+      strip.innerHTML = st.map(function (s, i) {
+        var x = s.querySelector('input[name]'), lab = (x && SHORT[x.name]) || (s.querySelector('.ec-t') || {}).textContent || '';
+        var now = !end && i === cur;
+        return '<li class="' + (end || i < cur ? 'ec-done' : now ? 'ec-now' : '') + '"><button type="button" data-i="' + i + '"' + (now ? ' aria-current="step"' : '') + '><i></i><span>' + lab + '</span></button></li>';
+      }).join('');
+      intro.textContent = ar ? st.length + ' أسئلة سريعة، ثم ميزانية مشروعك بالريال. اضغط على نوع مشروعك للبدء.'
+        : st.length + ' quick questions, then your budget in SAR. Tap your project to start.';
+      f.classList.toggle('ec-first', cur === 0 && !end);
+    }
     function dockUpd() { if (!dock) return; dock.hidden = wiz ? !(seenForm && !f.classList.contains('ec-end')) : !(seenForm && !seenPanel && window.innerWidth <= 1000); document.body.classList.toggle('ec-docked', !dock.hidden); }
     function go(n, move) {
       var st = steps(), end = n >= st.length; cur = Math.max(0, Math.min(n, st.length));
@@ -239,7 +264,7 @@
       var bar = nav.querySelector('.ec-bar i'); if (bar) bar.style.width = (100 * (end ? 1 : (cur + 1) / (st.length + 1))) + '%';
       nav.querySelector('.ec-back').hidden = end || cur === 0; nav.querySelector('.ec-prog').hidden = end; nav.querySelector('.ec-edit').hidden = !end;
       if (dbtn) dbtn.textContent = cur >= st.length - 1 ? f.getAttribute('data-see') : f.getAttribute('data-next');
-      dockUpd(); barWa();
+      stripUpd(end); dockUpd(); barWa();
       if (move) { var y = f.getBoundingClientRect().top + window.pageYOffset - 74; window.scrollTo({ top: y, behavior: calm ? 'auto' : 'smooth' }); }
     }
     function mode() {

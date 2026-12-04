@@ -1477,3 +1477,19 @@ html[lang=ar] .h-work .h-work-t{letter-spacing:0;font-size:14px}
 /* small labels a little larger, easier to read on a phone */
 .form label,.mbar a,.pcard .tag,.est-fields label,.cbox small{font-size:12px}
 .bmeta .cat,.pcard .r3d,.ec-dock small,.fc-tb dt,body.tc-page .tc-spec thead th{font-size:11px}
+/* phones: the calculator's steps named in a strip, and what the visitor gets at the end */
+.ec-steps,.ec-intro{display:none}
+.ec-wiz:not(.ec-end) .ec-steps{display:grid;grid-template-columns:repeat(var(--n,6),minmax(0,1fr));gap:4px;list-style:none;margin:0;padding:6px 16px 0;grid-column:1/-1}
+.ec-steps button{display:block;width:100%;background:none;border:0;padding:8px 0 6px;color:var(--muted);font:500 11px/1.25 var(--body);text-align:center;cursor:pointer}
+html[dir=rtl] .ec-steps button{font:500 12px/1.25 "Tajawal",sans-serif}
+.ec-steps i{display:block;height:3px;background:#3a3a3a;margin-bottom:8px;transition:background .3s}
+.ec-steps .ec-done i,.ec-steps .ec-now i{background:var(--gold)}
+.ec-steps .ec-done button{color:var(--text)}
+.ec-steps .ec-now button{color:var(--gold);font-weight:700}
+.ec-steps span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ec-steps button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.ec-wiz .ec-bar{display:none}
+.ec-wiz.ec-first .ec-intro{display:block;margin:0 0 20px;color:var(--text);opacity:.82;font-size:15px;line-height:1.55}
+.ec-wiz .est-in{min-height:300px}
+@media (prefers-reduced-motion:reduce){.ec-steps i{transition:none}}
+.ec-wiz .ec-nav{padding-bottom:2px}
