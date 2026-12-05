@@ -155,10 +155,18 @@ function headBlock(post, twin, url, upgrade) {
   ].join("\n");
 }
 
-// every article points readers (and Google) to the service pages that bring the work
-const related = (ar) => ar
-  ? `<h2>خدماتنا</h2><ul><li><a href="/ar/stone-cladding-riyadh/">تركيب الحجر في الرياض</a></li><li><a href="/ar/mechanical-stone-installation/">تركيب حجر ميكانيكي</a></li><li><a href="/ar/villa-stone-facades-riyadh/">واجهات حجر للفلل في الرياض</a></li><li><a href="/ar/marble-installation-riyadh/">تركيب رخام في الرياض</a></li></ul>`
-  : `<h2>Our services</h2><ul><li><a href="/stone-cladding-riyadh/">Stone cladding in Riyadh</a></li><li><a href="/marble-installation-riyadh/">Marble installation in Riyadh</a></li><li><a href="/services/">Stone, marble and porcelain facade services</a></li><li><a href="/projects/">Our projects</a></li></ul>`;
+// every article points readers (and Google) to the service pages that bring the work, with the words people search
+// (the main Arabic searches: تركيب حجر واجهات، سعر تركيب الحجر، تركيب حجر ميكانيكي); never a link to the page itself
+const RELATED = {
+  ar: [["/ar/stone-cladding-riyadh/", "تركيب حجر واجهات في الرياض"], ["/ar/blog/stone-installation-price-riyadh/", "سعر تركيب الحجر للمتر في الرياض"],
+    ["/ar/mechanical-stone-installation/", "تركيب حجر ميكانيكي"], ["/ar/villa-stone-facades-riyadh/", "واجهات حجر للفلل في الرياض"],
+    ["/ar/marble-installation-riyadh/", "تركيب رخام في الرياض"], ["/ar/stone-cladding-cost-calculator/", "حاسبة تكلفة تركيب الحجر"]],
+  en: [["/stone-cladding-riyadh/", "Stone cladding in Riyadh"], ["/blog/mechanical-stone-installation-price-riyadh-guide/", "Stone cladding price per m² in Riyadh"],
+    ["/marble-installation-riyadh/", "Marble installation in Riyadh"], ["/stone-cladding-cost-calculator/", "Stone cladding cost calculator"],
+    ["/services/", "Stone, marble and porcelain facade services"], ["/projects/", "Our projects"]],
+};
+const related = (ar, here = "") => `<h2>${ar ? "خدماتنا" : "Our services"}</h2><ul>${RELATED[ar ? "ar" : "en"].filter(([u]) => u !== here)
+  .map(([u, t]) => `<li><a href="${u}">${t}</a></li>`).join("")}</ul>`;
 
 function mainBlock(post, twin, upgrade) {
   const ar = post.lang === "ar", list = ar ? "/ar/blog/" : "/blog/";
@@ -170,7 +178,7 @@ function mainBlock(post, twin, upgrade) {
 <div class="bmeta"><span class="cat">${ar ? "دليل عملي" : "Guide"}</span><span>▣ ${upgrade ? (ar ? "آخر تحديث " : "Updated ") : ""}${dateText(upgrade ? post.updated_at || post.published_at : post.published_at, ar)}</span><span>👤 ${ar ? "فريق شركة السواتي للمقاولات" : "AL-Swati Contracting Team"}</span></div>
 <h1>${esc(post.title)}</h1>${post.meta_description ? `<p class="lead">${esc(post.meta_description)}</p>` : ""}
 ${twinLink}
-<div class="body">${md(post.body)}${related(ar)}</div>${tags ? `<div class="ptags">${tags}</div>` : ""}
+<div class="body">${md(post.body)}${related(ar, pathOf(post))}</div>${tags ? `<div class="ptags">${tags}</div>` : ""}
 <p style="margin-top:40px"><a class="link-gold" href="${ar ? "/ar/contact/" : "/contact/"}">${ar ? "→ اطلب زيارة موقع مجانية وعرض سعر" : "Request a free site visit and quote →"}</a></p></article>
 </main>`;
 }
