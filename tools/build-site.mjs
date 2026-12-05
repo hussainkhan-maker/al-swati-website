@@ -12,7 +12,7 @@
 //    Projects page
 // It needs no secret: it reads only published posts, with the app's public key (the same one the public ERP blog uses).
 import { readFile, writeFile, mkdir, rm, readdir, access } from "node:fs/promises";
-import { readFileSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { tmpdir } from "node:os";
 import { createHash } from "node:crypto";
@@ -455,6 +455,24 @@ function casePic(x) { // the cover photo of a case study, with its size so the p
   const f = photoFile(x, x.area.photos[0], 0);
   try { const b = readFileSync(p(f)); return { src: "/" + f + photoVer(b), size: jpegSize(b) }; } catch { return { src: "/" + f, size: null }; }
 }
+// Cards (the home page's "Selected Projects", the Projects page) show a 640 px copy of the cover photo, made once per photo
+// and kept in images/home/; the full 1600 px photo stays on the case study itself. A card is at most about 400 px wide.
+const cardKeep = new Set();
+function cardPic(x) {
+  const pic = casePic(x);
+  if (!pic.size || pic.size.w <= 640) return pic;
+  const ver = pic.src.split("?v=")[1] || "0", f = `images/home/${x.area.slug}-${ver}-card.jpg`;
+  let b = null; try { b = readFileSync(p(f)); } catch {}
+  if (!b) {
+    try {
+      const py = "import sys,io\nfrom PIL import Image\nim=Image.open(io.BytesIO(sys.stdin.buffer.read())).convert('RGB')\nim.thumbnail((640,1100),Image.LANCZOS)\nb=io.BytesIO();im.save(b,'JPEG',quality=76,optimize=True,progressive=True);sys.stdout.buffer.write(b.getvalue())";
+      b = Buffer.from(execFileSync("python3", ["-c", py], { input: readFileSync(p(pic.src.slice(1).split("?")[0])), maxBuffer: 64 << 20 }));
+      mkdirSync(dirname(p(f)), { recursive: true }); writeFileSync(p(f), b);
+    } catch (e) { console.log("card photo kept large:", e.message); return pic; }
+  }
+  cardKeep.add(f);
+  return { src: "/" + f, size: jpegSize(b) };
+}
 // "C-Channel" never breaks at its hyphen in a title
 const nb = (html) => html.replace(/C-Channel/g, '<span class="nw">C-Channel</span>');
 
@@ -462,7 +480,7 @@ function caseCards(cases, lang) { // cards in the Projects page grid (the page's
   const ar = lang === "ar";
   return cases.filter((x) => x.lang === lang).map((x) => {
     const a = x.area, stone = ar ? STONE_AR[a.stone] || a.stone : a.stone;
-    const pic = casePic(x);
+    const pic = cardPic(x);
     return `<a class="pcard" data-c="${esc(a.cat || "residential")}" href="${pathOf(x)}"><img src="${pic.src}" alt="${esc(a.photos?.[0]?.alt || x.title)}"${pic.size ? ` width="${pic.size.w}" height="${pic.size.h}"` : ""} loading="lazy" decoding="async"><span class="tag">${ar ? "دراسة حالة" : "Case Study"}</span><div class="info"><h3>${nb(esc(x.title))}</h3><div class="meta"><span>⌖ ${esc(placeName(a, ar))}${ar ? "، الرياض" : ", Riyadh"}</span><span>▣ ${esc(a.ongoing ? (ar ? `قيد التنفيذ ${a.year}` : `In progress ${a.year}`) : a.year)}</span></div><div class="work">${esc(stone)}${a.m2 ? ` · ${n0(a.m2)} ${ar ? "م²" : "m²"}` : ""}</div></div></a>`;
   }).join("");
 }
@@ -509,7 +527,7 @@ async function homeThumb(x) { // a small copy of the cover photo for the first s
 function homeCards(picks, lang) {
   const ar = lang === "ar";
   return picks.map((x) => {
-    const a = x.area, pic = casePic(x), cat = (CAT_NAME[a.cat] || [a.cat || "", a.cat || ""])[ar ? 1 : 0];
+    const a = x.area, pic = cardPic(x), cat = (CAT_NAME[a.cat] || [a.cat || "", a.cat || ""])[ar ? 1 : 0];
     return `<a class="pcard h" href="${pathOf(x)}"><img src="${pic.src}" alt="${esc(a.photos?.[0]?.alt || x.title)}"${pic.size ? ` width="${pic.size.w}" height="${pic.size.h}"` : ""} loading="lazy" decoding="async"><div class="info"><div class="cat">${esc(ar ? cat : cat.toUpperCase())}</div><h3>${nb(esc(x.title))}</h3><div class="meta">${esc(placeName(a, ar))}${ar ? "، الرياض" : ", Riyadh"} · ${esc(a.ongoing ? (ar ? `قيد التنفيذ ${a.year}` : `In progress ${a.year}`) : a.year)}</div></div></a>`;
   }).join("");
 }
@@ -880,7 +898,7 @@ for (const [lang, file] of Object.entries(HOME)) {
   const before = await readFile(p(file), "utf8"), next = await withHome(before, cases.filter((x) => made.includes(pathOf(x).slice(1) + "index.html")), lang, homeKeep);
   if (next !== before) { await writeFile(p(file), next); changed.push(abs("/" + file.replace(/index\.html$/, ""))); }
 }
-if (homeKeep.size) for (const f of await readdir(p(HOME_IMG)).catch(() => [])) if (!homeKeep.has(`${HOME_IMG}/${f}`)) await rm(p(HOME_IMG, f), { force: true });
+if (homeKeep.size) for (const f of await readdir(p(HOME_IMG)).catch(() => [])) if (!homeKeep.has(`${HOME_IMG}/${f}`) && !cardKeep.has(`${HOME_IMG}/${f}`)) await rm(p(HOME_IMG, f), { force: true });
 // photos of district pages and case studies that are no longer published
 const usedImgs = new Set([...areas, ...cases].flatMap((x) => (x.area.photos || []).map((ph, i) => photoFile(x, ph, i))));
 for (const root of [AREA_IMG, CASE_IMG]) for (const dir of await readdir(p(root)).catch(() => [])) {

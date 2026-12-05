@@ -205,7 +205,11 @@
     // phones: at the result, the WhatsApp button of the bottom bar carries the estimate, so it is one tap away without scrolling
     function barWa() {
       var b = document.querySelector('.mbar a.w'); if (!b || !last) return;
-      b.href = 'https://wa.me/' + WA + (f.classList.contains('ec-end') ? '?text=' + encodeURIComponent(text('', '')) : '');
+      var end = f.classList.contains('ec-end'), lab = b.querySelector('span');
+      b.href = 'https://wa.me/' + WA + (end ? '?text=' + encodeURIComponent(text('', '')) : '');
+      // ...and says so: a filled green button "Send estimate" instead of the plain "WhatsApp"
+      b.classList.toggle('ec-send', end);
+      if (lab) { if (!b.getAttribute('data-l')) b.setAttribute('data-l', lab.textContent); lab.textContent = end ? (ar ? 'أرسل التقدير' : 'Send estimate') : b.getAttribute('data-l'); }
     }
     function text(name, phone) {
       var r = last.r, M = L.msg, por = pick('material') === 'porcelain';
