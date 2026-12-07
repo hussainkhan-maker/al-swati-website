@@ -887,6 +887,32 @@ for (const file of mine) if (!made.includes(file)) {
   else { await rm(p(dirname(file)), { recursive: true, force: true }); console.log("removed:", file); }
   changed.push(abs("/" + file.replace(/index\.html$/, "")));
 }
+// posts merged into another page (blog_posts.redirect_to): their address keeps working and sends people and Google to the
+// page that absorbed them. Never written over a real page; a post published again at that address simply replaces it.
+async function redirects() {
+  if (process.argv[3]) return []; // local test
+  const r = await fetch(`${API}/rest/v1/rpc/blog_redirects`, { method: "POST", headers: { apikey: KEY, Authorization: `Bearer ${KEY}`, "Content-Type": "application/json" }, body: "{}" }).catch(() => null);
+  if (!r || !r.ok) { console.log("merged-post redirects not readable:", r && r.status); return []; }
+  return r.json();
+}
+const MOVED = '<meta name="robots" content="noindex,follow">';
+const movedPage = (to, ar) => `<!DOCTYPE html>
+<html lang="${ar ? "ar" : "en"}"${ar ? ' dir="rtl"' : ""}><head><meta charset="utf-8"><title>${ar ? "نُقلت هذه الصفحة | شركة السواتي للمقاولات" : "This page has moved | AL-Swati Contracting"}</title>
+${MOVED}
+<link rel="canonical" href="${abs(to)}">
+<meta http-equiv="refresh" content="0; url=${to}">
+<script>location.replace(${JSON.stringify(to)}+location.hash)</script></head>
+<body><p>${ar ? "أصبح هذا الموضوع جزءاً من" : "This topic is now part of"} <a href="${to}">${abs(to)}</a></p></body></html>
+`;
+for (const x of await redirects()) {
+  if (x.target_path || !x.slug || !x.redirect_to) continue; // an unpublished upgrade gets its hand-made page back instead
+  const file = pathOf(x).slice(1) + "index.html", to = norm(x.redirect_to);
+  if (made.includes(file) || to === pathOf(x)) continue;
+  const now = await readFile(p(file), "utf8").catch(() => null);
+  if (now !== null && !now.includes(MOVED)) { console.log("skip redirect (a real page lives here):", file); continue; }
+  const next = movedPage(to, x.lang === "ar");
+  if (now !== next) { await mkdir(dirname(p(file)), { recursive: true }); await writeFile(p(file), next); changed.push(abs(pathOf(x))); console.log("redirect:", pathOf(x), "->", to); }
+}
 // the "Stone cladding in Riyadh" pages link to every district page (a hand-made page: only the part between the markers changes)
 for (const [lang, file] of Object.entries(AREA_TPL)) {
   if (made.includes(file) || !(await exists(file))) continue;
@@ -943,4 +969,45 @@ if (renamed.length) {
   const before = (await readFile(CHANGED, "utf8").catch(() => "")).split("\n").filter(Boolean);
   await writeFile(CHANGED, [...new Set([...before, ...urls])].join("\n") + "\n");
   console.log(`Arabic name updated in ${renamed.length} files`);
+}
+
+// ───────── sitemap dates that tell the truth ─────────
+// Google reads a page again sooner when the sitemap says it changed, but only trusts <lastmod> when it is right. Until 7 Dec
+// 2026 the hand-made pages kept old dates (the home page said 26 Nov while it changed on 6 Dec), so Google left the money
+// pages unread for a month. Now every page's date is the day its content really changed: a fingerprint of the finished page
+// (without the style/script version marks) is kept in tools/page-dates.json. A hand-made page that changed is also announced
+// to the search engines, like a new post.
+const DATES = "tools/page-dates.json";
+async function trueDates() {
+  if (!(await exists("sitemap.xml"))) return [];
+  const known = await readFile(p(DATES), "utf8").then(JSON.parse, () => ({}));
+  const today = new Date().toISOString().slice(0, 10), seen = {}, fresh = [], out = [];
+  const sm = await readFile(p("sitemap.xml"), "utf8");
+  let last = 0;
+  for (const m of sm.matchAll(/<url><loc>([^<]+)<\/loc>([\s\S]*?)<\/url>/g)) {
+    const loc = m[1], path = loc.startsWith(SITE) ? loc.slice(SITE.length) || "/" : null;
+    const file = path && (path.endsWith("/") ? path + "index.html" : path).slice(1);
+    const html = file ? await readFile(p(file), "utf8").catch(() => null) : null;
+    const had = (m[2].match(/<lastmod>([^<]+)<\/lastmod>/) || [])[1];
+    let d = (path && known[path]?.d) || had || today;
+    if (html !== null) {
+      const h = createHash("sha1").update(html.replace(/\?v=[0-9a-f]{6,12}/g, "")).digest("hex").slice(0, 16);
+      if (known[path]?.h && known[path].h !== h) { d = today; fresh.push(loc); } // changed since the last build
+      seen[path] = { d, h };
+    }
+    out.push(sm.slice(last, m.index), `<url><loc>${loc}</loc>${m[2].replace(/<lastmod>[^<]*<\/lastmod>/, "")}<lastmod>${d}</lastmod></url>`);
+    last = m.index + m[0].length;
+  }
+  out.push(sm.slice(last));
+  const next = out.join("");
+  if (next !== sm) await writeFile(p("sitemap.xml"), next);
+  const keep = JSON.stringify(Object.fromEntries(Object.entries(seen).sort(([a], [b]) => a.localeCompare(b))), null, 1) + "\n";
+  if (keep !== (await readFile(p(DATES), "utf8").catch(() => ""))) await writeFile(p(DATES), keep);
+  return fresh;
+}
+const fresh = await trueDates();
+if (fresh.length) {
+  const before = (await readFile(CHANGED, "utf8").catch(() => "")).split("\n").filter(Boolean);
+  await writeFile(CHANGED, [...new Set([...before, ...fresh, SITE + "/sitemap.xml"])].join("\n") + "\n");
+  console.log(`pages changed since the last build (new sitemap date, announced): ${fresh.length}`);
 }

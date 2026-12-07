@@ -1,0 +1,382 @@
+{
+ "/": {
+  "d": "2026-12-06",
+  "h": "12d23526847f49be"
+ },
+ "/about/": {
+  "d": "2026-12-05",
+  "h": "98b09e2a74230cec"
+ },
+ "/ar/": {
+  "d": "2026-12-06",
+  "h": "565b20fd20248e47"
+ },
+ "/ar/about/": {
+  "d": "2026-12-05",
+  "h": "4a92460fb72412fe"
+ },
+ "/ar/blog/": {
+  "d": "2026-12-07",
+  "h": "b9f209638af53437"
+ },
+ "/ar/blog/architectural-facade-systems-riyadh-dry-fix-stone-cladding/": {
+  "d": "2026-12-06",
+  "h": "51f7f28a37c4254c"
+ },
+ "/ar/blog/benefits-of-porcelain-cladding-riyadh/": {
+  "d": "2026-12-06",
+  "h": "3343fcff6575c70d"
+ },
+ "/ar/blog/choosing-stone-for-cladding-saudi-arabia/": {
+  "d": "2026-12-05",
+  "h": "3e59fd4fe51bc2e6"
+ },
+ "/ar/blog/exterior-cladding-riyadh-dry-fix-stone-marble-porcelain/": {
+  "d": "2026-12-07",
+  "h": "da097c6e01e66100"
+ },
+ "/ar/blog/facade-design-development-riyadh-stone-porcelain-cladding/": {
+  "d": "2026-12-07",
+  "h": "6c64b70758ef13f3"
+ },
+ "/ar/blog/facade-stone-types-riyadh/": {
+  "d": "2026-12-05",
+  "h": "89ba2324f2186f98"
+ },
+ "/ar/blog/mechanical-vs-cement-stone-installation/": {
+  "d": "2026-12-04",
+  "h": "0704c6bbe4bead63"
+ },
+ "/ar/blog/riyadh-stone-facades/": {
+  "d": "2026-12-06",
+  "h": "0d97b4fef2b7f31a"
+ },
+ "/ar/blog/stone-cladding-contractor-riyadh/": {
+  "d": "2026-12-07",
+  "h": "6b8f1243682ecddf"
+ },
+ "/ar/blog/stone-installation-price-riyadh/": {
+  "d": "2026-12-06",
+  "h": "559fd5a137513136"
+ },
+ "/ar/blog/stone-installation-quote-info-riyadh/": {
+  "d": "2026-12-06",
+  "h": "10b835777948ad4f"
+ },
+ "/ar/blog/structural-fixing-design-stone-facades-riyadh/": {
+  "d": "2026-12-07",
+  "h": "64e5a811000bc21e"
+ },
+ "/ar/contact/": {
+  "d": "2026-12-05",
+  "h": "de483ed2ab40d5f4"
+ },
+ "/ar/for-consultants/": {
+  "d": "2026-12-07",
+  "h": "7b091e62bfcd8c47"
+ },
+ "/ar/for-consultants/brand-systems/": {
+  "d": "2026-12-04",
+  "h": "a0d3f2776792fde1"
+ },
+ "/ar/for-consultants/fixing-systems/": {
+  "d": "2026-12-07",
+  "h": "93ce8b0340e7168e"
+ },
+ "/ar/for-consultants/glossary/": {
+  "d": "2026-12-04",
+  "h": "ede54ab24651729c"
+ },
+ "/ar/for-consultants/how-we-deliver/": {
+  "d": "2026-12-04",
+  "h": "f02d3932ed2fab31"
+ },
+ "/ar/for-consultants/maintenance/": {
+  "d": "2026-12-07",
+  "h": "14350cb516b244d5"
+ },
+ "/ar/for-consultants/quality/": {
+  "d": "2026-12-04",
+  "h": "f49b576d32298418"
+ },
+ "/ar/for-consultants/send-drawings/": {
+  "d": "2026-12-04",
+  "h": "01fe8f554486414f"
+ },
+ "/ar/for-consultants/specification/": {
+  "d": "2026-12-07",
+  "h": "9e63ce8a9f1ea79c"
+ },
+ "/ar/for-consultants/stone-materials/": {
+  "d": "2026-12-04",
+  "h": "b94c40018142feeb"
+ },
+ "/ar/for-consultants/thickness-and-fixing/": {
+  "d": "2026-12-04",
+  "h": "87993c60a1ac9e43"
+ },
+ "/ar/for-consultants/typical-details/": {
+  "d": "2026-12-07",
+  "h": "75de30147892e5ac"
+ },
+ "/ar/marble-installation-riyadh/": {
+  "d": "2026-12-04",
+  "h": "20ee8bfa260f5dae"
+ },
+ "/ar/mechanical-stone-installation/": {
+  "d": "2026-12-04",
+  "h": "bf4e9dc0b6dfd52e"
+ },
+ "/ar/privacy/": {
+  "d": "2026-12-04",
+  "h": "35ef56a048968b4b"
+ },
+ "/ar/projects/": {
+  "d": "2026-12-06",
+  "h": "d8f3890e0141bb36"
+ },
+ "/ar/projects/commercial-riyadh-stone-irqa-2025/": {
+  "d": "2026-12-06",
+  "h": "f45f8f408b50c884"
+ },
+ "/ar/projects/commercial-travertine-irqa-2025/": {
+  "d": "2026-12-06",
+  "h": "ebf0bed1d699d0a1"
+ },
+ "/ar/projects/commercial-white-riyadh-stone-irqa-2025/": {
+  "d": "2026-12-06",
+  "h": "54d0eca2bb2bc59d"
+ },
+ "/ar/projects/tower-limestone-al-aqiq-2026/": {
+  "d": "2026-12-06",
+  "h": "3caa7352906d9453"
+ },
+ "/ar/projects/tower-limestone-c-channel-al-aqiq-2025/": {
+  "d": "2026-12-06",
+  "h": "87fb8887155fcfe8"
+ },
+ "/ar/projects/tower-riyadh-limestone-fins-al-aqiq-2025/": {
+  "d": "2026-12-06",
+  "h": "407049140b339f86"
+ },
+ "/ar/projects/towers-porcelain-al-muhammadiyah-2026/": {
+  "d": "2026-12-06",
+  "h": "94b7d6b9adbe2f68"
+ },
+ "/ar/projects/villas-porcelain-al-nakheel-2026/": {
+  "d": "2026-12-06",
+  "h": "dcb8717a7e18848d"
+ },
+ "/ar/services/": {
+  "d": "2026-12-05",
+  "h": "bb1d425ba6b39b1d"
+ },
+ "/ar/stone-cladding-al-aqiq-riyadh/": {
+  "d": "2026-12-06",
+  "h": "92df33791421f052"
+ },
+ "/ar/stone-cladding-al-nakheel-riyadh/": {
+  "d": "2026-12-04",
+  "h": "22e4a8aece37a9b6"
+ },
+ "/ar/stone-cladding-cost-calculator/": {
+  "d": "2026-12-04",
+  "h": "6ded8c5116035cce"
+ },
+ "/ar/stone-cladding-irqa-riyadh/": {
+  "d": "2026-12-04",
+  "h": "fd16bb853e618d60"
+ },
+ "/ar/stone-cladding-riyadh/": {
+  "d": "2026-12-05",
+  "h": "8d670407d93e837e"
+ },
+ "/ar/technical-specs/": {
+  "d": "2026-12-07",
+  "h": "1b6489d1bb663527"
+ },
+ "/ar/villa-stone-facades-riyadh/": {
+  "d": "2026-12-05",
+  "h": "9028320d67fb40c5"
+ },
+ "/blog/": {
+  "d": "2026-12-07",
+  "h": "ef90b835cb2beeca"
+ },
+ "/blog/architectural-facade-systems-riyadh-dry-fix-stone-cladding/": {
+  "d": "2026-12-05",
+  "h": "5e0fd8f96f29989e"
+ },
+ "/blog/benefits-of-porcelain-cladding-riyadh/": {
+  "d": "2026-12-06",
+  "h": "69ef01907e2c8f91"
+ },
+ "/blog/choosing-stone-for-cladding-saudi-arabia/": {
+  "d": "2026-12-05",
+  "h": "d2af54ad8d7c56d6"
+ },
+ "/blog/exterior-cladding-riyadh-dry-fix-stone-marble-porcelain/": {
+  "d": "2026-12-07",
+  "h": "4f28663c2bf1cd80"
+ },
+ "/blog/facade-design-development-riyadh-stone-porcelain-cladding/": {
+  "d": "2026-12-07",
+  "h": "15aa69c1e342c7be"
+ },
+ "/blog/facade-stone-types-riyadh/": {
+  "d": "2026-12-05",
+  "h": "28f962cdae01680c"
+ },
+ "/blog/how-to-choose-stone-cladding-contractor-riyadh/": {
+  "d": "2026-12-07",
+  "h": "b7c8bce7ad25c888"
+ },
+ "/blog/mechanical-stone-installation-price-riyadh-guide/": {
+  "d": "2026-12-06",
+  "h": "3d64ff30b6bc3b6f"
+ },
+ "/blog/riyadh-stone-facades/": {
+  "d": "2026-12-06",
+  "h": "0a3d43c5083877a2"
+ },
+ "/blog/stone-cladding-vs-porcelain-riyadh/": {
+  "d": "2026-12-04",
+  "h": "49d605241105d39a"
+ },
+ "/blog/stone-installation-quote-info-riyadh/": {
+  "d": "2026-12-05",
+  "h": "e667b5259a7520fd"
+ },
+ "/blog/structural-fixing-design-stone-facades-riyadh/": {
+  "d": "2026-12-05",
+  "h": "5182a1597f4ded64"
+ },
+ "/contact/": {
+  "d": "2026-12-05",
+  "h": "cd173ef276d4165d"
+ },
+ "/for-consultants/": {
+  "d": "2026-12-07",
+  "h": "54024525903956f3"
+ },
+ "/for-consultants/brand-systems/": {
+  "d": "2026-12-04",
+  "h": "82751a6411f847f9"
+ },
+ "/for-consultants/fixing-systems/": {
+  "d": "2026-12-07",
+  "h": "c862255da5a27a2a"
+ },
+ "/for-consultants/glossary/": {
+  "d": "2026-12-04",
+  "h": "2bc7e05f60253320"
+ },
+ "/for-consultants/how-we-deliver/": {
+  "d": "2026-12-04",
+  "h": "9c69a3fd17282676"
+ },
+ "/for-consultants/maintenance/": {
+  "d": "2026-12-07",
+  "h": "2f806b334f20ac19"
+ },
+ "/for-consultants/quality/": {
+  "d": "2026-12-04",
+  "h": "5ed19e7d7a0683ef"
+ },
+ "/for-consultants/send-drawings/": {
+  "d": "2026-12-04",
+  "h": "0e7b3879ee9307b7"
+ },
+ "/for-consultants/specification/": {
+  "d": "2026-12-07",
+  "h": "84ceb4a737a059fa"
+ },
+ "/for-consultants/stone-materials/": {
+  "d": "2026-12-04",
+  "h": "63046fbe71049e8d"
+ },
+ "/for-consultants/thickness-and-fixing/": {
+  "d": "2026-12-04",
+  "h": "f5cf4c2d8a33dbd9"
+ },
+ "/for-consultants/typical-details/": {
+  "d": "2026-12-07",
+  "h": "de60c1390a4a175e"
+ },
+ "/marble-installation-riyadh/": {
+  "d": "2026-12-07",
+  "h": "e8c7c536be4815e6"
+ },
+ "/privacy/": {
+  "d": "2026-12-04",
+  "h": "7cb034fa0a8c70d1"
+ },
+ "/projects/": {
+  "d": "2026-12-06",
+  "h": "8ceb9f9b5f0e2b68"
+ },
+ "/projects/commercial-riyadh-stone-irqa-2025/": {
+  "d": "2026-12-06",
+  "h": "9532e10b8847ad41"
+ },
+ "/projects/commercial-travertine-irqa-2025/": {
+  "d": "2026-12-06",
+  "h": "4556a57866e51cf6"
+ },
+ "/projects/commercial-white-riyadh-stone-irqa-2025/": {
+  "d": "2026-12-06",
+  "h": "92d835e949e480be"
+ },
+ "/projects/tower-limestone-al-aqiq-2026/": {
+  "d": "2026-12-06",
+  "h": "54120e431841e486"
+ },
+ "/projects/tower-limestone-c-channel-al-aqiq-2025/": {
+  "d": "2026-12-06",
+  "h": "179a188b23064990"
+ },
+ "/projects/tower-riyadh-limestone-fins-al-aqiq-2025/": {
+  "d": "2026-12-06",
+  "h": "3f5afa5e8363496e"
+ },
+ "/projects/towers-porcelain-al-muhammadiyah-2026/": {
+  "d": "2026-12-06",
+  "h": "db1833f61a399553"
+ },
+ "/projects/villas-porcelain-al-nakheel-2026/": {
+  "d": "2026-12-06",
+  "h": "83f4742c3761690d"
+ },
+ "/services/": {
+  "d": "2026-12-05",
+  "h": "cbe511d26554c65d"
+ },
+ "/stone-cladding-al-aqiq-riyadh/": {
+  "d": "2026-12-04",
+  "h": "a7d9fc03f96b8a9e"
+ },
+ "/stone-cladding-al-nakheel-riyadh/": {
+  "d": "2026-12-04",
+  "h": "ec814ad9926810f5"
+ },
+ "/stone-cladding-cost-calculator/": {
+  "d": "2026-12-07",
+  "h": "3d304ede9002611d"
+ },
+ "/stone-cladding-irqa-riyadh/": {
+  "d": "2026-12-04",
+  "h": "2c3b03949e24dad6"
+ },
+ "/stone-cladding-riyadh/": {
+  "d": "2026-12-05",
+  "h": "9a414c4b7cc15647"
+ },
+ "/technical-specs/": {
+  "d": "2026-12-07",
+  "h": "6c1932a6139df249"
+ },
+ "/terms/": {
+  "d": "2026-12-04",
+  "h": "8260a07fcb6db481"
+ }
+}
