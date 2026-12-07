@@ -134,7 +134,7 @@ def shell(lang):
     head = tpl[tpl.index("<header"):tpl.index("</header>") + 9]
     foot = tpl[tpl.index("<footer"):tpl.index("</footer>") + 9]
     wa = tpl[tpl.index('<a class="wa"'):tpl.index("</a>", tpl.index('<a class="wa"')) + 4]
-    biz = re.search(r'<script type="application/ld\+json">(\{"@context": "https://schema.org", "@type": "GeneralContractor".*?)</script>', tpl, re.S).group(1)
+    biz = re.search(r'<script type="application/ld\+json">(\{"@context":\s*"https://schema.org",\s*"@type":\s*"GeneralContractor".*?)</script>', tpl, re.S).group(1)
     assert "foundingDate" not in biz
     head = head.replace(' class="active"', "")
     return head, foot, wa, biz

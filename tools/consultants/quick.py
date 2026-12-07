@@ -161,12 +161,12 @@ def draws(lang, codes, more_href):
 FIG_T = {
     "en": dict(q_h="The stages on one line", q_leg=[("h", "H", "Hold: work stops until released"), ("w", "W", "Witness"), ("r", "R", "Review")],
                t_h="The same panel in the same wind", t_axis="Bending stress, with 30 mm taken as 1", t_note="A simplification for explanation: real panels are analysed as plates.", mm="mm",
-               m_h="Two ways a panel comes off", m_a="Undercut on rails", m_a2="The panel hangs alone and is replaced on its own.", m_b="Pin, kerf and Up-Down", m_b2="The fixings sit in the joints and are shared, so the neighbours are released in sequence.",
-               m_leg=["Panel to replace", "Neighbours that share its fixings", "Fixing"]),
+               m_h="Fixings: separate or shared", m_a="Undercut on rails", m_a2="Each panel hangs on its own fixings.", m_b="Pin, kerf and Up-Down", m_b2="The fixings sit in the joints and are shared with the neighbours.",
+               m_leg=["One panel", "Neighbours that share its fixings", "Fixing"]),
     "ar": dict(q_h="المراحل على خط واحد", q_leg=[("h", "H", "توقف: يتوقف العمل حتى الإفراج"), ("w", "W", "حضور"), ("r", "R", "مراجعة")],
                t_h="اللوح نفسه والرياح نفسها", t_axis="إجهاد الانحناء، باعتبار سماكة 30 مم تساوي 1", t_note="تبسيط للشرح: الألواح الحقيقية تُحلَّل كبلاطات.", mm="مم",
-               m_h="طريقتان لفك اللوح", m_a="Undercut على المجاري", m_a2="اللوح معلّق وحده ويُستبدل منفرداً.", m_b="الدبابيس و Kerf و Up-Down", m_b2="التثبيت داخل الفواصل ومشترك، فتُحرَّر الألواح المجاورة بالتتابع.",
-               m_leg=["اللوح المطلوب استبداله", "الألواح المجاورة المشتركة في التثبيت", "قطعة تثبيت"]),
+               m_h="التثبيت: مستقل أم مشترك", m_a="Undercut على المجاري", m_a2="كل لوح معلّق على تثبيته المستقل.", m_b="الدبابيس و Kerf و Up-Down", m_b2="التثبيت داخل الفواصل ومشترك مع الألواح المجاورة.",
+               m_leg=["لوح واحد", "الألواح المجاورة المشتركة في التثبيت", "قطعة تثبيت"]),
 }
 
 
@@ -277,7 +277,7 @@ REG = {
             ("f", "al-swati-mock-up-approval-record.docx", "Mock-up approval record", "Items reviewed, agreed changes, decision", "DOCX"),
             ("f", "al-swati-anchor-pull-out-test-record.xlsx", "Anchor pull-out test record", "One line per proof test", "XLSX")]),
         ("Handover", [
-            ("p", "maintenance", "Maintenance and handover guide", "Inspection, cleaning, panel replacement, handover file", "Web · PDF")]),
+            ("p", "maintenance", "Maintenance and handover guide", "Inspection, cleaning, damaged panels, handover file", "Web · PDF")]),
     ],
     "ar": [
         ("أساس التصميم", [
@@ -300,7 +300,7 @@ REG = {
             ("f", "al-swati-mock-up-approval-record.docx", "محضر اعتماد النموذج التجريبي", "البنود المراجَعة والتعديلات والقرار. بالإنجليزية", "DOCX"),
             ("f", "al-swati-anchor-pull-out-test-record.xlsx", "سجل اختبار سحب الانكرات", "سطر لكل اختبار. بالإنجليزية", "XLSX")]),
         ("التسليم", [
-            ("p", "maintenance", "دليل الصيانة والتسليم", "الفحص والتنظيف واستبدال الألواح وملف التسليم", "صفحة · PDF")]),
+            ("p", "maintenance", "دليل الصيانة والتسليم", "الفحص والتنظيف والألواح المتضررة وملف التسليم", "صفحة · PDF")]),
     ],
 }
 

@@ -115,7 +115,7 @@ def pages(h):
     own = "<span class=\"fc-own\">One of the systems our team installs.</span>"
     P["fixing-systems"] = dict(
         title="Stone Fixing Systems Compared | AL-Swati Contracting",
-        desc="Up-Down, pin, C-Channel, kerf rail, undercut and porcelain clip fixing compared: mechanism, best use, published thickness guidance, replaceability and limits.",
+        desc="Up-Down, pin, C-Channel, kerf rail, undercut and porcelain clip fixing compared: mechanism, best use, published thickness guidance and limits.",
         crumb="Fixing systems", eyebrow="Comparison", h1="Fixing Systems Compared",
         lead="Six ways to hold a stone or porcelain panel on a facade, side by side. The thickness column reports published guidance, not a project value; the last column says what we have actually done.",
         sections=[
@@ -127,14 +127,14 @@ def pages(h):
                      ["Pin (PEN / dowel)", "A bracket carries a round pin that enters holes drilled in the edges of two adjacent panels. Bottom pins carry weight; top pins restrain against wind.", "The most common hand-set system for stone of 30 mm and more on concrete or solid masonry.", "30 mm for pin-fixed panels in the German rule read here (older edition) {{din}}; about 32 mm in US guidance {{nsi_vert}}.", "Concealed in the joint.", "Panels are fixed in sequence, so a single panel is hard to release.", "Needs enough stone on each side of the hole {{din}}{{hg}}; a sliding sleeve on one side; break-out strength proven by test, never by epoxy {{transbay}}.", own],
                      ["C-Channel", "Vertical steel channels on wall brackets and anchors. The stone brackets (pin, Up-Down or kerf clips) bolt to the channel.", "Hollow block or weak infill walls, large cavities, tall storeys: the channels span to the concrete.", "Set by the stone fixing used on the channel.", "Concealed behind the stone.", "As for the stone fixing used.", "Channels, brackets and anchors need calculation; fixed and sliding points per channel; site cuts in galvanised channels need coating repair {{aga_repair}}.", own],
                      ["Kerf rail", "The blade of a rail or clip sits in a sawn slot (kerf) along the top and bottom edges of the panel, locally or continuously {{c1242p}}.", "Regular grids of equal panels and rail-based ventilated facades.", "At least 10 mm of stone on each side of the groove in the German rule {{din}}; in practice 30 mm and more.", "Concealed in the joint.", "Limited: a broken local kerf cannot be repaired, the panel is replaced {{bsi_bp}}.", "Kerfs are cut in the workshop, not by hand grinder. No rigid epoxy fill: it has spalled stone through thermal expansion {{epoxy}}. Kerf damage can hide on the back face {{wje}}.", own],
-                     ["Undercut anchor", "A hole with a widened base is drilled in the back of the panel; the anchor locks into it by shape. A hanger on the anchor hooks onto a horizontal rail {{hilti_hsu}}{{fischer_fzp}}.", "Thin hard stone, large panels, soffits and reveals, open-joint ventilated facades.", "From 20 mm for granite-type stone; 25 to 30 mm for limestone and sandstone in one maker's data {{hilti_hsu}}. Stoneware panels from 8 mm in one anchor's assessment {{keil}}.", "Fully concealed: nothing in the joints.", "Each panel hangs alone and can be replaced.", "Holes are drilled with the maker's machine and checked with its gauge. Stone not listed in the anchor's assessment needs tests {{hilti_hsu}}. Higher cost.", "<span class=\"fc-own\">Hilti undercut anchors on 30 mm natural stone and on 20 mm porcelain, on an ongoing commercial project for a major Saudi main contractor.</span>"],
+                     ["Undercut anchor", "A hole with a widened base is drilled in the back of the panel; the anchor locks into it by shape. A hanger on the anchor hooks onto a horizontal rail {{hilti_hsu}}{{fischer_fzp}}.", "Thin hard stone, large panels, soffits and reveals, open-joint ventilated facades.", "From 20 mm for granite-type stone; 25 to 30 mm for limestone and sandstone in one maker's data {{hilti_hsu}}. Stoneware panels from 8 mm in one anchor's assessment {{keil}}.", "Fully concealed: nothing in the joints.", "Each panel hangs on its own fixings.", "Holes are drilled with the maker's machine and checked with its gauge. Stone not listed in the anchor's assessment needs tests {{hilti_hsu}}. Higher cost.", "<span class=\"fc-own\">Hilti undercut anchors on 30 mm natural stone and on 20 mm porcelain, on an ongoing commercial project for a major Saudi main contractor.</span>"],
                      ["Porcelain clip or edge groove", "Stainless clips hold the panel edges on vertical profiles: visible clips, or concealed clips in a milled edge groove {{laminam}}{{mirage}}.", "Porcelain and ceramic slabs on a ventilated substructure.", "By the slab maker's system: clips for thin meshed slabs; a concealed edge groove needs a 20 mm slab; undercut and kerf need 12 or 20 mm slabs in one maker's guide {{laminam}}{{mirage}}.", "Visible (clips) or concealed (edge groove).", "Depends on the maker's system.", "The panel maker's rules apply, not stone rules. No site-cut kerfs in thin slabs. Mesh backing keeps fragments in place if a panel breaks; it is not a fixing {{laminam}}{{iso17870}}.", "<span class=\"fc-own\">Porcelain facades are in our scope. Our undercut experience on 20 mm porcelain is noted above.</span>"],
                  ], wide=True)),
             ("Choosing", "What Usually Decides the System",
              h.prose(h.ul(
                  "<b>The backup wall.</b> Reinforced concrete takes brackets directly. Hollow block usually means channels or frames spanning to the concrete.",
                  "<b>The panel thickness.</b> Edge fixings (Up-Down, pin, kerf) need about 30 mm of stone. Thinner hard stone and porcelain point to undercut anchors or the panel maker's own system. See <a href=\"" + u("thickness-and-fixing") + "\">thickness and fixing</a>.",
-                 "<b>Replaceability.</b> If single panels must be removable for maintenance, each panel needs its own fixings: undercut on rails does this.",
+                 "<b>Separate fixings.</b> Where the specification asks for each panel to be carried on its own fixings, not shared with its neighbours, undercut anchors on rails do this.",
                  "<b>The joints.</b> Open-joint ventilated facades suit rail systems; sealed joints suit hand-set fixings.",
                  "<b>Evidence required.</b> For natural stone, the assessed fixings we found in published sources are undercut anchors {{eta_hilti}}{{eta_fischer}}; some porcelain panel systems hold their own assessments {{laminam}}."))),
             ("Materials and brands", "Brackets, Sizes and Names",
@@ -183,7 +183,7 @@ def pages(h):
              ], O) +
              h.det("undercut+ucback", "Detail 06 · Section and elevation", "Undercut anchors on rails", [
                  ("How it carries", "An anchor locks by shape into an undercut hole in the back of the panel. A hanger on the anchor hooks over a horizontal aluminium rail, and the rails are screwed to vertical profiles fixed to the structure. Each panel hangs on its own and the face stays whole."),
-                 ("Typical use", "Thin hard stone, porcelain, large panels, and facades where single panels must be replaceable."),
+                 ("Typical use", "Thin hard stone, porcelain and large panels."),
                  ("Check before approval", "The anchor's assessment covers the stone, or tests are done; holes drilled with the maker's machine and checked with its gauge; number and position of anchors per the assessment and the engineer."),
                  ("Our experience", "Hilti undercut anchors on 30 mm natural stone and on 20 mm porcelain. The drawings show the arrangement as we build it: wall brackets, vertical profiles, horizontal rails, then the panels."),
              ], O)),
@@ -213,7 +213,7 @@ def pages(h):
              h.table(["System", "Strengths", "Limits"], [
                  ["Up-Down and PEN", "Economical and quick; known to every stone fixer; easy to adjust panel by panel.", "A kerf or a hole is cut in the panel edge, so the stone needs thickness there: typically 30 mm."],
                  ["Kerf rail", "The continuous rail brings the row to line by itself; fast on large regular surfaces.", "The kerf runs along the whole edge, so the stone must be sound and the kerf cut in the workshop."],
-                 ["Undercut anchors", "Nothing shows; no load on the panel edges; large panels; a single panel can be taken off and replaced.", "The highest cost; the holes need the maker's drilling machine and trained fixers."],
+                 ["Undercut anchors", "Nothing shows; no load on the panel edges; large panels; each panel hangs on its own fixings.", "The highest cost; the holes need the maker's drilling machine and trained fixers."],
              ], wide=True)),
             ("On site", "How We Set the Stone",
              h.prose(h.p("Our usual practice on Riyadh sites. The approved shop drawings and method statement govern on each project.")) +
@@ -537,11 +537,11 @@ def pages(h):
                  "Do not fill the ventilation gaps or open joints. Venting the cavity is part of how the facade works {{nsi_vert}}.",
                  "Do not replace a panel with a different stone, thickness or fixing without the engineer's approval.",
                  "Do not let trades lean ladders or scaffolding on unprotected panel edges."))),
-            ("Repairs", "Replacing a Panel",
+            ("Repairs", "Damaged Panels",
              h.prose(
-                 h.p("How a panel is replaced depends on the system:"),
-                 h.ul("<b>Undercut on rails:</b> each panel hangs alone and can be taken off and replaced on its own.", "<b>Pin, kerf and Up-Down:</b> the fixings sit in the joints and are shared with neighbours, so panels are released in sequence. This is work for the installer."),
-                 h.p("Sealant joints, where the facade has them, have a limited life and are replaced when they crack or lose adhesion. Contact us for any replacement during or after the warranty period."))),
+                 h.p("A cracked, chipped or loose panel is reported and assessed before anything is done to it. How a panel is released depends on the system:"),
+                 h.ul("<b>Undercut on rails:</b> each panel hangs on its own fixings.", "<b>Pin, kerf and Up-Down:</b> the fixings sit in the joints and are shared with neighbours, so panels are released in sequence.", "In both cases this is work for a specialist installer, never for cleaning or building staff."),
+                 h.p("Sealant joints, where the facade has them, have a limited life and are renewed when they crack or lose adhesion. Any repair keeps the approved stone, thickness and fixing unless the project's facade engineer approves a change."))),
         ])
 
     # ------------------------------------------------------------------ 7. glossary
@@ -617,7 +617,7 @@ def pages(h):
              h.table(["Option", "System", "Evidence it carries", "Typical use"], [
                  ["A · Economy / local", "Pin or Up-Down brackets, optionally on vertical C-channels, with locally available accessories", "Project calculation by the facade engineer; fixing tests in the project stone; material certificates per batch", "Stone of 30 mm and more on concrete or solid masonry"],
                  ["B · Engineered system", "A proprietary rail and bracket system with the system supplier's design", "The supplier's calculation, shop drawings and data sheets for the project", "Ventilated facades, weak infill walls, regular grids"],
-                 ["C · Assessed undercut anchors", "Undercut anchors holding a European Technical Assessment, on horizontal rails", "The anchor's assessment and declaration of performance, with stone-specific resistance from the assessment or from tests {{eta_hilti}}{{eta_fischer}}", "Thin hard stone, porcelain, large panels, replaceable panels"],
+                 ["C · Assessed undercut anchors", "Undercut anchors holding a European Technical Assessment, on horizontal rails", "The anchor's assessment and declaration of performance, with stone-specific resistance from the assessment or from tests {{eta_hilti}}{{eta_fischer}}", "Thin hard stone, porcelain, large panels"],
              ]) +
              h.prose(h.p("The specifier keeps one option per stone type and deletes the others. An assessment describes the anchor; whether it covers a particular stone is confirmed with the manufacturer, and stone not listed needs tests {{hilti_hsu}}."))),
             ("Contents", "What the Document Covers",

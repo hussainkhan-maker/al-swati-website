@@ -82,7 +82,7 @@ for i, h in enumerate(("Option", "System", "Evidence it carries", "Typical use")
     t.rows[0].cells[i].paragraphs[0].add_run(h).bold = True
 for row in (("A – Economy / local", "Pin (dowel) or Up-Down brackets, optionally on vertical C-channels, with locally available accessories", "Project calculation by the facade engineer; fixing tests in the project stone; material certificates per batch", "Stone of 30 mm and more on concrete or solid masonry"),
             ("B – Engineered system", "Proprietary rail and bracket system with the system supplier's design", "Supplier's calculation, shop drawings and data sheets for the project", "Ventilated facades, weak infill walls, regular grids"),
-            ("C – Assessed undercut anchors", "Undercut anchors holding a European Technical Assessment (ETA), on horizontal rails", "ETA and declaration of performance; stone-specific resistance from the ETA or from tests", "Thin hard stone, porcelain, large panels, replaceable panels")):
+            ("C – Assessed undercut anchors", "Undercut anchors holding a European Technical Assessment (ETA), on horizontal rails", "ETA and declaration of performance; stone-specific resistance from the ETA or from tests", "Thin hard stone, porcelain, large panels")):
     cells = t.add_row().cells
     for i, v in enumerate(row): cells[i].text = v
 for row in t.rows:
