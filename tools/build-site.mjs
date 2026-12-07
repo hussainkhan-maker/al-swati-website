@@ -165,6 +165,13 @@ const RELATED = {
     ["/marble-installation-riyadh/", "Marble installation in Riyadh"], ["/stone-cladding-cost-calculator/", "Stone cladding cost calculator"],
     ["/services/", "Stone, marble and porcelain facade services"], ["/projects/", "Our projects"]],
 };
+// a calculator box after the article's opening answer: on the site, people use the calculator when it is in front of them
+// (7 Dec 2026: 17 of 26 estimates came from the home page, where it sits on the page, and 9 from its own page)
+const calcCta = (html, ar) => {
+  const box = `<aside class="calc-cta"><div><b>${ar ? "كم تكلفة واجهتك؟" : "What would your facade cost?"}</b><span class="s">${ar ? "اختر الحجر ونظام التثبيت والمساحة، واحصل على نطاق السعر بالريال في دقيقة." : "Pick the stone, the fixing system and the area: a price range in SAR in one minute."}</span></div><a class="btn btn-gold" href="${ar ? "/ar/stone-cladding-cost-calculator/" : "/stone-cladding-cost-calculator/"}"><span>${ar ? "احسب التكلفة" : "Open the calculator"}</span></a></aside>`;
+  const i = html.indexOf("</p>");
+  return i < 0 ? box + html : html.slice(0, i + 4) + box + html.slice(i + 4);
+};
 const related = (ar, here = "") => `<h2>${ar ? "خدماتنا" : "Our services"}</h2><ul>${RELATED[ar ? "ar" : "en"].filter(([u]) => u !== here)
   .map(([u, t]) => `<li><a href="${u}">${t}</a></li>`).join("")}</ul>`;
 
@@ -178,7 +185,7 @@ function mainBlock(post, twin, upgrade) {
 <div class="bmeta"><span class="cat">${ar ? "دليل عملي" : "Guide"}</span><span>▣ ${upgrade ? (ar ? "آخر تحديث " : "Updated ") : ""}${dateText(upgrade ? post.updated_at || post.published_at : post.published_at, ar)}</span><span>👤 ${ar ? "فريق شركة السواتي للمقاولات" : "AL-Swati Contracting Team"}</span></div>
 <h1>${esc(post.title)}</h1>${post.meta_description ? `<p class="lead">${esc(post.meta_description)}</p>` : ""}
 ${twinLink}
-<div class="body">${md(post.body)}${related(ar, pathOf(post))}</div>${tags ? `<div class="ptags">${tags}</div>` : ""}
+<div class="body">${calcCta(md(post.body), ar)}${related(ar, pathOf(post))}</div>${tags ? `<div class="ptags">${tags}</div>` : ""}
 <p style="margin-top:40px"><a class="link-gold" href="${ar ? "/ar/contact/" : "/contact/"}">${ar ? "→ اطلب زيارة موقع مجانية وعرض سعر" : "Request a free site visit and quote →"}</a></p></article>
 </main>`;
 }

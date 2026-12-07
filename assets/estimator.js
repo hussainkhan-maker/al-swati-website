@@ -293,7 +293,9 @@
     }
     var share = f.querySelector('.ec-share');
     if (share) share.addEventListener('click', function () {
-      var r = last.r, url = location.origin + location.pathname, t = L.share + '\n' + (out('summary') ? out('summary').textContent : '') + '\n' +
+      // the link opens the calculator with the same choices, so whoever gets it sees this estimate and can change it
+      var sec = f.closest('[id]'), q = [pick('type'), pick('material'), size(), pick('fixing'), last.a, frame(), eng() ? 1 : 0].join('.');
+      var r = last.r, url = location.origin + location.pathname + '?e=' + q + (sec ? '#' + sec.id : ''), t = L.share + '\n' + (out('summary') ? out('summary').textContent : '') + '\n' +
         (ar ? '⁦' + n0(r.lo) + ' – ' + n0(r.hi) + '⁩ ' + L.sar : L.sar + ' ' + n0(r.lo) + ' – ' + n0(r.hi)) + '\n' + url;
       if (navigator.share) navigator.share({ text: t }).catch(function () {}); else window.open('https://wa.me/?text=' + encodeURIComponent(t), '_blank', 'noopener');
       try { erp({ action: 'event', kind: 'estimate_share', page: location.pathname, lang: ar ? 'ar' : 'en' }).catch(function () {}); } catch (e) {}
@@ -318,6 +320,16 @@
         .then(function () { btn.disabled = false; if (!w) location.href = wa; });
     });
 
+    // a shared estimate (?e=type.material.size.fixing.area.frame.eng) opens with the same choices
+    var shared = (location.search.match(/[?&]e=([a-z0-9.]+)/i) || [])[1];
+    if (shared) {
+      var sv = shared.split('.'), tick = function (n, v) { var x = v && f.querySelector('input[name=' + n + '][value="' + v + '"]'); if (x) x.checked = true; };
+      tick('type', sv[0]); tick('material', sv[1]); tick('size', sv[2]); tick('fixing', sv[3]);
+      if (+sv[4] > 0) num.value = +sv[4];
+      tick('frame', sv[5]); if (engBox) engBox.checked = sv[6] === '1';
+      try { erp({ action: 'event', kind: 'estimate_open', page: location.pathname, lang: ar ? 'ar' : 'en', ref: document.referrer, utm: utm }).catch(function () {}); } catch (e) {}
+    }
     num.value = area(); range.value = toSlider(area()); show();
+    if (shared && wiz) go(steps().length, false); // phones: straight to the result
   });
 })();

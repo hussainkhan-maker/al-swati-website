@@ -1496,3 +1496,9 @@ html[dir=rtl] .ec-steps button{font:500 12px/1.25 "Tajawal",sans-serif}
 .ec-wiz .est-in{min-height:300px}
 @media (prefers-reduced-motion:reduce){.ec-steps i{transition:none}}
 .ec-wiz .ec-nav{padding-bottom:2px}
+/* a calculator box near the top of every blog article (tools/build-site.mjs calcCta) */
+.post .calc-cta{display:flex;align-items:center;justify-content:space-between;gap:14px 24px;flex-wrap:wrap;margin:28px 0;padding:20px 22px;border:1px solid rgba(201,167,74,.45);background:#171717}
+.post .calc-cta b{display:block;font-size:19px;line-height:1.3;color:var(--text);margin-bottom:4px}
+.post .calc-cta .s{display:block;color:var(--muted);font-size:14px;line-height:1.5}
+.post .body .calc-cta a.btn{color:#1a1a1a;text-decoration:none;flex:0 0 auto;padding:13px 22px}
+@media (max-width:640px){.post .body .calc-cta a.btn{width:100%;justify-content:center}}
