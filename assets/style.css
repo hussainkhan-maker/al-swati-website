@@ -1502,3 +1502,21 @@ html[dir=rtl] .ec-steps button{font:500 12px/1.25 "Tajawal",sans-serif}
 .post .calc-cta .s{display:block;color:var(--muted);font-size:14px;line-height:1.5}
 .post .body .calc-cta a.btn{color:#1a1a1a;text-decoration:none;flex:0 0 auto;padding:13px 22px}
 @media (max-width:640px){.post .body .calc-cta a.btn{width:100%;justify-content:center}}
+/* phones: links and buttons at least 40 px tall for a thumb, and the smallest labels up to 12 px */
+@media (max-width:640px){
+  .ftr li{margin-bottom:0;min-height:40px;display:flex;align-items:center}
+  .ftr li>a{display:flex;align-items:center;min-height:40px;flex:1}
+  .fbot div{align-items:center}
+  .fbot a{display:inline-flex;align-items:center;min-height:40px}
+  .hdr .wrap>.lang,.ec-steps button,.ec-dock button{min-height:40px}
+  .hdr .logo{display:flex;align-items:center;min-height:40px}
+  .tags a{display:inline-flex;align-items:center;min-height:40px}
+  .share .sb a,.share .sb button{padding:11px 16px}
+  .link-gold,.est-crumbs a{padding-block:10px;margin-block:-10px}
+  .bcard .link-gold{margin-top:10px}
+  .fc-card .link-gold{margin-top:8px}
+  .cta-split .contact-lines a{min-height:40px;margin-bottom:0}
+  .pt small,.ec-c small,.syscard .n,.bmeta .cat,.fc-tb dt,.hint3d,.cap3d,.ec-dock small,.pcard .r3d,.est-table thead th,body.tc-page .tc-spec thead th{font-size:12px}
+  .ec-steps button{font-size:12px}
+  .form .note{font-size:13px}
+}
