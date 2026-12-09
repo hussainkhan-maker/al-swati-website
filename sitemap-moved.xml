@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Old addresses that now redirect to the current pages (old site without the final slash, and merged posts).
+     Listed only so Google reads them again, sees the redirect and drops them. Remove this file once Search Console
+     shows them all as "Page with redirect" or excluded (check after 6 Jan 2027). -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<url><loc>https://al-swaticontracting.com/about</loc><lastmod>2026-12-10</lastmod></url>
+<url><loc>https://al-swaticontracting.com/projects</loc><lastmod>2026-12-10</lastmod></url>
+<url><loc>https://al-swaticontracting.com/blog</loc><lastmod>2026-12-10</lastmod></url>
+<url><loc>https://al-swaticontracting.com/terms</loc><lastmod>2026-12-10</lastmod></url>
+<url><loc>https://al-swaticontracting.com/services</loc><lastmod>2026-12-10</lastmod></url>
+<url><loc>https://al-swaticontracting.com/contact</loc><lastmod>2026-12-10</lastmod></url>
+<url><loc>https://al-swaticontracting.com/ar</loc><lastmod>2026-12-10</lastmod></url>
+<url><loc>https://al-swaticontracting.com/ar/about</loc><lastmod>2026-12-10</lastmod></url>
+<url><loc>https://al-swaticontracting.com/ar/contact</loc><lastmod>2026-12-10</lastmod></url>
+<url><loc>https://al-swaticontracting.com/ar/privacy</loc><lastmod>2026-12-10</lastmod></url>
+<url><loc>https://al-swaticontracting.com/ar/services</loc><lastmod>2026-12-10</lastmod></url>
+<url><loc>https://al-swaticontracting.com/blog/how-to-choose-stone-cladding-contractor-riyadh</loc><lastmod>2026-12-10</lastmod></url>
+<url><loc>https://al-swaticontracting.com/blog/stone-cladding-vs-porcelain-riyadh</loc><lastmod>2026-12-10</lastmod></url>
+<url><loc>https://al-swaticontracting.com/ar/blog/mechanical-stone-installation-price-riyadh-guide/</loc><lastmod>2026-12-10</lastmod></url>
+<url><loc>https://al-swaticontracting.com/blog/facade-design-development-in-riyadh-stone-cladding-guide/</loc><lastmod>2026-12-10</lastmod></url>
+<url><loc>https://al-swaticontracting.com/ar/blog/facade-design-development-in-riyadh-stone-cladding-guide/</loc><lastmod>2026-12-10</lastmod></url>
+<url><loc>https://al-swaticontracting.com/blog/stone-cladding-contractor-riyadh-ar/</loc><lastmod>2026-12-10</lastmod></url>
+</urlset>

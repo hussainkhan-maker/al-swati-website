@@ -25,3 +25,4 @@ Allow: /llms.txt
 Allow: /llms-full.txt
 
 Sitemap: https://al-swaticontracting.com/sitemap.xml
+Sitemap: https://al-swaticontracting.com/sitemap-moved.xml
