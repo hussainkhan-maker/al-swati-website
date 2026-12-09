@@ -754,6 +754,22 @@ function withLanding(h) {
   for (const [after, add] of LANDING) { const i = h.indexOf(after); if (i >= 0 && !h.includes(add.trim())) h = h.slice(0, i + after.length) + add + h.slice(i + after.length); }
   return h;
 }
+// each hand-made page's own share picture (tools/share-images.json, 10 Dec 2026): a real project photo, 1200x630, with its
+// description, in og:image, twitter:image and the page's own JSON-LD (the business block keeps the company picture)
+let SHARE_MAP = {};
+try { SHARE_MAP = JSON.parse(readFileSync(p("tools/share-images.json"), "utf8")); } catch { SHARE_MAP = {}; }
+function withShare(h) {
+  const m = h.match(/<link rel="canonical" href="https:\/\/al-swaticontracting\.com([^"]*)">/), e = m && SHARE_MAP[m[1]];
+  if (!e) return h;
+  const ar = /<html[^>]*lang="ar/.test(h), img = SITE + e.img, alt = esc(ar ? e.alt.ar : e.alt.en);
+  h = h.replace(/<meta property="og:image" content="[^"]*">/, `<meta property="og:image" content="${img}">`)
+       .replace(/<meta name="twitter:image" content="[^"]*">/, `<meta name="twitter:image" content="${img}">`);
+  if (/<meta property="og:image:alt" content="[^"]*">/.test(h)) h = h.replace(/<meta property="og:image:alt" content="[^"]*">/, `<meta property="og:image:alt" content="${alt}">`);
+  else h = h.replace(/(<meta property="og:image:type" content="[^"]*">|<meta property="og:image" content="[^"]*">)/, `$1\n<meta property="og:image:alt" content="${alt}">`);
+  if (/<meta name="twitter:image:alt" content="[^"]*">/.test(h)) h = h.replace(/<meta name="twitter:image:alt" content="[^"]*">/, `<meta name="twitter:image:alt" content="${alt}">`);
+  else h = h.replace(/(<meta name="twitter:image" content="[^"]*">)/, `$1\n<meta name="twitter:image:alt" content="${alt}">`);
+  return h.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, (b) => /"@type":\s*"GeneralContractor"/.test(b) ? b : b.split(SITE + SHARE_JPG).join(img));
+}
 // the "For Architects & Consultants" section (/for-consultants/): last in every page's Services menu and the footer's Services list
 const CONSULT = [
   ['<div class="dd"><a href="/services/"', '<a href="/for-consultants/"><b>For Architects &amp; Consultants</b><small>Process, fixing systems &amp; guide specification</small></a>',
@@ -852,7 +868,7 @@ function fixHtml(h) {
     h = h.replace(/<meta property="og:image" content="[^"]+\.webp">/, `<meta property="og:image" content="${SITE}${SHARE_JPG}">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta property="og:image:type" content="image/jpeg">`);
     if (!/name="twitter:image"/.test(h)) h = h.replace(/(<meta name="twitter:card"[^>]*>)/, `$1\n<meta name="twitter:image" content="${SITE}${SHARE_JPG}">`);
   }
-  return h;
+  return withShare(h);
 }
 async function fixHead() {
   let changed = 0;

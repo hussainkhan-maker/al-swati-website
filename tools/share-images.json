@@ -1,0 +1,338 @@
+{
+ "/about/": {
+  "img": "/images/share/about.jpg",
+  "alt": {
+   "en": "New limestone panels on site below a stone-clad block of the Al Aqiq tower",
+   "ar": "ألواح حجر جيري جديدة في الموقع أسفل كتلة حجرية مركّبة في برج العقيق"
+  }
+ },
+ "/ar/about/": {
+  "img": "/images/share/about.jpg",
+  "alt": {
+   "en": "New limestone panels on site below a stone-clad block of the Al Aqiq tower",
+   "ar": "ألواح حجر جيري جديدة في الموقع أسفل كتلة حجرية مركّبة في برج العقيق"
+  }
+ },
+ "/contact/": {
+  "img": "/images/share/contact.jpg",
+  "alt": {
+   "en": "Main entrance of the Al Aqiq tower between two sloping limestone walls",
+   "ar": "المدخل الرئيسي لبرج العقيق بين جدارين مائلين من الحجر الجيري"
+  }
+ },
+ "/ar/contact/": {
+  "img": "/images/share/contact.jpg",
+  "alt": {
+   "en": "Main entrance of the Al Aqiq tower between two sloping limestone walls",
+   "ar": "المدخل الرئيسي لبرج العقيق بين جدارين مائلين من الحجر الجيري"
+  }
+ },
+ "/services/": {
+  "img": "/images/share/services.jpg",
+  "alt": {
+   "en": "Front of the tower from across the street: limestone walls rising in front of blue glass",
+   "ar": "واجهة البرج من الجهة المقابلة للشارع: جدران الحجر الجيري ترتفع أمام الزجاج الأزرق"
+  }
+ },
+ "/ar/services/": {
+  "img": "/images/share/services.jpg",
+  "alt": {
+   "en": "Front of the tower from across the street: limestone walls rising in front of blue glass",
+   "ar": "واجهة البرج من الجهة المقابلة للشارع: جدران الحجر الجيري ترتفع أمام الزجاج الأزرق"
+  }
+ },
+ "/stone-cladding-riyadh/": {
+  "img": "/images/share/stone-cladding-riyadh.jpg",
+  "alt": {
+   "en": "Front wall of the tower in Riyadh limestone, with lighter and darker panels in a checker pattern near the top",
+   "ar": "الجدار الأمامي للبرج من حجر الرياض، وألواح فاتحة وأغمق بنمط شطرنجي قرب أعلاه"
+  }
+ },
+ "/ar/stone-cladding-riyadh/": {
+  "img": "/images/share/stone-cladding-riyadh.jpg",
+  "alt": {
+   "en": "Front wall of the tower in Riyadh limestone, with lighter and darker panels in a checker pattern near the top",
+   "ar": "الجدار الأمامي للبرج من حجر الرياض، وألواح فاتحة وأغمق بنمط شطرنجي قرب أعلاه"
+  }
+ },
+ "/marble-installation-riyadh/": {
+  "img": "/images/share/marble-installation-riyadh.jpg",
+  "alt": {
+   "en": "Front of the Irqa building with travertine facades on both sides of the entrance",
+   "ar": "واجهة مبنى عرقة بالترافرتين على جانبي المدخل"
+  }
+ },
+ "/ar/marble-installation-riyadh/": {
+  "img": "/images/share/marble-installation-riyadh.jpg",
+  "alt": {
+   "en": "Front of the Irqa building with travertine facades on both sides of the entrance",
+   "ar": "واجهة مبنى عرقة بالترافرتين على جانبي المدخل"
+  }
+ },
+ "/ar/mechanical-stone-installation/": {
+  "img": "/images/share/mechanical-stone-installation.jpg",
+  "alt": {
+   "en": "Close view of the limestone panels and their even joints beside the entrance canopy",
+   "ar": "منظر قريب لألواح الحجر الجيري وفواصلها المنتظمة بجانب مظلة المدخل"
+  }
+ },
+ "/ar/villa-stone-facades-riyadh/": {
+  "img": "/images/share/villa-stone-facades-riyadh.jpg",
+  "alt": {
+   "en": "Corner of a villa in Diriyah clad in yellow Riyadh stone, with a canopy over the entrance",
+   "ar": "زاوية فيلا في الدرعية مركّب عليها حجر الرياض الأصفر، مع مظلة فوق المدخل"
+  }
+ },
+ "/projects/": {
+  "img": "/images/share/projects.jpg",
+  "alt": {
+   "en": "White Riyadh stone and glass facade in Irqa, Riyadh, installed by AL-Swati",
+   "ar": "واجهة من حجر الرياض الأبيض والزجاج في عرقة بالرياض، من تنفيذ شركة السواتي للمقاولات"
+  }
+ },
+ "/ar/projects/": {
+  "img": "/images/share/projects.jpg",
+  "alt": {
+   "en": "White Riyadh stone and glass facade in Irqa, Riyadh, installed by AL-Swati",
+   "ar": "واجهة من حجر الرياض الأبيض والزجاج في عرقة بالرياض، من تنفيذ شركة السواتي للمقاولات"
+  }
+ },
+ "/stone-cladding-cost-calculator/": {
+  "img": "/images/share/stone-cladding-cost-calculator.jpg",
+  "alt": {
+   "en": "Chiselled stone piers and white stone walls under the canopy of the Irqa building",
+   "ar": "أعمدة من الحجر المنحوت وجدران من الحجر الأبيض تحت المظلة في مبنى عرقة"
+  }
+ },
+ "/ar/stone-cladding-cost-calculator/": {
+  "img": "/images/share/stone-cladding-cost-calculator.jpg",
+  "alt": {
+   "en": "Chiselled stone piers and white stone walls under the canopy of the Irqa building",
+   "ar": "أعمدة من الحجر المنحوت وجدران من الحجر الأبيض تحت المظلة في مبنى عرقة"
+  }
+ },
+ "/blog/": {
+  "img": "/images/share/blog.jpg",
+  "alt": {
+   "en": "Two towers of the development with porcelain on the podium and around the window strips",
+   "ar": "البرجان في المشروع وبورسلان على المنصة وحول شرائط النوافذ"
+  }
+ },
+ "/ar/blog/": {
+  "img": "/images/share/blog.jpg",
+  "alt": {
+   "en": "Two towers of the development with porcelain on the podium and around the window strips",
+   "ar": "البرجان في المشروع وبورسلان على المنصة وحول شرائط النوافذ"
+  }
+ },
+ "/blog/how-to-choose-stone-cladding-contractor-riyadh/": {
+  "img": "/images/share/choose-stone-cladding-contractor-riyadh.jpg",
+  "alt": {
+   "en": "Tower in Al Aqiq with limestone cladding in progress beside a finished curved tower",
+   "ar": "برج في حي العقيق أثناء تركيب الحجر الجيري بجوار برج منحني مكتمل"
+  }
+ },
+ "/ar/blog/stone-cladding-contractor-riyadh/": {
+  "img": "/images/share/choose-stone-cladding-contractor-riyadh.jpg",
+  "alt": {
+   "en": "Tower in Al Aqiq with limestone cladding in progress beside a finished curved tower",
+   "ar": "برج في حي العقيق أثناء تركيب الحجر الجيري بجوار برج منحني مكتمل"
+  }
+ },
+ "/blog/stone-cladding-vs-porcelain-riyadh/": {
+  "img": "/images/share/stone-cladding-vs-porcelain-riyadh.jpg",
+  "alt": {
+   "en": "Three-storey building with porcelain piers between tall windows and a covered walkway",
+   "ar": "مبنى من ثلاثة أدوار ببورسلان بين النوافذ الطويلة وممر مسقوف"
+  }
+ },
+ "/ar/blog/mechanical-vs-cement-stone-installation/": {
+  "img": "/images/share/mechanical-vs-cement-stone-installation.jpg",
+  "alt": {
+   "en": "Corner of the Irqa building with white stone walls and chiselled stone columns at ground level",
+   "ar": "زاوية المبنى في عرقة بجدران من الحجر الأبيض وأعمدة من الحجر المنحوت في الدور الأرضي"
+  }
+ },
+ "/technical-specs/": {
+  "img": "/images/share/technical-specs.jpg",
+  "alt": {
+   "en": "Vertical fins and limestone panels on the side of the tower",
+   "ar": "الزعانف الرأسية وألواح حجر الرياض على جانب البرج"
+  }
+ },
+ "/ar/technical-specs/": {
+  "img": "/images/share/technical-specs.jpg",
+  "alt": {
+   "en": "Vertical fins and limestone panels on the side of the tower",
+   "ar": "الزعانف الرأسية وألواح حجر الرياض على جانب البرج"
+  }
+ },
+ "/for-consultants/": {
+  "img": "/images/share/for-consultants.jpg",
+  "alt": {
+   "en": "Side of the tower with a row of angled limestone walls along the glass",
+   "ar": "جانب البرج وعليه صف من جدران الحجر الجيري المائلة على امتداد الزجاج"
+  }
+ },
+ "/ar/for-consultants/": {
+  "img": "/images/share/for-consultants.jpg",
+  "alt": {
+   "en": "Side of the tower with a row of angled limestone walls along the glass",
+   "ar": "جانب البرج وعليه صف من جدران الحجر الجيري المائلة على امتداد الزجاج"
+  }
+ },
+ "/for-consultants/how-we-deliver/": {
+  "img": "/images/share/for-consultants-how-we-deliver.jpg",
+  "alt": {
+   "en": "Double-height tower entrance with limestone side walls and scaffolding, Al Aqiq, Riyadh",
+   "ar": "مدخل البرج المزدوج الارتفاع بجدران من الحجر الجيري والسقالات في حي العقيق بالرياض"
+  }
+ },
+ "/ar/for-consultants/how-we-deliver/": {
+  "img": "/images/share/for-consultants-how-we-deliver.jpg",
+  "alt": {
+   "en": "Double-height tower entrance with limestone side walls and scaffolding, Al Aqiq, Riyadh",
+   "ar": "مدخل البرج المزدوج الارتفاع بجدران من الحجر الجيري والسقالات في حي العقيق بالرياض"
+  }
+ },
+ "/for-consultants/fixing-systems/": {
+  "img": "/images/share/for-consultants-fixing-systems.jpg",
+  "alt": {
+   "en": "Tower entrance in Al Aqiq with vertical limestone fins and the canopy's steel substructure",
+   "ar": "مدخل البرج في حي العقيق مع زعانف رأسية من الحجر الجيري والهيكل المعدني للمظلة"
+  }
+ },
+ "/ar/for-consultants/fixing-systems/": {
+  "img": "/images/share/for-consultants-fixing-systems.jpg",
+  "alt": {
+   "en": "Tower entrance in Al Aqiq with vertical limestone fins and the canopy's steel substructure",
+   "ar": "مدخل البرج في حي العقيق مع زعانف رأسية من الحجر الجيري والهيكل المعدني للمظلة"
+  }
+ },
+ "/for-consultants/typical-details/": {
+  "img": "/images/share/for-consultants-typical-details.jpg",
+  "alt": {
+   "en": "Travertine wing with tall windows in deep stone reveals and brown bands, Irqa",
+   "ar": "جناح من الترافرتين بنوافذ طويلة داخل تجاويف حجرية عميقة وأشرطة بنية في عرقة"
+  }
+ },
+ "/ar/for-consultants/typical-details/": {
+  "img": "/images/share/for-consultants-typical-details.jpg",
+  "alt": {
+   "en": "Travertine wing with tall windows in deep stone reveals and brown bands, Irqa",
+   "ar": "جناح من الترافرتين بنوافذ طويلة داخل تجاويف حجرية عميقة وأشرطة بنية في عرقة"
+  }
+ },
+ "/for-consultants/brand-systems/": {
+  "img": "/images/share/for-consultants-brand-systems.jpg",
+  "alt": {
+   "en": "Tower entrance with a porcelain canopy and porcelain columns",
+   "ar": "مدخل البرج بمظلة وأعمدة من البورسلان"
+  }
+ },
+ "/ar/for-consultants/brand-systems/": {
+  "img": "/images/share/for-consultants-brand-systems.jpg",
+  "alt": {
+   "en": "Tower entrance with a porcelain canopy and porcelain columns",
+   "ar": "مدخل البرج بمظلة وأعمدة من البورسلان"
+  }
+ },
+ "/for-consultants/stone-materials/": {
+  "img": "/images/share/for-consultants-stone-materials.jpg",
+  "alt": {
+   "en": "Close view of vertical-grain travertine panels and window reveals on the Irqa building",
+   "ar": "لقطة قريبة لألواح الترافرتين بعروقها الرأسية وتجاويف النوافذ في مبنى عرقة"
+  }
+ },
+ "/ar/for-consultants/stone-materials/": {
+  "img": "/images/share/for-consultants-stone-materials.jpg",
+  "alt": {
+   "en": "Close view of vertical-grain travertine panels and window reveals on the Irqa building",
+   "ar": "لقطة قريبة لألواح الترافرتين بعروقها الرأسية وتجاويف النوافذ في مبنى عرقة"
+  }
+ },
+ "/for-consultants/thickness-and-fixing/": {
+  "img": "/images/share/for-consultants-thickness-and-fixing.jpg",
+  "alt": {
+   "en": "Side tower clad in chiselled Riyadh stone beside white stone fins, Irqa, Riyadh",
+   "ar": "برج جانبي مركّب عليه حجر الرياض المنحوت بجوار زعانف الحجر الأبيض في حي عرقة"
+  }
+ },
+ "/ar/for-consultants/thickness-and-fixing/": {
+  "img": "/images/share/for-consultants-thickness-and-fixing.jpg",
+  "alt": {
+   "en": "Side tower clad in chiselled Riyadh stone beside white stone fins, Irqa, Riyadh",
+   "ar": "برج جانبي مركّب عليه حجر الرياض المنحوت بجوار زعانف الحجر الأبيض في حي عرقة"
+  }
+ },
+ "/for-consultants/quality/": {
+  "img": "/images/share/for-consultants-quality.jpg",
+  "alt": {
+   "en": "Front of the Irqa building with white stone frames dividing dark glass curtain walls",
+   "ar": "واجهة مبنى عرقة بإطارات من الحجر الأبيض تقسم الواجهات الزجاجية الداكنة"
+  }
+ },
+ "/ar/for-consultants/quality/": {
+  "img": "/images/share/for-consultants-quality.jpg",
+  "alt": {
+   "en": "Front of the Irqa building with white stone frames dividing dark glass curtain walls",
+   "ar": "واجهة مبنى عرقة بإطارات من الحجر الأبيض تقسم الواجهات الزجاجية الداكنة"
+  }
+ },
+ "/for-consultants/maintenance/": {
+  "img": "/images/share/for-consultants-maintenance.jpg",
+  "alt": {
+   "en": "Side view of the travertine-clad commercial building in Irqa with a mosque minaret behind",
+   "ar": "منظر جانبي للمبنى التجاري المركّب عليه الترافرتين في عرقة ومئذنة مسجد خلفه"
+  }
+ },
+ "/ar/for-consultants/maintenance/": {
+  "img": "/images/share/for-consultants-maintenance.jpg",
+  "alt": {
+   "en": "Side view of the travertine-clad commercial building in Irqa with a mosque minaret behind",
+   "ar": "منظر جانبي للمبنى التجاري المركّب عليه الترافرتين في عرقة ومئذنة مسجد خلفه"
+  }
+ },
+ "/for-consultants/glossary/": {
+  "img": "/images/share/for-consultants-glossary.jpg",
+  "alt": {
+   "en": "White Riyadh stone pilasters around the glass facade and parking entrance of a building in Irqa",
+   "ar": "أعمدة من حجر الرياض الأبيض حول الواجهة الزجاجية ومدخل المواقف في مبنى بحي عرقة"
+  }
+ },
+ "/ar/for-consultants/glossary/": {
+  "img": "/images/share/for-consultants-glossary.jpg",
+  "alt": {
+   "en": "White Riyadh stone pilasters around the glass facade and parking entrance of a building in Irqa",
+   "ar": "أعمدة من حجر الرياض الأبيض حول الواجهة الزجاجية ومدخل المواقف في مبنى بحي عرقة"
+  }
+ },
+ "/for-consultants/specification/": {
+  "img": "/images/share/for-consultants-specification.jpg",
+  "alt": {
+   "en": "Looking up the limestone wall of the tower between its balconies",
+   "ar": "منظر من الأسفل لجدار البرج من حجر الرياض بين الشرفات"
+  }
+ },
+ "/ar/for-consultants/specification/": {
+  "img": "/images/share/for-consultants-specification.jpg",
+  "alt": {
+   "en": "Looking up the limestone wall of the tower between its balconies",
+   "ar": "منظر من الأسفل لجدار البرج من حجر الرياض بين الشرفات"
+  }
+ },
+ "/for-consultants/send-drawings/": {
+  "img": "/images/share/for-consultants-send-drawings.jpg",
+  "alt": {
+   "en": "Side view of a glass and white stone commercial building in Irqa, Riyadh",
+   "ar": "منظر جانبي لمبنى تجاري من الزجاج والحجر الأبيض في حي عرقة بالرياض"
+  }
+ },
+ "/ar/for-consultants/send-drawings/": {
+  "img": "/images/share/for-consultants-send-drawings.jpg",
+  "alt": {
+   "en": "Side view of a glass and white stone commercial building in Irqa, Riyadh",
+   "ar": "منظر جانبي لمبنى تجاري من الزجاج والحجر الأبيض في حي عرقة بالرياض"
+  }
+ }
+}
