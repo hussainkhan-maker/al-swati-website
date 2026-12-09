@@ -112,7 +112,7 @@ let HAS_SHARE = false; // the JPG share picture exists (made by tools/make-icons
 const shareImg = (post) => (post.image_url && !/\.webp(\?|$)/i.test(post.image_url) ? post.image_url : HAS_SHARE ? SHARE_JPG : imgOf(post));
 
 function headBlock(post, twin, url, upgrade) {
-  const ar = post.lang === "ar", brand = ar ? "شركة السواتي" : "AL-Swati";
+  const ar = post.lang === "ar", brand = ar ? "شركة السواتي للمقاولات" : "AL-Swati";
   const title = `${post.title} | ${brand}`, desc = post.meta_description || "";
   const img = abs(shareImg(post)), jpg = img.endsWith(SHARE_JPG);
   const alt = (lang, u) => `<link rel="alternate" hreflang="${lang}" href="${abs(u)}">`;
@@ -178,7 +178,7 @@ const related = (ar, here = "") => `<h2>${ar ? "خدماتنا" : "Our services"
 function mainBlock(post, twin, upgrade) {
   const ar = post.lang === "ar", list = ar ? "/ar/blog/" : "/blog/";
   const tags = (post.keywords || []).slice(0, 6).map((k) => `<span>#${esc(k)}</span>`).join("");
-  const twinLink = twin ? `<p class="twin"><a class="link-gold" href="${pathOf(twin)}" hreflang="${twin.lang}" lang="${twin.lang}">${twin.lang === "ar" ? "اقرأ هذا المقال بالعربية" : "Read this article in English"}</a></p>` : "";
+  const twinLink = twin ? `<p class="twin"><a class="link-gold" href="${pathOf(twin)}" hreflang="${twin.lang}" lang="${ar ? "ar" : twin.lang}">${twin.lang === "ar" ? "اقرأ هذا المقال بالعربية" : ar ? "اقرأ هذا المقال بالإنجليزية" : "Read this article in English"}</a></p>` : "";
   return `<main>
 <div class="post-hero"><img src="${esc(imgOf(post))}" alt="${esc(post.image_alt || post.title)}" fetchpriority="high" width="1280" height="720" decoding="async"></div>
 <article class="post"${ar ? ' dir="rtl"' : ""}>${upgrade ? "" : `<a class="back" href="${list}">${ar ? "→ العودة إلى المدونة" : "← Back to Blog"}</a>`}
@@ -363,7 +363,7 @@ function withAreas(html, areas, lang) { // put the block between <!--erp-areas--
 }
 
 function areaHead(post, twin, url, photos, business) {
-  const ar = post.lang === "ar", a = post.area, brand = ar ? "شركة السواتي" : "AL-Swati";
+  const ar = post.lang === "ar", a = post.area, brand = ar ? "شركة السواتي للمقاولات" : "AL-Swati";
   const title = `${post.title} | ${brand}`, desc = post.meta_description || "";
   const hero = photos[0]?.src, img = hero ? abs(hero) : abs(HAS_SHARE ? SHARE_JPG : DEFAULT_IMG);
   const alt = (lang, u) => `<link rel="alternate" hreflang="${lang}" href="${abs(u)}">`;
@@ -417,7 +417,7 @@ function areaMain(post, twin, photos, tplMain, areas, cases = []) {
   const hero = photos[0] || { src: DEFAULT_IMG, alt: a.h1 || post.title, size: { w: 1920, h: 1248 } };
   const wh = (x) => (x.size ? ` width="${x.size.w}" height="${x.size.h}"` : "");
   const stone = ar ? STONE_AR[a.stone] || a.stone : a.stone;
-  const twinLink = twin ? `<p class="twin"><a class="link-gold" href="${pathOf(twin)}" hreflang="${twin.lang}" lang="${twin.lang}">${twin.lang === "ar" ? "اقرأ هذه الصفحة بالعربية" : "Read this page in English"}</a></p>` : "";
+  const twinLink = twin ? `<p class="twin"><a class="link-gold" href="${pathOf(twin)}" hreflang="${twin.lang}" lang="${ar ? "ar" : twin.lang}">${twin.lang === "ar" ? "اقرأ هذه الصفحة بالعربية" : ar ? "اقرأ هذه الصفحة بالإنجليزية" : "Read this page in English"}</a></p>` : "";
   const gallery = photos.length ? `<section class="alt bt"><div class="wrap"><div class="eyebrow">${ar ? "من أعمالنا" : "Our Work"}</div><h2>${ar ? (a.kind === "road" ? `من أعمالنا على ${esc(place)}` : `من أعمالنا في ${esc(place)}`) : `Our Facade Work ${a.kind === "road" ? "on" : "in"} ${esc(place)}`}</h2>
 <div class="area-gallery">${photos.map((x, i) => `<figure><img src="${esc(x.src)}" alt="${esc(x.alt)}"${wh(x)} loading="${i ? "lazy" : "eager"}" decoding="async"><figcaption>${esc(x.alt)}</figcaption></figure>`).join("")}</div></div></section>` : "";
   const others = cases.filter((x) => x.lang === post.lang && x.area.district === a.district).map((x) => tagLink(pathOf(x), (ar ? "مشروع: " : "Project: ") + x.title)).join("")
@@ -560,7 +560,7 @@ async function withHome(html, cases, lang, keep) {
 }
 
 function caseHead(post, twin, url, photos, business) {
-  const ar = post.lang === "ar", a = post.area, brand = ar ? "شركة السواتي" : "AL-Swati";
+  const ar = post.lang === "ar", a = post.area, brand = ar ? "شركة السواتي للمقاولات" : "AL-Swati";
   const title = `${post.title} | ${brand}`, desc = post.meta_description || "";
   const hero = photos[0]?.src, img = hero ? abs(hero) : abs(HAS_SHARE ? SHARE_JPG : DEFAULT_IMG);
   const alt = (lang, u) => `<link rel="alternate" hreflang="${lang}" href="${abs(u)}">`;
@@ -614,7 +614,7 @@ function caseMain(post, twin, photos, areas, cases) {
   const facts = [[ar ? "الموقع" : "Location", `${place}${ar ? "، الرياض" : ", Riyadh"}`], [ar ? "نوع المبنى" : "Building", bn], [ar ? "المادة" : "Stone", stone], ...(a.scope ? [[ar ? "نطاق العمل" : "Scope", a.scope]] : []),
     ...(a.m2 ? [[ar ? "مساحة الواجهات" : "Facade area", `${n0(a.m2)} ${ar ? "م²" : "m²"}`]] : []), [ar ? "نظام التثبيت" : "Fixing system", (a.fixing || []).join(ar ? "، " : ", ") || (ar ? "تثبيت ميكانيكي" : "Mechanical fixing")],
     a.ongoing ? [ar ? "الحالة" : "Status", ar ? `قيد التنفيذ (${a.year})` : `In progress (${a.year})`] : [ar ? "سنة الإنجاز" : "Completed", String(a.year)], ...(a.client ? [[ar ? "العميل" : "Client", a.client]] : [])];
-  const twinLink = twin ? `<p class="twin"><a class="link-gold" href="${pathOf(twin)}" hreflang="${twin.lang}" lang="${twin.lang}">${twin.lang === "ar" ? "اقرأ هذه الصفحة بالعربية" : "Read this page in English"}</a></p>` : "";
+  const twinLink = twin ? `<p class="twin"><a class="link-gold" href="${pathOf(twin)}" hreflang="${twin.lang}" lang="${ar ? "ar" : twin.lang}">${twin.lang === "ar" ? "اقرأ هذه الصفحة بالعربية" : ar ? "اقرأ هذه الصفحة بالإنجليزية" : "Read this page in English"}</a></p>` : "";
   const gallery = photos.length ? `<section class="alt bt"><div class="wrap"><div class="eyebrow">${ar ? "صور المشروع" : "Project Photos"}</div><h2>${esc(a.h1 || post.title)}</h2>
 <div class="area-gallery">${photos.map((x, i) => `<figure><img src="${esc(x.src)}" alt="${esc(x.alt)}"${wh(x)} loading="${i ? "lazy" : "eager"}" decoding="async"><figcaption>${esc(x.alt)}</figcaption></figure>`).join("")}</div></div></section>` : "";
   const district = areas.find((x) => x.lang === post.lang && x.area.district === a.district);
@@ -782,7 +782,7 @@ function withSocial(h) {
   const f = h.indexOf('<footer class="ftr">'), ci = f < 0 ? -1 : h.indexOf('<ul class="ci">', f), end = ci < 0 ? -1 : h.indexOf("</ul>", ci);
   if (end < 0) return h;
   const ar = /<html[^>]*lang="ar/.test(h);
-  const icons = SOCIAL.map(([n, u, svg, who]) => `<a href="${u}" target="_blank" rel="noopener me" aria-label="${n}${who ? " - " + (ar ? who.ar : who.en) : ar ? " - شركة السواتي" : " - AL-Swati Contracting"}"><svg viewBox="0 0 24 24" aria-hidden="true">${svg}</svg></a>`).join("");
+  const icons = SOCIAL.map(([n, u, svg, who]) => `<a href="${u}" target="_blank" rel="noopener me" aria-label="${n}${who ? " - " + (ar ? who.ar : who.en) : ar ? " - شركة السواتي للمقاولات" : " - AL-Swati Contracting"}"><svg viewBox="0 0 24 24" aria-hidden="true">${svg}</svg></a>`).join("");
   return h.slice(0, end + 5) + `<!--social--><div class="social">${icons}</div><!--/social-->` + h.slice(end + 5);
 }
 function withSameAs(h) {

@@ -224,7 +224,7 @@ def page(lang, slug, pg, titles):
 <meta property="og:description" content="{D}">
 <meta property="og:url" content="{url}">
 <meta property="og:type" content="article">
-<meta property="og:site_name" content="AL-Swati Contracting">
+<meta property="og:site_name" content="{"شركة السواتي للمقاولات" if lang == "ar" else "AL-Swati Contracting"}">
 <meta property="og:locale" content="{loc[0]}">
 <meta property="og:locale:alternate" content="{loc[1]}">
 <meta property="og:image" content="{SITE}/images/share/al-swati-stone-facades.jpg">
