@@ -28,3 +28,12 @@ images/blog/choose-stone-contractor-riyadh.jpg https://d8j0ntlcm91z4.cloudfront.
 images/blog/choose-stone-contractor-riyadh-ar.jpg https://d8j0ntlcm91z4.cloudfront.net/user_3MZWcmh3GysHImEYU4vbCVzxZof/hf_20261126_210142_9d921d45-020a-42de-9c44-f0fbf788faba.png 1200
 images/blog/stone-vs-porcelain-wall.jpg https://d8j0ntlcm91z4.cloudfront.net/user_3MZWcmh3GysHImEYU4vbCVzxZof/hf_20261126_210141_7ce549b6-81b4-4773-b79a-6798578ed073.png 1200
 images/pages/about/tools-fixing-reference-2.jpg https://d8j0ntlcm91z4.cloudfront.net/user_3MZWcmh3GysHImEYU4vbCVzxZof/hf_20261126_210738_49eda773-aff6-4144-9a69-99286b03cb26.png 1200
+# 10 Dec 2026: tidied site photos (Higgsfield), checked against the originals before use
+images/owner/al-sahafa/tidy-01.jpg https://d8j0ntlcm91z4.cloudfront.net/user_3MZWcmh3GysHImEYU4vbCVzxZof/hf_20261209_214511_dda19c1c-b95a-44e0-9bf2-c8a52747fbaf.jpeg 1600
+images/owner/al-sahafa/tidy-02.jpg https://d8j0ntlcm91z4.cloudfront.net/user_3MZWcmh3GysHImEYU4vbCVzxZof/hf_20261209_214516_e215f040-fcc4-43f2-a52e-e24c3811bd75.jpeg 1600
+images/owner/al-sahafa/tidy-03.jpg https://d8j0ntlcm91z4.cloudfront.net/user_3MZWcmh3GysHImEYU4vbCVzxZof/hf_20261209_214515_06e4a027-c073-4d78-ad9a-93ba21bff996.jpeg 1600
+images/owner/al-sahafa/tidy-04.jpg https://d8j0ntlcm91z4.cloudfront.net/user_3MZWcmh3GysHImEYU4vbCVzxZof/hf_20261209_214514_a5436cd8-58f7-4ddf-a67e-c02f22a10de6.jpeg 1600
+images/owner/al-sahafa/tidy-05.jpg https://d8j0ntlcm91z4.cloudfront.net/user_3MZWcmh3GysHImEYU4vbCVzxZof/hf_20261209_214513_260c80fc-ec3d-402e-adcb-a30017ebc2a9.jpeg 1600
+images/owner/diriyah/tidy-01.jpg https://d8j0ntlcm91z4.cloudfront.net/user_3MZWcmh3GysHImEYU4vbCVzxZof/hf_20261209_214514_9792c571-aa54-4fed-9395-325011ec22c5.jpeg 1600
+images/owner/diriyah/tidy-02.jpg https://d8j0ntlcm91z4.cloudfront.net/user_3MZWcmh3GysHImEYU4vbCVzxZof/hf_20261209_214513_743887e3-927d-468b-9850-54883ffed9fe.jpeg 1600
+images/owner/diriyah/tidy-03.jpg https://d8j0ntlcm91z4.cloudfront.net/user_3MZWcmh3GysHImEYU4vbCVzxZof/hf_20261209_214511_d1589bb3-c856-45e5-a1bc-5ea4225c0823.jpeg 1600
