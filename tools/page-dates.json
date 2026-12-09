@@ -1,7 +1,7 @@
 {
  "/": {
   "d": "2026-12-09",
-  "h": "cf55064d0f2991c7"
+  "h": "1b343be09607546b"
  },
  "/about/": {
   "d": "2026-12-09",
@@ -9,7 +9,7 @@
  },
  "/ar/": {
   "d": "2026-12-09",
-  "h": "2e341bf9c424dfda"
+  "h": "d6c6b942c3cfe630"
  },
  "/ar/about/": {
   "d": "2026-12-09",
@@ -145,43 +145,47 @@
  },
  "/ar/projects/": {
   "d": "2026-12-09",
-  "h": "acf751dc636d76c1"
+  "h": "b81bb608775124bd"
  },
  "/ar/projects/commercial-porcelain-al-sahafa-2026/": {
   "d": "2026-12-09",
-  "h": "26e04d4808600de2"
+  "h": "132452ae888954a8"
  },
  "/ar/projects/commercial-riyadh-stone-irqa-2025/": {
   "d": "2026-12-09",
-  "h": "69e2623b1f868bee"
+  "h": "b5be96daa7b2c9cb"
  },
  "/ar/projects/commercial-travertine-irqa-2025/": {
   "d": "2026-12-09",
-  "h": "6f665f19a0520726"
+  "h": "93d4c1051ff287a3"
  },
  "/ar/projects/commercial-white-riyadh-stone-irqa-2025/": {
   "d": "2026-12-09",
-  "h": "74df6332fe9e1f0e"
+  "h": "b14c98309376c19c"
  },
  "/ar/projects/tower-limestone-al-aqiq-2026/": {
   "d": "2026-12-09",
-  "h": "631e5fc9de439d1a"
+  "h": "7a3862f23a9373ec"
  },
  "/ar/projects/tower-limestone-c-channel-al-aqiq-2025/": {
   "d": "2026-12-09",
-  "h": "15cfd78955d40b11"
+  "h": "a66db84ea49622fc"
  },
  "/ar/projects/tower-riyadh-limestone-fins-al-aqiq-2025/": {
   "d": "2026-12-09",
-  "h": "296618cecd80b481"
+  "h": "7ee263e4e362fe26"
  },
  "/ar/projects/towers-porcelain-al-muhammadiyah-2026/": {
   "d": "2026-12-09",
-  "h": "d92dbdccd4563f31"
+  "h": "e6de43fe6f3d67a5"
  },
  "/ar/projects/villas-porcelain-al-nakheel-2026/": {
   "d": "2026-12-09",
-  "h": "cd09ef0d172a4477"
+  "h": "e4836262da1e91f7"
+ },
+ "/ar/projects/villas-yellow-riyadh-stone-diriyah-2026/": {
+  "d": "2026-12-09",
+  "h": "edbb3a738e159d19"
  },
  "/ar/riyadh-stone-installation/": {
   "d": "2026-12-09",
@@ -193,27 +197,31 @@
  },
  "/ar/stone-cladding-al-aqiq-riyadh/": {
   "d": "2026-12-09",
-  "h": "5de9f85122c5697d"
+  "h": "d3a7aa9c57f27b4d"
  },
  "/ar/stone-cladding-al-nakheel-riyadh/": {
   "d": "2026-12-09",
-  "h": "331606f0188469fb"
+  "h": "c1c6bd66868e44e9"
  },
  "/ar/stone-cladding-al-sahafa-riyadh/": {
   "d": "2026-12-09",
-  "h": "befbeac9713c65ca"
+  "h": "914eb08ec2bee5dd"
  },
  "/ar/stone-cladding-cost-calculator/": {
   "d": "2026-12-09",
   "h": "3dc313bd858ddc52"
  },
+ "/ar/stone-cladding-diriyah-riyadh/": {
+  "d": "2026-12-09",
+  "h": "743c42f3f6542ff8"
+ },
  "/ar/stone-cladding-irqa-riyadh/": {
   "d": "2026-12-09",
-  "h": "4d113adf709bd04a"
+  "h": "8266211f4dfc00cc"
  },
  "/ar/stone-cladding-riyadh/": {
   "d": "2026-12-09",
-  "h": "1c9fdfd1834df2af"
+  "h": "c6b26b0b53b62e60"
  },
  "/ar/technical-specs/": {
   "d": "2026-12-09",
@@ -353,43 +361,47 @@
  },
  "/projects/": {
   "d": "2026-12-09",
-  "h": "b75931468b07aa66"
+  "h": "1302ab4cb07921da"
  },
  "/projects/commercial-porcelain-al-sahafa-2026/": {
   "d": "2026-12-09",
-  "h": "ded7f2ac541ed5e6"
+  "h": "fc118f7cd92238ab"
  },
  "/projects/commercial-riyadh-stone-irqa-2025/": {
   "d": "2026-12-09",
-  "h": "b3901c5c0a212f79"
+  "h": "b8583a7006e0dc29"
  },
  "/projects/commercial-travertine-irqa-2025/": {
   "d": "2026-12-09",
-  "h": "59e126ae6c37dc2b"
+  "h": "ab47c522761e5a28"
  },
  "/projects/commercial-white-riyadh-stone-irqa-2025/": {
   "d": "2026-12-09",
-  "h": "a9ee3466811a44fd"
+  "h": "6868a4bae514de57"
  },
  "/projects/tower-limestone-al-aqiq-2026/": {
   "d": "2026-12-09",
-  "h": "452839fa139e37b7"
+  "h": "796eee3d4d8c4f0b"
  },
  "/projects/tower-limestone-c-channel-al-aqiq-2025/": {
   "d": "2026-12-09",
-  "h": "bdf572fed38ca837"
+  "h": "b321cbf2d30c3df2"
  },
  "/projects/tower-riyadh-limestone-fins-al-aqiq-2025/": {
   "d": "2026-12-09",
-  "h": "6c82c39df7efe993"
+  "h": "58ec5bdb4108199a"
  },
  "/projects/towers-porcelain-al-muhammadiyah-2026/": {
   "d": "2026-12-09",
-  "h": "f14b22eab9ec1ce8"
+  "h": "32a74a06447e5b20"
  },
  "/projects/villas-porcelain-al-nakheel-2026/": {
   "d": "2026-12-09",
-  "h": "4e5dfe984d38d93a"
+  "h": "008a93f9fd23ab9a"
+ },
+ "/projects/villas-yellow-riyadh-stone-diriyah-2026/": {
+  "d": "2026-12-09",
+  "h": "cb4e98bc1570c1d3"
  },
  "/riyadh-stone-installation/": {
   "d": "2026-12-09",
@@ -401,27 +413,31 @@
  },
  "/stone-cladding-al-aqiq-riyadh/": {
   "d": "2026-12-09",
-  "h": "7ae4f613ed5b7fe1"
+  "h": "1f2085fa04036f73"
  },
  "/stone-cladding-al-nakheel-riyadh/": {
   "d": "2026-12-09",
-  "h": "5e27bfc5f67565e0"
+  "h": "140985d6e90816cb"
  },
  "/stone-cladding-al-sahafa-riyadh/": {
   "d": "2026-12-09",
-  "h": "e36dc2f882276a4b"
+  "h": "ec00b61735722c23"
  },
  "/stone-cladding-cost-calculator/": {
   "d": "2026-12-09",
   "h": "99bae9738fe7497b"
  },
+ "/stone-cladding-diriyah-riyadh/": {
+  "d": "2026-12-09",
+  "h": "1762bdf97168a9f1"
+ },
  "/stone-cladding-irqa-riyadh/": {
   "d": "2026-12-09",
-  "h": "7da85447bdb12060"
+  "h": "6e11e34be7906793"
  },
  "/stone-cladding-riyadh/": {
   "d": "2026-12-09",
-  "h": "1d87361b9f5b47ae"
+  "h": "0160c2f3b36fb97c"
  },
  "/technical-specs/": {
   "d": "2026-12-09",
