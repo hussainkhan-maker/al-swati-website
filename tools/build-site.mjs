@@ -195,7 +195,7 @@ function page(tpl, post, twin, upgrade = false) {
   const hs = tpl.indexOf("<head>"), he = tpl.indexOf("</head>"), ms = tpl.indexOf("<main>"), me = tpl.indexOf("</main>");
   if (hs < 0 || he < 0 || ms < 0 || me < 0) throw new Error("The post template has changed: <head> or <main> not found");
   // keep the template's charset, viewport, fonts, styles and business data; everything about the post itself is new
-  const own = upgrade ? /^<(title|meta name="(description|twitter:)|link rel="(canonical|icon|apple-touch-icon)"|meta property="(og|article):)/ // an upgrade keeps the page's own hreflang pair
+  const own = upgrade && !twin ? /^<(title|meta name="(description|twitter:)|link rel="(canonical|icon|apple-touch-icon)"|meta property="(og|article):)/ // an upgrade keeps the page's own hreflang pair
     : /^<(title|meta name="(description|twitter:)|link rel="(canonical|icon|alternate|apple-touch-icon)"|meta property="(og|article):)/;
   const keep = tpl.slice(hs + 6, he).split("\n").filter((l) => l.trim() && !own.test(l.trim()) && !/^<script type="application\/ld\+json">\{"@context": ?"https:\/\/schema\.org", ?"@type": ?"(BlogPosting|Article|NewsArticle|BreadcrumbList|FAQPage|HowTo)"/.test(l.trim()));
   const vp = keep.findIndex((l) => l.includes('name="viewport"'));
@@ -652,10 +652,11 @@ async function blogThumb(post) {
   blogKeep.add(f);
   return { src: "/" + f, size: jpegSize(b) };
 }
-const card = (post, th) => {
-  const ar = post.lang === "ar", url = pathOf(post);
-  const img = th ? `<img src="${th.src}" alt="${esc(post.image_alt || post.title)}" loading="lazy"${th.size ? ` width="${th.size.w}" height="${th.size.h}"` : ""} decoding="async">`
-    : `<img src="${DEFAULT_IMG}" alt="${esc(post.image_alt || post.title)}" loading="lazy" width="1280" height="720" decoding="async">`;
+// the first card is the largest thing on screen on a phone (it is the page's LCP): it loads at once, the others lazily
+const card = (post, th, first = false) => {
+  const ar = post.lang === "ar", url = pathOf(post), load = first ? 'fetchpriority="high"' : 'loading="lazy"';
+  const img = th ? `<img src="${th.src}" alt="${esc(post.image_alt || post.title)}" ${load}${th.size ? ` width="${th.size.w}" height="${th.size.h}"` : ""} decoding="async">`
+    : `<img src="${DEFAULT_IMG}" alt="${esc(post.image_alt || post.title)}" ${load} width="1280" height="720" decoding="async">`;
   return `<article class="bcard"><a href="${url}">${img}</a><div class="tx"${ar ? ' dir="rtl"' : ""}>
 <div class="bmeta"><span class="cat">${ar ? "دليل عملي" : "Guide"}</span><span>▣ ${dateText(post.published_at, ar)}</span></div><h3><a href="${url}">${esc(post.title)}</a></h3><p>${esc(post.meta_description || "")}</p>
 <a class="link-gold arrow" href="${url}">${ar ? "اقرأ المقال" : "Read More"} </a></div></article>`;
@@ -671,7 +672,7 @@ async function lists(all, areas = []) {
   for (const [file, lang] of [["blog/index.html", "en"], ["ar/blog/index.html", "ar"]]) {
     if (!(await exists(file))) continue;
     const html = await readFile(p(file), "utf8");
-    const cards = []; for (const x of all.filter((y) => y.lang === lang)) cards.push(card(x, await blogThumb(x)));
+    const cards = []; for (const x of all.filter((y) => y.lang === lang)) cards.push(card(x, await blogThumb(x), !cards.length));
     await writeFile(p(file), between(html, "<!--erp-posts-->", "<!--/erp-posts-->", cards.join(""), '<div class="bgrid">'));
   }
   if (await exists("sitemap.xml")) {
@@ -878,7 +879,7 @@ for (const post of all) {
     }
     tpl = await readFile(p(orig), "utf8");
   } else if ((await exists(file)) && !mine.has(file)) { console.log("skip (a hand-made page has this address):", file); continue; }
-  const twin = upgrade ? null : all.find((x) => x.id === post.twin_id) || null;
+  const twin = all.find((x) => x.id === post.twin_id && (!upgrade || x.lang !== post.lang)) || null; // an upgrade names its twin too, so both pages point at each other
   await mkdir(dirname(p(file)), { recursive: true });
   let next;
   try { next = page(tpl, post, twin, upgrade); } catch (e) { console.log("skip:", file, e.message); continue; }

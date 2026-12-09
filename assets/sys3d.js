@@ -35,9 +35,18 @@
       kerf: { part: 'مجرى أفقي بشفرة Kerf · ألومنيوم وستانلس', steps: ['الجدار ومسامير الانكر', 'تثبيت زوايا الجدار', 'القوائم الألومنيوم العمودية', 'المجاري الأفقية بالشفرة', 'تركيب الحجر على الشفرات'], done: 'تم التركيب · نظام المجاري' }
     }
   };
-  Array.prototype.forEach.call(hosts, function (h) {
+  function start(h) {
+    if (h.__sys3dStarted) return; h.__sys3dStarted = true;
     try { Viewer(h); } catch (err) { h.classList.add('nogl'); if (window.console) console.warn('3D card disabled:', err); }
-  });
+  }
+  // A card's WebGL, shaders and textures start only when the card comes near the screen: until then its picture (img.poster)
+  // shows, so a phone opening the page spends nothing on 3D it has not scrolled to (it kept Total Blocking Time near 1.8 s).
+  if ('IntersectionObserver' in window) {
+    var near = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { near.unobserve(e.target); start(e.target); } });
+    }, { rootMargin: '300px 0px' });
+    Array.prototype.forEach.call(hosts, function (h) { near.observe(h); });
+  } else Array.prototype.forEach.call(hosts, start);
 
   function Viewer(host) {
     var SYS = host.getAttribute('data-sys');
