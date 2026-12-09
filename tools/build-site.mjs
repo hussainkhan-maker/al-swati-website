@@ -160,9 +160,11 @@ function headBlock(post, twin, url, upgrade) {
 const RELATED = {
   ar: [["/ar/stone-cladding-riyadh/", "تركيب حجر واجهات في الرياض"], ["/ar/blog/stone-installation-price-riyadh/", "سعر تركيب الحجر للمتر في الرياض"],
     ["/ar/mechanical-stone-installation/", "تركيب حجر ميكانيكي"], ["/ar/villa-stone-facades-riyadh/", "واجهات حجر للفلل في الرياض"],
-    ["/ar/marble-installation-riyadh/", "تركيب رخام في الرياض"], ["/ar/stone-cladding-cost-calculator/", "حاسبة تكلفة تركيب الحجر"]],
+    ["/ar/marble-installation-riyadh/", "تركيب رخام في الرياض"], ["/ar/riyadh-stone-installation/", "تركيب حجر الرياض الطبيعي للواجهات"],
+    ["/ar/porcelain-facades-riyadh/", "تركيب واجهات بورسلان بالرياض"], ["/ar/stone-cladding-cost-calculator/", "حاسبة تكلفة تركيب الحجر"]],
   en: [["/stone-cladding-riyadh/", "Stone cladding in Riyadh"], ["/blog/mechanical-stone-installation-price-riyadh-guide/", "Stone cladding price per m² in Riyadh"],
-    ["/marble-installation-riyadh/", "Marble installation in Riyadh"], ["/stone-cladding-cost-calculator/", "Stone cladding cost calculator"],
+    ["/marble-installation-riyadh/", "Marble installation in Riyadh"], ["/riyadh-stone-installation/", "Riyadh stone facade installation"],
+    ["/porcelain-facades-riyadh/", "Porcelain facade cladding in Riyadh"], ["/stone-cladding-cost-calculator/", "Stone cladding cost calculator"],
     ["/services/", "Stone, marble and porcelain facade services"], ["/projects/", "Our projects"]],
 };
 // a calculator box after the article's opening answer: on the site, people use the calculator when it is in front of them
@@ -714,7 +716,7 @@ const BAND = {
   ar: '<aside class="calc-band"><div class="wrap"><div><b>كم تكلفة واجهتك الحجرية؟</b><span>اختر الحجر ونظام التثبيت والمساحة، واحصل على نطاق السعر بالريال في دقيقة.</span></div><a class="btn btn-gold" href="/ar/stone-cladding-cost-calculator/"><span>افتح حاسبة التكلفة</span></a></div></aside>\n',
 };
 function withBand(h) {
-  if (h.includes('class="calc-band"') || h.includes('id="estimate-form"') || !h.includes('<footer class="ftr">')) return h;
+  if (h.includes('class="calc-band"') || h.includes('id="estimate-form"') || h.includes('<section class="alt bt est-home" id="estimator">') || !h.includes('<footer class="ftr">')) return h; // no band under the calculator itself
   return h.replace('<footer class="ftr">', (/<html[^>]*lang="ar/.test(h) ? BAND.ar : BAND.en) + '<footer class="ftr">');
 }
 function withCalc(h) {
@@ -733,6 +735,23 @@ const TECH = [
 ];
 function withTech(h) {
   for (const link of TECH) h = h.split(link).join("");
+  return h;
+}
+// the landing pages for the main searches (9 Dec 2026): "Riyadh stone facades" and "Porcelain facades" in every page's Services
+// menu (after Marble) and footer, and the price page in the footer's quick links. Hand-made pages: never publish ERP posts there.
+const LANDING = [
+  ['<a href="/marble-installation-riyadh/"><b>Marble Installation</b><small>Facades &amp; feature walls, mechanically fixed</small></a>',
+    '<a href="/riyadh-stone-installation/"><b>Riyadh Stone Facades</b><small>White &amp; beige Riyadh stone, Up-Down &amp; PEN</small></a><a href="/porcelain-facades-riyadh/"><b>Porcelain Facades</b><small>Large-format porcelain on C-Channel &amp; undercut</small></a>'],
+  ['<a href="/ar/marble-installation-riyadh/"><b>تركيب الرخام</b><small>واجهات وجدران رخام بالتثبيت الميكانيكي</small></a>',
+    '<a href="/ar/riyadh-stone-installation/"><b>تركيب حجر الرياض</b><small>حجر رياض أبيض وبيج على Up-Down وPEN</small></a><a href="/ar/porcelain-facades-riyadh/"><b>واجهات البورسلان</b><small>بورسلان كبير المقاس على C-Channel وUndercut</small></a>'],
+  ['<li><a href="/marble-installation-riyadh/">Marble Installation</a></li>', '\n<li><a href="/riyadh-stone-installation/">Riyadh Stone Facades</a></li>\n<li><a href="/porcelain-facades-riyadh/">Porcelain Facades</a></li>'],
+  ['<li><a href="/ar/marble-installation-riyadh/">تركيب الرخام</a></li>', '<li><a href="/ar/riyadh-stone-installation/">تركيب حجر الرياض</a></li><li><a href="/ar/porcelain-facades-riyadh/">واجهات البورسلان</a></li>'],
+  ['<li><a href="/stone-cladding-cost-calculator/">Cost Calculator</a></li>', '<li><a href="/blog/mechanical-stone-installation-price-riyadh-guide/">Price per m²</a></li>'],
+  ['<li><a href="/ar/stone-cladding-cost-calculator/">حاسبة التكلفة</a></li>', '<li><a href="/ar/blog/stone-installation-price-riyadh/">سعر متر تركيب الحجر</a></li>'],
+];
+function withLanding(h) {
+  h = h.split('<li><a href="/services/#stone-installation">Porcelain Facades</a></li>\n').join(""); // the old footer item: now its own page
+  for (const [after, add] of LANDING) { const i = h.indexOf(after); if (i >= 0 && !h.includes(add.trim())) h = h.slice(0, i + after.length) + add + h.slice(i + after.length); }
   return h;
 }
 // the "For Architects & Consultants" section (/for-consultants/): last in every page's Services menu and the footer's Services list
@@ -825,7 +844,7 @@ function withAssetVer(h) {
 }
 /** Square icon for Google, JPG share picture for WhatsApp, the cost calculator, Technical Hub and consultants-section links, the visit counter: the same fix for every page, made or hand-written. */
 function fixHtml(h) {
-  h = withVisits(withConsult(withTech(withCalc(h))));
+  h = withVisits(withConsult(withLanding(withTech(withCalc(h)))));
   h = withAssetVer(withShortTitle(withSelfLang(withLatinDigits(withSameAs(withSocial(h))))));
   if (ICONS) h = h.replace(/<link rel="icon" href="\/images\/logo\/horizontal\/dark\.png">/g,
     '<link rel="icon" href="/favicon.ico" sizes="48x48">\n<link rel="icon" type="image/png" sizes="192x192" href="/images/icons/icon-192.png">\n<link rel="apple-touch-icon" href="/apple-touch-icon.png">\n<meta name="theme-color" content="#1a1a1a">');
@@ -856,8 +875,12 @@ const mine = new Set(await readFile(p(MANIFEST), "utf8").then(JSON.parse, () => 
 const made = [], changed = [];
 const areas = all.filter((x) => x.area?.slug && x.target_path && !isCase(x)); // published district pages (for the links between them)
 const cases = all.filter((x) => x.area?.slug && x.target_path && isCase(x)); // published project case studies
+// hand-made landing pages for the main searches (9 Dec 2026): no ERP post or upgrade is ever built over them
+const LOCKED = new Set(["blog/mechanical-stone-installation-price-riyadh-guide/index.html", "ar/blog/stone-installation-price-riyadh/index.html",
+  "riyadh-stone-installation/index.html", "ar/riyadh-stone-installation/index.html", "porcelain-facades-riyadh/index.html", "ar/porcelain-facades-riyadh/index.html"]);
 for (const post of all) {
   const file = pathOf(post).slice(1) + "index.html", upgrade = !!post.target_path;
+  if (LOCKED.has(file)) { console.log("skip (a hand-made landing page lives here):", file); continue; }
   if (made.includes(file)) { console.log("skip (another post already has this address):", file); continue; }
   if (post.area?.slug) { // a Riyadh district page: its own address, in the look of the stone cladding page
     if ((await exists(file)) && !mine.has(file)) { console.log("skip (a hand-made page has this address):", file); continue; }
@@ -889,7 +912,7 @@ for (const post of all) {
   made.push(file);
 }
 // pages of posts that are no longer published (unpublished or deleted in the ERP)
-for (const file of mine) if (!made.includes(file)) {
+for (const file of mine) if (!made.includes(file) && !LOCKED.has(file)) {
   const orig = `${ORIG}/${file}`;
   if (await exists(orig)) { await writeFile(p(file), await readFile(p(orig), "utf8")); await rm(p(orig)); console.log("original page put back:", file); } // an unpublished upgrade
   else { await rm(p(dirname(file)), { recursive: true, force: true }); console.log("removed:", file); }
