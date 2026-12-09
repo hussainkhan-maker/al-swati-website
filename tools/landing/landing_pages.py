@@ -249,7 +249,7 @@ def stone_main(lang):
                     ('Movement joints', 'Every panel is fixed on its own with a joint around it, so its daily expansion and contraction does not pass to the next panel.'),
                     ('No mortar salts', 'No cement mortar behind the stone, so no salts for moisture to carry to its face. Clean it with water, a mild cleaner and a soft brush; never use acid on limestone.')]))
     proj = B.projects('من مشاريعنا' if ar else 'Our projects', 'حجر الرياض على واجهات نفّذها فريقنا' if ar else 'Riyadh stone on facades our team installed',
-                      'صفحات مشاريع بصور من الموقع.' if ar else 'Project pages with photos from the site.', ['wh', 'rs', 'fin', 'ct', 'a26'], lang, alt=True)
+                      'صفحات مشاريع بصور من الموقع.' if ar else 'Project pages with photos from the site.', ['dir', 'wh', 'rs', 'fin', 'ct', 'a26'], lang, alt=True)
     fq = B.faq('أسئلة شائعة' if ar else 'Common questions', 'أسئلة عن تركيب حجر الرياض' if ar else 'Riyadh stone installation: questions', P['faq'])
     c = B.cta('زيارة موقع مجانية' if ar else 'Free site visit', 'هل تخطط لواجهة من حجر الرياض؟' if ar else 'Planning a Riyadh stone facade?',
               'أرسل صور الواجهة أو المخططات، وسنرد عليكم في أقرب وقت.' if ar else 'Send photos or drawings of the facade. We will reply as soon as possible.',
