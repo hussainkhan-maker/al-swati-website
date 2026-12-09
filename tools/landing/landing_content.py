@@ -34,6 +34,8 @@ CASES = {  # case studies: (path, English title, English line, Arabic title, Ara
             'الترافرتين في عرقة', 'رخام الترافرتين على مبنى تجاري. اكتمل 2025.'),
     'por': ('towers-porcelain-al-muhammadiyah-2026', 'Porcelain towers, Al Muhammadiyah', 'Porcelain on C-Channel rails on two towers; our scope was the installation. Completed 2026.',
             'أبراج البورسلان في المحمدية', 'بورسلان على مجاري C-Channel لبرجين، وكان نطاق عملنا التركيب. اكتمل 2026.'),
+    'sah': ('commercial-porcelain-al-sahafa-2026', 'Commercial building, Al Sahafa', 'Beige porcelain on Up-Down brackets, including a curved wall; our scope is the installation. In progress, 2026.',
+            'مبنى تجاري في الصحافة', 'بورسلان بيج على زوايا Up-Down مع جدار منحنٍ، ونطاق عملنا التركيب. قيد التنفيذ، 2026.'),
     'vil': ('villas-porcelain-al-nakheel-2026', 'Porcelain villas, Al Nakheel', 'Travertine-look porcelain on villa columns, frames and a cantilevered box. In progress, 2026.',
             'فلل البورسلان في النخيل', 'بورسلان بمظهر الترافرتين على أعمدة وإطارات وكتلة بارزة. قيد التنفيذ، 2026.'),
 }

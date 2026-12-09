@@ -156,7 +156,7 @@ PRICE_EN['main'] = price_main; PRICE_AR['main'] = price_main
 STONE_EN = dict(
     path='/riyadh-stone-installation/',
     title='Riyadh Stone Facade Installation | AL-Swati',
-    desc='Riyadh natural stone facades in white, cream and beige, installed with mechanical Up-Down or PEN fixing by our own team. From SAR 230–280 per m², 5-year written warranty.',
+    desc='Riyadh natural stone facades in white, cream and beige on Up-Down brackets or PEN pins, installed by our own team. From SAR 230–280 per m² with installation.',
     crumb='Riyadh Stone Facade Installation', crumbs=[('Services', 'https://al-swaticontracting.com/services/')],
     service='Riyadh natural stone facade installation', service_type='Natural stone facade cladding with mechanical fixing', hero_alt=IMG['wh03'][3],
     faq=[
@@ -263,40 +263,40 @@ STONE_EN['main'] = stone_main; STONE_AR['main'] = stone_main
 PORC_EN = dict(
     path='/porcelain-facades-riyadh/',
     title='Porcelain Facade Cladding in Riyadh | AL-Swati',
-    desc='Porcelain facade cladding in Riyadh: large-format panels on C-Channel rails or undercut anchors, with a ventilated gap. From SAR 385–470 per m² on C-Channel.',
+    desc='Porcelain facade cladding in Riyadh: panels on Up-Down brackets, C-Channel rails or undercut anchors, with a ventilated gap. From SAR 265–340 per m².',
     crumb='Porcelain Facade Cladding in Riyadh', crumbs=[('Services', 'https://al-swaticontracting.com/services/')],
     service='Porcelain facade cladding in Riyadh', service_type='Porcelain facade cladding with mechanical fixing', hero_alt=IMG['vil02'][3],
     faq=[
         ('Is porcelain suitable for Riyadh\'s heat?',
          'Yes, when the product is made for exterior facades. Porcelain is a dense ceramic fired at high temperature: it resists fading in strong sun and absorbs very little water. On a mechanical fixing with a ventilated gap and movement joints, the panels can move with the daily heat without cracking.'),
         ('How is porcelain fixed to an exterior wall?',
-         'Mechanically, never by adhesive alone. We fix it on C-Channel rails (vertical steel channels on wall brackets) or with undercut anchors set into the back of each panel, with a ventilated gap behind it. The project engineer chooses the system for the panel size and the wall.'),
-        ('C-Channel or undercut anchors for porcelain?',
-         'Of the two, C-Channel is the more economical: SAR 385–470 per m² supplied and installed. Undercut anchors hide every fixing and suit thin hard panels and large formats: SAR 570–650 per m². Both prices are for a villa facade, without VAT.'),
+         'Mechanically, never by adhesive alone. We fix it on Up-Down brackets that locate in grooves in the panel edges, on C-Channel rails (vertical steel channels on wall brackets) or with undercut anchors set into the back of each panel, with a ventilated gap behind it. The project engineer chooses the system for the panel size and the wall.'),
+        ('Up-Down, C-Channel or undercut anchors for porcelain?',
+         'Up-Down brackets are the most economical where the wall is solid: SAR 265–340 per m² supplied and installed; our porcelain project in Al Sahafa uses them. C-Channel suits weak walls, deep cavities and towers: SAR 385–470. Undercut anchors hide every fixing and suit thin hard panels and large formats: SAR 570–650. All prices are for a villa facade, without VAT.'),
         ('How much is porcelain cladding per m² with installation?',
          'Large-format porcelain costs SAR 265–340 per m² on Up-Down brackets, 385–470 on C-Channel, 520–605 with a kerf rail and 570–650 with undercut anchors, supplied and installed for a villa facade, without 15% VAT. Commercial towers add about SAR 20–25 per m² for safety scaffolding.'),
         ('Can you install porcelain that the client supplies?',
-         'Yes. We work as supply and installation or as installation only, as the project needs: on the porcelain towers in Al Muhammadiyah our scope was the installation. Installation-only work is priced per project.'),
+         'Yes. We work as supply and installation or as installation only, as the project needs: on the porcelain towers in Al Muhammadiyah and the commercial building in Al Sahafa our scope is the installation. Installation-only work is priced per project.'),
         ('Is there a warranty on the installation?', 'Yes: a ' + WARRANTY_EN + '.'),
     ],
 )
 PORC_AR = dict(
     path='/ar/porcelain-facades-riyadh/',
     title='تركيب واجهات بورسلان بالرياض | شركة السواتي للمقاولات',
-    desc='تركيب واجهات بورسلان بالرياض: ألواح كبيرة على مجاري C-Channel أو مراسي Undercut مع فراغ هوائي يناسب الحرارة. من 385–470 ريالاً للمتر على C-Channel.',
+    desc='تركيب واجهات بورسلان بالرياض: ألواح كبيرة على زوايا Up-Down أو مجاري C-Channel أو مراسي Undercut مع فراغ هوائي يناسب الحرارة. من 265–340 ريالاً للمتر.',
     crumb='تركيب واجهات بورسلان بالرياض', crumbs=[('خدماتنا', 'https://al-swaticontracting.com/ar/services/')],
     service='تركيب واجهات بورسلان بالرياض', service_type='تركيب واجهات البورسلان بالتثبيت الميكانيكي', hero_alt=IMG['vil02'][4],
     faq=[
         ('هل البورسلان مناسب لحرارة الرياض؟',
          'نعم، إذا كان المنتج مخصصاً للواجهات الخارجية. فالبورسلان خزف كثيف يُحرق على درجة حرارة عالية: يقاوم بهتان اللون في الشمس القوية ويمتص القليل جداً من الماء. ومع التثبيت الميكانيكي والفراغ الهوائي وفواصل الحركة تتحرك الألواح مع حرارة النهار دون أن تتشقق.'),
         ('كيف يُثبّت البورسلان على الواجهة الخارجية؟',
-         'ميكانيكياً، ولا يُعتمد على اللاصق وحده أبداً. نثبّته على مجاري C-Channel (مجارٍ حديد رأسية على زوايا جدارية) أو بمراسي Undercut في ظهر كل لوح، مع فراغ هوائي خلفه. ويختار مهندس المشروع النظام حسب مقاس اللوح والجدار.'),
-        ('C-Channel أم Undercut للبورسلان؟',
-         f'C-Channel هو الأوفر بين النظامين: {rng((385,470),True)} ريالاً للمتر توريداً وتركيباً. ومراسي Undercut تخفي كل التثبيت وتناسب الألواح الصلبة الرقيقة والمقاسات الكبيرة: {rng((570,650),True)} ريالاً للمتر. والسعران لواجهة فيلا بدون الضريبة.'),
+         'ميكانيكياً، ولا يُعتمد على اللاصق وحده أبداً. نثبّته على زوايا Up-Down تدخل في مجرى بحواف اللوح، أو على مجاري C-Channel (مجارٍ حديد رأسية على زوايا جدارية)، أو بمراسي Undercut في ظهر كل لوح، مع فراغ هوائي خلفه. ويختار مهندس المشروع النظام حسب مقاس اللوح والجدار.'),
+        ('Up-Down أم C-Channel أم Undercut للبورسلان؟',
+         f'زوايا Up-Down الأوفر حين يكون الجدار مصمتاً: {rng((265,340),True)} ريالاً للمتر توريداً وتركيباً، وعليها مشروعنا للبورسلان في حي الصحافة. ومجاري C-Channel للجدران الضعيفة والفراغات الكبيرة والأبراج: {rng((385,470),True)}. ومراسي Undercut تخفي كل التثبيت وتناسب الألواح الصلبة الرقيقة والمقاسات الكبيرة: {rng((570,650),True)}. والأسعار لواجهة فيلا بدون الضريبة.'),
         ('كم سعر متر واجهة البورسلان مع التركيب؟',
          f'البورسلان كبير المقاس {rng((265,340),True)} ريالاً للمتر على زوايا Up-Down، و{rng((385,470),True)} على C-Channel، و{rng((520,605),True)} مع Kerf، و{rng((570,650),True)} مع Undercut، توريداً وتركيباً لواجهة فيلا بدون ضريبة القيمة المضافة 15%. والأبراج التجارية تزيد نحو {rng((20,25),True)} ريالاً للمتر لسقالات السلامة.'),
         ('هل تركّبون بورسلان يورّده العميل؟',
-         'نعم. نعمل توريداً وتركيباً أو تركيباً فقط حسب المشروع، ففي أبراج البورسلان بحي المحمدية كان نطاق عملنا التركيب. ويُسعَّر التركيب فقط مع كل مشروع.'),
+         'نعم. نعمل توريداً وتركيباً أو تركيباً فقط حسب المشروع، ففي أبراج البورسلان بحي المحمدية والمبنى التجاري بحي الصحافة نطاق عملنا التركيب. ويُسعَّر التركيب فقط مع كل مشروع.'),
         ('هل يوجد ضمان على التركيب؟', 'نعم: ' + WARRANTY_AR + '.'),
     ],
 )
@@ -306,8 +306,8 @@ def porc_main(lang):
     img, alt, w, h = H('vil02', lang); im2, alt2, w2, h2 = H('por04', lang)
     hero = B.hero('بورسلان · تركيب ميكانيكي · الرياض' if ar else 'Porcelain · Mechanical Fixing · Riyadh',
                   'تركيب واجهات بورسلان بالرياض' if ar else 'Porcelain Facade Cladding in Riyadh',
-                  (f'نركّب واجهات البورسلان كبير المقاس في الرياض بالتثبيت الميكانيكي على مجاري C-Channel أو بمراسي Undercut، مع فراغ هوائي خلف الألواح وفواصل تسمح بتمددها في حرارة الصيف. ويبدأ سعر المتر على C-Channel من {rng((385,470),True)} ريالاً توريداً وتركيباً بدون الضريبة.' if ar else
-                   'We install large-format porcelain facades in Riyadh with mechanical fixing on C-Channel rails or undercut anchors, with a ventilated gap behind the panels and joints that let them move in the summer heat. On C-Channel it costs from SAR 385–470 per m² supplied and installed, without VAT.'),
+                  (f'نركّب واجهات البورسلان كبير المقاس في الرياض بالتثبيت الميكانيكي على زوايا Up-Down أو مجاري C-Channel أو بمراسي Undercut، مع فراغ هوائي خلف الألواح وفواصل تسمح بتمددها في حرارة الصيف. ويبدأ سعر المتر من {rng((265,340),True)} ريالاً على Up-Down توريداً وتركيباً بدون الضريبة.' if ar else
+                   'We install large-format porcelain facades in Riyadh with mechanical fixing on Up-Down brackets, C-Channel rails or undercut anchors, with a ventilated gap behind the panels and joints that let them move in the summer heat. It costs from SAR 265–340 per m² on Up-Down, supplied and installed, without VAT.'),
                   img, alt, w, h,
                   [B.wa_btn(lang, 'اطلب عرض سعر على واتساب' if ar else 'Get a quote on WhatsApp'), B.call_btn(lang)])
     intro = B.split('بورسلان للواجهات' if ar else 'Porcelain for facades',
@@ -316,7 +316,7 @@ def porc_main(lang):
                       'نقدّم طلبات اعتماد المواد والعينات قبل البدء، وتأتي المخططات التنفيذية والحسابات من مهندس المشروع، ويركّب فريقنا المباشر حسب المخططات المعتمدة. ونستطيع تركيب أنظمة هيلتي وفيشر وروكاني والإكسسوارات المحلية والمستوردة.'] if ar else
                      ['Porcelain panels are made to a controlled size and finish, so they give an even look across large facades, which is harder with natural stone whose veining and colour vary from panel to panel. They come in stone, travertine, concrete and wood looks.',
                       'Material submittals and samples are submitted for approval before work starts. Shop drawings and calculations come from the project engineer, and our own direct workforce installs to the approved drawings. We can install Hilti, fischer and Rockany systems and local or imported accessories.']),
-                    (['بمقاسات كبيرة', 'مظهر الحجر', 'مظهر الخشب', 'مجاري C-Channel', 'مراسي Undercut'] if ar else ['Large format', 'Stone look', 'Wood look', 'C-Channel', 'Undercut']),
+                    (['بمقاسات كبيرة', 'مظهر الحجر', 'مظهر الخشب', 'زوايا Up-Down', 'مجاري C-Channel', 'مراسي Undercut'] if ar else ['Large format', 'Stone look', 'Wood look', 'Up-Down', 'C-Channel', 'Undercut']),
                     im2, alt2, w2, h2)
     heat = B.cards('الحرارة والشمس' if ar else 'Heat and sun', 'كيف يتحمل البورسلان صيف الرياض' if ar else 'How porcelain handles a Riyadh summer',
                    'تأكد أن المنتج مخصص للواجهات الخارجية، واطلب بيانات المصنّع الفنية مع العينة.' if ar else 'Make sure the product is made for exterior facades, and ask for the maker\'s technical data with the sample.',
@@ -326,29 +326,29 @@ def porc_main(lang):
                     [('Dense fired ceramic', 'Porcelain is fired at high temperature, so it resists fading in strong sun and absorbs very little water.'),
                      ('A ventilated gap', 'Hot air and moisture escape from behind the panels, so less heat reaches the wall.'),
                      ('Movement joints', 'Every panel is carried on its own with a joint around it, so it expands by day and contracts at night without cracking.')]), alt=True)
-    sysx = B.systems('أنظمة التثبيت' if ar else 'Fixing systems', 'C-Channel ومراسي Undercut للبورسلان' if ar else 'C-Channel and undercut anchors for porcelain',
+    sysx = B.systems('أنظمة التثبيت' if ar else 'Fixing systems', 'Up-Down وC-Channel ومراسي Undercut للبورسلان' if ar else 'Up-Down, C-Channel and undercut anchors for porcelain',
                      'ولا يُعتمد على اللاصق وحده على أي واجهة خارجية.' if ar else 'On an exterior wall, never adhesive alone.',
-                     ['cchannel', 'undercut'], lang, alt=False,
+                     ['updown', 'cchannel', 'undercut'], lang, alt=False,
                      links=B.taglinks([(f'{pre}/technical-specs/', 'المواصفات الفنية ←' if ar else 'Technical specs →'), (f'{pre}/for-consultants/brand-systems/', 'أنظمة هيلتي وفيشر وروكاني ←' if ar else 'Hilti, fischer and Rockany systems →')]))
     cmp = B.table('المقارنة' if ar else 'Comparison', 'البورسلان أم حجر الرياض الطبيعي؟' if ar else 'Porcelain or Riyadh natural stone?',
                   'أسعار التوريد والتركيب لواجهة فيلا، ريال للمتر المربع بدون الضريبة.' if ar else 'Supply and installation on a villa facade, SAR per m² without VAT.',
                   (['', 'بورسلان بمقاسات كبيرة', 'حجر رياض أبيض'] if ar else ['', 'Large-format porcelain', 'Riyadh white stone']),
                   ([['المظهر', 'متجانس في اللون والمقاس، بمظهر حجر أو ترافرتين أو خشب', 'طبيعي، يختلف كل لوح قليلاً في درجته وملمسه'],
                     ['مقاس الألواح', 'كبير أصلاً', '30 × 60 سم أساساً، وأكبر عند الطلب'],
-                    ['التثبيت المعتاد', 'مجاري C-Channel أو مراسي Undercut', 'زوايا Up-Down أو دبابيس PEN، وC-Channel للأبراج'],
+                    ['التثبيت المعتاد', 'زوايا Up-Down أو مجاري C-Channel أو مراسي Undercut', 'زوايا Up-Down أو دبابيس PEN، وC-Channel للأبراج'],
                     ['العناية', 'ماء ومنظف لطيف، دون تلميع أو عازل متكرر', 'ماء ومنظف لطيف وفرشاة ناعمة، ويستفيد من عازل يسمح بالتنفس'],
                     ['Up-Down', rng((265,340),True), rng((230,280),True)],
                     ['C-Channel', rng((385,470),True), rng((350,410),True)],
                     ['Undercut', rng((570,650),True), rng((530,590),True)]] if ar else
                    [['Look', 'Even in colour and size, in stone, travertine or wood looks', 'Natural: each panel differs slightly in shade and texture'],
                     ['Panel size', 'Large format as standard', '30 × 60 cm base, larger on request'],
-                    ['Usual fixing', 'C-Channel rails or undercut anchors', 'Up-Down brackets or PEN pins; C-Channel on towers'],
+                    ['Usual fixing', 'Up-Down brackets, C-Channel rails or undercut anchors', 'Up-Down brackets or PEN pins; C-Channel on towers'],
                     ['Care', 'Water and a mild detergent, no regular sealing or polishing', 'Water, a mild cleaner and a soft brush; benefits from a breathable sealer'],
                     ['Up-Down', '265–340', '230–280'], ['C-Channel', '385–470', '350–410'], ['Undercut', '570–650', '530–590']]),
                   note=B.taglinks([(PRICE_AR['path'] if ar else PRICE_EN['path'], 'جدول الأسعار الكامل ←' if ar else 'Full price list →'), (f'{pre}/riyadh-stone-installation/', 'تركيب حجر الرياض ←' if ar else 'Riyadh stone facades →'),
                                    (f'{pre}/blog/benefits-of-porcelain-cladding-riyadh/', 'مزايا البورسلان ←' if ar else 'Benefits of porcelain →')]), alt=True)
     proj = B.projects('من مشاريعنا' if ar else 'Our projects', 'البورسلان على واجهات نفّذها فريقنا' if ar else 'Porcelain on facades our team installed',
-                      'صفحات مشاريع بصور من الموقع.' if ar else 'Project pages with photos from the site.', ['por', 'vil'], lang)
+                      'صفحات مشاريع بصور من الموقع.' if ar else 'Project pages with photos from the site.', ['sah', 'por', 'vil'], lang)
     fq = B.faq('أسئلة شائعة' if ar else 'Common questions', 'أسئلة عن تركيب واجهات البورسلان' if ar else 'Porcelain facades: questions', P['faq'], alt=True)
     c = B.cta('زيارة موقع مجانية' if ar else 'Free site visit', 'هل تخطط لواجهة بورسلان؟' if ar else 'Planning a porcelain facade?',
               'أرسل صور الواجهة أو المخططات ونوع البورسلان إن كان محدداً، وسنرد عليكم في أقرب وقت.' if ar else 'Send photos or drawings of the facade, and the porcelain if it is chosen. We will reply as soon as possible.',
