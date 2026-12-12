@@ -37,3 +37,13 @@ images/owner/al-sahafa/tidy-05.jpg https://d8j0ntlcm91z4.cloudfront.net/user_3MZ
 images/owner/diriyah/tidy-01.jpg https://d8j0ntlcm91z4.cloudfront.net/user_3MZWcmh3GysHImEYU4vbCVzxZof/hf_20261209_214514_9792c571-aa54-4fed-9395-325011ec22c5.jpeg 1600
 images/owner/diriyah/tidy-02.jpg https://d8j0ntlcm91z4.cloudfront.net/user_3MZWcmh3GysHImEYU4vbCVzxZof/hf_20261209_214513_743887e3-927d-468b-9850-54883ffed9fe.jpeg 1600
 images/owner/diriyah/tidy-03.jpg https://d8j0ntlcm91z4.cloudfront.net/user_3MZWcmh3GysHImEYU4vbCVzxZof/hf_20261209_214511_d1589bb3-c856-45e5-a1bc-5ea4225c0823.jpeg 1600
+images/owner/diriyah-complex/enhanced-01.jpg https://d8j0ntlcm91z4.cloudfront.net/user_3MZWcmh3GysHImEYU4vbCVzxZof/hf_20261212_222115_e8e68f08-752d-49ba-bd43-228849413106.jpeg 1600
+images/owner/diriyah-complex/enhanced-02.jpg https://d8j0ntlcm91z4.cloudfront.net/user_3MZWcmh3GysHImEYU4vbCVzxZof/hf_20261212_222117_278649b1-b6e3-43cd-9764-704a0ad3f509.jpeg 1600
+images/owner/diriyah-complex/enhanced-04.jpg https://d8j0ntlcm91z4.cloudfront.net/user_3MZWcmh3GysHImEYU4vbCVzxZof/hf_20261212_222116_8e6b4f99-187c-4cd7-8478-88c479aa92ff.jpeg 1600
+images/owner/diriyah-complex/enhanced-07.jpg https://d8j0ntlcm91z4.cloudfront.net/user_3MZWcmh3GysHImEYU4vbCVzxZof/hf_20261212_222117_3c356302-7c22-43b1-a334-f4ecda959762.jpeg 1600
+images/owner/diriyah-complex/enhanced-13.jpg https://d8j0ntlcm91z4.cloudfront.net/user_3MZWcmh3GysHImEYU4vbCVzxZof/hf_20261212_222118_91114357-5aaa-49a6-b984-560883fc3dbf.jpeg 1600
+images/owner/diriyah-complex/enhanced-10.jpg https://d8j0ntlcm91z4.cloudfront.net/user_3MZWcmh3GysHImEYU4vbCVzxZof/hf_20261212_222115_a48af229-a536-46a5-bfd7-f471801cc39e.jpeg 1600
+images/owner/irqa-glass/enhanced-01.jpg https://d8j0ntlcm91z4.cloudfront.net/user_3MZWcmh3GysHImEYU4vbCVzxZof/hf_20261212_222116_7d5c8e6f-edc1-4527-a557-ad8af4c329ca.jpeg 1600
+images/owner/irqa-glass/photo-01.jpg https://d8j0ntlcm91z4.cloudfront.net/user_3MZWcmh3GysHImEYU4vbCVzxZof/hf_20261125_123349_fc1c7ed9-960d-4fe2-9e36-82f6d3ab6f73.png 1600
+images/owner/al-nakheel/enhanced-01.jpg https://d8j0ntlcm91z4.cloudfront.net/user_3MZWcmh3GysHImEYU4vbCVzxZof/hf_20261212_222116_7667dd04-ff08-44f0-a240-8b192fe5e93d.jpeg 1600
+images/owner/al-nakheel/photo-01.jpg https://d8j0ntlcm91z4.cloudfront.net/user_3MZWcmh3GysHImEYU4vbCVzxZof/hf_20261125_081530_54da2151-924b-4f21-9681-85783d27ba95.jpeg 1600
