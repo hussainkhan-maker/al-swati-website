@@ -116,3 +116,9 @@ images/owner/muhammadiyah-porcelain/photo-02.jpg https://d8j0ntlcm91z4.cloudfron
 images/owner/muhammadiyah-porcelain/photo-03.jpg https://d8j0ntlcm91z4.cloudfront.net/user_3MZWcmh3GysHImEYU4vbCVzxZof/hf_20261202_113602_f2d94b4f-a6d6-42f3-8c1e-e19406f12f94.png 1600
 images/owner/muhammadiyah-porcelain/photo-04.jpg https://d8j0ntlcm91z4.cloudfront.net/user_3MZWcmh3GysHImEYU4vbCVzxZof/hf_20261202_113602_698ff763-6442-4e26-a7c1-4e01e2f5164b.png 1600
 images/owner/muhammadiyah-porcelain/photo-05.jpg https://d8j0ntlcm91z4.cloudfront.net/user_3MZWcmh3GysHImEYU4vbCVzxZof/hf_20261202_113600_8c3afbcf-f85a-4fd6-85b5-e71be64bfe22.png 1600
+images/owner/al-aqiq-tower-2026/enhanced-01b.jpg https://d8j0ntlcm91z4.cloudfront.net/user_3MZWcmh3GysHImEYU4vbCVzxZof/hf_20261213_025044_dbc1cf19-c554-45de-89a5-cc17d79a2b17.jpeg 1600
+images/owner/al-aqiq-tower-2026/enhanced-04b.jpg https://d8j0ntlcm91z4.cloudfront.net/user_3MZWcmh3GysHImEYU4vbCVzxZof/hf_20261213_025047_e2da6093-d630-4c27-a887-8e3371918651.jpeg 1600
+images/owner/al-nakheel/enhanced-03b.jpg https://d8j0ntlcm91z4.cloudfront.net/user_3MZWcmh3GysHImEYU4vbCVzxZof/hf_20261213_025045_d0fa2aa2-20c2-42ef-80b4-b2b574c294d0.jpeg 1600
+images/owner/aqiq-fins/enhanced-03.jpg https://d8j0ntlcm91z4.cloudfront.net/user_3MZWcmh3GysHImEYU4vbCVzxZof/hf_20261213_025045_3cd94fe5-bcf3-4d1e-9333-ca1a2eb32f2c.jpeg 1600
+images/owner/muhammadiyah-porcelain/enhanced-01.jpg https://d8j0ntlcm91z4.cloudfront.net/user_3MZWcmh3GysHImEYU4vbCVzxZof/hf_20261213_025046_524f66f4-c69d-4ba7-9552-123d04d62a1e.jpeg 1600
+images/owner/muhammadiyah-porcelain/enhanced-02.jpg https://d8j0ntlcm91z4.cloudfront.net/user_3MZWcmh3GysHImEYU4vbCVzxZof/hf_20261213_025047_7f55cd03-1df9-4824-8524-9d15a8fecfcf.jpeg 1600
