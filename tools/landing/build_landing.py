@@ -69,7 +69,8 @@ def matrix_table(lang):
     head = ['المادة', 'Up-Down', 'C-Channel', 'Kerf', 'Undercut'] if ar else ['Material', 'Up-Down', 'C-Channel', 'Kerf', 'Undercut']
     rows = ''.join(f'<tr><th scope="row">{(m[1] if ar else m[0])}</th>' + ''.join(f'<td>{rng(r, ar)}</td>' for r in m[2:]) + '</tr>' for m in MATRIX)
     th = ''.join(f'<th scope="col">{x}</th>' for x in head)
-    return f'<div class="est-scroll"><table class="est-table est-matrix"><thead><tr>{th}</tr></thead><tbody>{rows}</tbody></table></div>'
+    swipe = '<p class="est-swipe">اسحب الجدول لرؤية أسعار Kerf وUndercut ←</p>' if ar else '<p class="est-swipe">Swipe the table for Kerf and Undercut prices →</p>'
+    return swipe + f'<div class="est-scroll"><table class="est-table est-matrix"><thead><tr>{th}</tr></thead><tbody>{rows}</tbody></table></div>'
 
 def wa_btn(lang, text):
     return btn('btn-gold', WA, text, ext=True)

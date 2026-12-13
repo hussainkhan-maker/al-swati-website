@@ -550,7 +550,15 @@ html[dir=rtl] .est-table thead th{letter-spacing:0;font-size:13px}
 }
 @media (prefers-reduced-motion:reduce){.est-opt span{transition:none}}
 /* cost calculator price table: materials × fixing systems (scrolls sideways on small phones) */
-.est-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.est-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;--sbg:var(--bg);
+  /* a gold fade shows on whichever side still has columns to scroll to; the local layers cover it at the ends */
+  background:linear-gradient(to right,var(--sbg) 40%,rgba(26,26,26,0)) left center/44px 100% no-repeat local,
+    linear-gradient(to left,var(--sbg) 40%,rgba(26,26,26,0)) right center/44px 100% no-repeat local,
+    linear-gradient(to right,rgba(201,167,74,.38),rgba(201,167,74,0)) left center/22px 100% no-repeat scroll,
+    linear-gradient(to left,rgba(201,167,74,.38),rgba(201,167,74,0)) right center/22px 100% no-repeat scroll}
+.alt .est-scroll{--sbg:var(--bg2)}
+.est-swipe{display:none;margin:0 0 10px;color:var(--gold);font-size:13px;font-weight:600}
+@media (max-width:620px){.est-swipe{display:block;margin-bottom:-38px}}/* sits just above the table, inside the grid's 50px gap */
 .est-table.est-matrix{min-width:540px}
 .est-table.est-matrix td{color:var(--text);font-weight:600;white-space:nowrap}
 .est-table.est-matrix td:nth-child(2){color:var(--gold)}
