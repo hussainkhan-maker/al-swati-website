@@ -42,6 +42,12 @@ for (const url of urls) {
     if (!known.has(link)) known.set(link, await exists(fileOf(link)));
     if (!known.get(link)) add("bad", `broken internal link: ${link}`);
   }
+  // every picture the page names anywhere (srcset, preload, og:image, JSON-LD, CSS url()), not only <img src>
+  const pics = new Set([...h.matchAll(/(?:https:\/\/al-swaticontracting\.com)?(\/images\/[^\s"'()<>,?#]+?\.(?:jpe?g|png|webp|avif|gif|svg|ico))(?=[\s"'()<>,?#]|$)/gi)].map((m) => m[1]));
+  for (const pic of pics) {
+    if (!known.has(pic)) known.set(pic, await exists(fileOf(pic)));
+    if (!known.get(pic)) add("bad", `picture missing: ${pic}`);
+  }
   for (const m of h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/gi)) { try { JSON.parse(m[1]); } catch { add("bad", "JSON-LD (Google data) does not parse"); } }
   if (ar && /السواطي/.test(h)) add("bad", "Arabic company name spelled السواطي (must be السواتي)");
   if (ar && /تكسية|تكسيات/.test(text(h))) add("warn", "Arabic text says تكسية (Saudi clients search تركيب)");

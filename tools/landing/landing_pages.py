@@ -2,15 +2,15 @@ from landing_content import *
 import build_landing as B
 
 IMG = {
-    'rs04': ('/images/cases/commercial-riyadh-stone-irqa-2025/mechanical-stone-cladding-irqa-riyadh-04-ef7f5b.jpg', 744, 1003,
+    'rs04': ('/images/pages/cases/commercial-riyadh-stone-irqa-2025/mechanical-stone-cladding-irqa-riyadh-04.jpg', 1195, 1600,
              'White Riyadh stone fins between windows and a black screen on the Irqa building', 'زعانف من حجر الرياض الأبيض بين النوافذ والشاشة السوداء في مبنى عرقة'),
-    'wh03': ('/images/cases/commercial-white-riyadh-stone-irqa-2025/mechanical-stone-cladding-irqa-riyadh-03-9a8110.jpg', 1383, 1600,
+    'wh03': ('/images/pages/cases/commercial-white-riyadh-stone-irqa-2025/mechanical-stone-cladding-irqa-riyadh-03.jpg', 1195, 1600,
              'White Riyadh stone feature panel with two vertical grooves between glass curtain walls, Irqa', 'لوحة مميزة من حجر الرياض الأبيض بخطين رأسيين بين الواجهات الزجاجية في عرقة'),
-    'fin01': ('/images/cases/tower-riyadh-limestone-fins-al-aqiq-2025/mechanical-stone-cladding-al-aqiq-riyadh-01-830a1a.jpg', 1195, 1600,
+    'fin01': ('/images/pages/cases/tower-riyadh-limestone-fins-al-aqiq-2025/mechanical-stone-cladding-al-aqiq-riyadh-01.jpg', 1195, 1600,
               'Riyadh limestone tower in Al Aqiq with tall vertical fins above the entrance', 'برج بحجر الرياض في حي العقيق بزعانف رأسية مرتفعة فوق المدخل'),
-    'vil02': ('/images/cases/villas-porcelain-al-nakheel-2026/mechanical-porcelain-cladding-al-nakheel-riyadh-02-f29f28.jpg', 1195, 1600,
+    'vil02': ('/images/pages/cases/villas-porcelain-al-nakheel-2026/mechanical-porcelain-cladding-al-nakheel-riyadh-02.jpg', 1195, 1600,
               'Villa in Al Nakheel with porcelain-clad columns, frames and a cantilevered box', 'فيلا في حي النخيل بأعمدة وإطارات وكتلة بارزة مركّب عليها البورسلان'),
-    'por04': ('/images/cases/towers-porcelain-al-muhammadiyah-2026/mechanical-porcelain-cladding-al-muhammadiyah-riyadh-04-f9fd38.jpg', 1195, 1600,
+    'por04': ('/images/pages/cases/towers-porcelain-al-muhammadiyah-2026/mechanical-porcelain-cladding-al-muhammadiyah-riyadh-04.jpg', 1195, 1600,
               'Raised box with wood-look porcelain above dark steel columns', 'صندوق مرتفع ببورسلان بمظهر الخشب فوق أعمدة حديدية داكنة'),
 }
 def H(key, lang):  # hero tuple for B.hero

@@ -43,7 +43,7 @@ icon(180, safe=0.34).convert("RGB").save(P("apple-touch-icon.png"), optimize=Tru
 icon(256).save(P("favicon.ico"), sizes=[(16, 16), (32, 32), (48, 48)])
 
 # share picture: a real project facade (the stone fins building, Irqa), darkened at the bottom, with the logo and one line
-hero = Image.open(P("images/cases/commercial-riyadh-stone-irqa-2025/mechanical-stone-cladding-irqa-riyadh-01-86bff2.jpg")).convert("RGB")
+hero = Image.open(P("images/pages/cases/commercial-riyadh-stone-irqa-2025/mechanical-stone-cladding-irqa-riyadh-01.jpg")).convert("RGB")
 W, H = 1200, 630
 k = max(W / hero.width, H / hero.height)
 hero = hero.resize((int(hero.width * k) + 1, int(hero.height * k) + 1), Image.LANCZOS)
