@@ -177,7 +177,7 @@
  },
  "/ar/projects/towers-porcelain-al-muhammadiyah-2026/": {
   "d": "2026-12-13",
-  "h": "4e851d41f5f5394a"
+  "h": "3bf3d3e6fe546ea7"
  },
  "/ar/projects/villas-porcelain-al-nakheel-2026/": {
   "d": "2026-12-13",
@@ -196,16 +196,20 @@
   "h": "fc1f9312a4143500"
  },
  "/ar/stone-cladding-al-aqiq-riyadh/": {
-  "d": "2026-12-09",
-  "h": "d3a7aa9c57f27b4d"
+  "d": "2026-12-13",
+  "h": "1cbdceb33dc5984b"
+ },
+ "/ar/stone-cladding-al-muhammadiyah-riyadh/": {
+  "d": "2026-12-13",
+  "h": "e6e6dd2e35e41783"
  },
  "/ar/stone-cladding-al-nakheel-riyadh/": {
-  "d": "2026-12-09",
-  "h": "c1c6bd66868e44e9"
+  "d": "2026-12-13",
+  "h": "5eed2d13ec679769"
  },
  "/ar/stone-cladding-al-sahafa-riyadh/": {
-  "d": "2026-12-09",
-  "h": "2a9490de95321534"
+  "d": "2026-12-13",
+  "h": "ad86f0202bec3b9e"
  },
  "/ar/stone-cladding-cost-calculator/": {
   "d": "2026-12-13",
@@ -213,15 +217,15 @@
  },
  "/ar/stone-cladding-diriyah-riyadh/": {
   "d": "2026-12-13",
-  "h": "ef0d3bf9454d15c1"
+  "h": "997aa3f329e84aa1"
  },
  "/ar/stone-cladding-irqa-riyadh/": {
   "d": "2026-12-13",
-  "h": "2d65503a3ccf1aa8"
+  "h": "e724b3c293cfce21"
  },
  "/ar/stone-cladding-riyadh/": {
   "d": "2026-12-13",
-  "h": "5b576c910283bca1"
+  "h": "f7add3e00742093a"
  },
  "/ar/technical-specs/": {
   "d": "2026-12-09",
@@ -393,7 +397,7 @@
  },
  "/projects/towers-porcelain-al-muhammadiyah-2026/": {
   "d": "2026-12-13",
-  "h": "db4ac16e06463023"
+  "h": "d92c42df94d2bc68"
  },
  "/projects/villas-porcelain-al-nakheel-2026/": {
   "d": "2026-12-13",
@@ -412,16 +416,20 @@
   "h": "840336b2fc5529ca"
  },
  "/stone-cladding-al-aqiq-riyadh/": {
-  "d": "2026-12-09",
-  "h": "1f2085fa04036f73"
+  "d": "2026-12-13",
+  "h": "09d878a0360529c7"
+ },
+ "/stone-cladding-al-muhammadiyah-riyadh/": {
+  "d": "2026-12-13",
+  "h": "0be10f372ae5b597"
  },
  "/stone-cladding-al-nakheel-riyadh/": {
-  "d": "2026-12-09",
-  "h": "140985d6e90816cb"
+  "d": "2026-12-13",
+  "h": "93e43ab4cac192f7"
  },
  "/stone-cladding-al-sahafa-riyadh/": {
-  "d": "2026-12-09",
-  "h": "e4c0a632029c7eb6"
+  "d": "2026-12-13",
+  "h": "74c216a633eb25ce"
  },
  "/stone-cladding-cost-calculator/": {
   "d": "2026-12-13",
@@ -429,15 +437,15 @@
  },
  "/stone-cladding-diriyah-riyadh/": {
   "d": "2026-12-13",
-  "h": "0990fda0a48b6ad4"
+  "h": "dd1aacab1b06b256"
  },
  "/stone-cladding-irqa-riyadh/": {
   "d": "2026-12-13",
-  "h": "02174493923825ff"
+  "h": "2a931732bc33594e"
  },
  "/stone-cladding-riyadh/": {
   "d": "2026-12-13",
-  "h": "3e6345175e8a8082"
+  "h": "43c59635ec154e18"
  },
  "/technical-specs/": {
   "d": "2026-12-09",
