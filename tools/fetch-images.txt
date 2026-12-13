@@ -77,3 +77,6 @@ images/owner/muhammadiyah-porcelain/photo-04.jpg https://d8j0ntlcm91z4.cloudfron
 images/owner/muhammadiyah-porcelain/photo-05.jpg https://d8j0ntlcm91z4.cloudfront.net/user_3MZWcmh3GysHImEYU4vbCVzxZof/hf_20261202_113600_8c3afbcf-f85a-4fd6-85b5-e71be64bfe22.png 1600
 images/owner/diriyah-complex/tidy-04.jpg https://d8j0ntlcm91z4.cloudfront.net/user_3MZWcmh3GysHImEYU4vbCVzxZof/hf_20261213_041911_3ef0248e-6de3-4bd8-8fe8-ed811e48146b.png 1600
 images/owner/diriyah-complex/tidy-10.jpg https://d8j0ntlcm91z4.cloudfront.net/user_3MZWcmh3GysHImEYU4vbCVzxZof/hf_20261213_041912_9733a260-1611-43ef-92d9-ef57dbfa5622.png 1600
+images/owner/al-nakheel/preview-01.jpg https://d8j0ntlcm91z4.cloudfront.net/user_3MZWcmh3GysHImEYU4vbCVzxZof/hf_20261213_094639_ec1bfc65-fc61-4af7-88aa-dc8d300767ad.jpeg 1600
+images/owner/al-nakheel/preview-02.jpg https://d8j0ntlcm91z4.cloudfront.net/user_3MZWcmh3GysHImEYU4vbCVzxZof/hf_20261213_094642_8bb93843-8bb7-4f73-98de-06247bd819fc.jpeg 1600
+images/owner/al-nakheel/preview-04.jpg https://d8j0ntlcm91z4.cloudfront.net/user_3MZWcmh3GysHImEYU4vbCVzxZof/hf_20261213_094639_ea7756a9-33a1-4027-8a7f-c8ce86f0bf87.jpeg 1600
