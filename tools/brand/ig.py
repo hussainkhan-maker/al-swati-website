@@ -78,7 +78,7 @@ def esc(s: str) -> str:
 def closing() -> str:
     return page(f"""<div class="card"></div><div class="frame"></div><div class="end">
 <img src="{data_url(LOGO)}"><div class="l1">تركيب حجر ميكانيكي بالرياض</div>
-<div class="l2">احسب تكلفة واجهتك · الرابط في البايو</div><div class="l3">Since 1994 · al-swaticontracting.com</div></div>""")
+<div class="l2">احسب تكلفة واجهتك · الرابط في البايو</div><div class="l3">Experience since 1994 · al-swaticontracting.com</div></div>""")
 
 
 def main():
