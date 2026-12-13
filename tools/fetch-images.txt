@@ -138,3 +138,4 @@ images/owner/diriyah/enhanced-03.jpg https://d8j0ntlcm91z4.cloudfront.net/user_3
 images/owner/diriyah/enhanced-04.jpg https://d8j0ntlcm91z4.cloudfront.net/user_3MZWcmh3GysHImEYU4vbCVzxZof/hf_20261213_025246_e82abcee-9657-43a0-bdff-ef53882a4827.jpeg 1600
 images/owner/diriyah/enhanced-05.jpg https://d8j0ntlcm91z4.cloudfront.net/user_3MZWcmh3GysHImEYU4vbCVzxZof/hf_20261213_025247_2c2e99b5-f4c6-4b2f-93e7-5f66a489eb6d.jpeg 1600
 images/owner/diriyah/enhanced-06.jpg https://d8j0ntlcm91z4.cloudfront.net/user_3MZWcmh3GysHImEYU4vbCVzxZof/hf_20261213_025245_5bdf5ab6-22c7-4002-ab56-f4d7cfb394f8.jpeg 1600
+images/owner/diriyah/enhanced-07.jpg https://d8j0ntlcm91z4.cloudfront.net/user_3MZWcmh3GysHImEYU4vbCVzxZof/hf_20261213_025401_1589ca39-f61e-437a-a0eb-9947a9aee342.jpeg 1600
