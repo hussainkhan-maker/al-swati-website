@@ -139,3 +139,9 @@ images/owner/diriyah/enhanced-04.jpg https://d8j0ntlcm91z4.cloudfront.net/user_3
 images/owner/diriyah/enhanced-05.jpg https://d8j0ntlcm91z4.cloudfront.net/user_3MZWcmh3GysHImEYU4vbCVzxZof/hf_20261213_025247_2c2e99b5-f4c6-4b2f-93e7-5f66a489eb6d.jpeg 1600
 images/owner/diriyah/enhanced-06.jpg https://d8j0ntlcm91z4.cloudfront.net/user_3MZWcmh3GysHImEYU4vbCVzxZof/hf_20261213_025245_5bdf5ab6-22c7-4002-ab56-f4d7cfb394f8.jpeg 1600
 images/owner/diriyah/enhanced-07.jpg https://d8j0ntlcm91z4.cloudfront.net/user_3MZWcmh3GysHImEYU4vbCVzxZof/hf_20261213_025401_1589ca39-f61e-437a-a0eb-9947a9aee342.jpeg 1600
+images/owner/diriyah-complex/tidy-01.jpg https://d8j0ntlcm91z4.cloudfront.net/user_3MZWcmh3GysHImEYU4vbCVzxZof/hf_20261213_041911_79ec2e3c-948a-4b63-bb1c-e70625a6daf6.png 1600
+images/owner/diriyah-complex/tidy-04.jpg https://d8j0ntlcm91z4.cloudfront.net/user_3MZWcmh3GysHImEYU4vbCVzxZof/hf_20261213_041911_3ef0248e-6de3-4bd8-8fe8-ed811e48146b.png 1600
+images/owner/diriyah-complex/tidy-07.jpg https://d8j0ntlcm91z4.cloudfront.net/user_3MZWcmh3GysHImEYU4vbCVzxZof/hf_20261213_041911_8d045462-9814-4314-9fbd-fbaa867f632d.png 1600
+images/owner/diriyah-complex/tidy-10.jpg https://d8j0ntlcm91z4.cloudfront.net/user_3MZWcmh3GysHImEYU4vbCVzxZof/hf_20261213_041912_9733a260-1611-43ef-92d9-ef57dbfa5622.png 1600
+images/owner/diriyah-complex/tidy-05.jpg https://d8j0ntlcm91z4.cloudfront.net/user_3MZWcmh3GysHImEYU4vbCVzxZof/hf_20261213_041911_203bff72-5abc-4ca0-a076-19e86cb63fbc.png 1600
+images/owner/diriyah-complex/tidy-06.jpg https://d8j0ntlcm91z4.cloudfront.net/user_3MZWcmh3GysHImEYU4vbCVzxZof/hf_20261213_041912_7da4fc31-b8b2-404f-8e71-84bdfa706519.png 1600
