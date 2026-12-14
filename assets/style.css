@@ -1528,3 +1528,6 @@ html[dir=rtl] .ec-steps button{font:500 12px/1.25 "Tajawal",sans-serif}
   .ec-steps button{font-size:12px}
   .form .note{font-size:13px}
 }
+
+.fbot .fsep{font-style:normal}
+@media (max-width:640px){.fbot .fsep{display:none}}

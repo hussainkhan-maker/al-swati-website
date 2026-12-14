@@ -617,8 +617,9 @@ function caseMain(post, twin, photos, areas, cases) {
     ...(a.m2 ? [[ar ? "مساحة الواجهات" : "Facade area", `${n0(a.m2)} ${ar ? "م²" : "m²"}`]] : []), [ar ? "نظام التثبيت" : "Fixing system", (a.fixing || []).join(ar ? "، " : ", ") || (ar ? "تثبيت ميكانيكي" : "Mechanical fixing")],
     a.ongoing ? [ar ? "الحالة" : "Status", ar ? `قيد التنفيذ (${a.year})` : `In progress (${a.year})`] : [ar ? "سنة الإنجاز" : "Completed", String(a.year)], ...(a.client ? [[ar ? "العميل" : "Client", a.client]] : [])];
   const twinLink = twin ? `<p class="twin"><a class="link-gold" href="${pathOf(twin)}" hreflang="${twin.lang}" lang="${ar ? "ar" : twin.lang}">${twin.lang === "ar" ? "اقرأ هذه الصفحة بالعربية" : ar ? "اقرأ هذه الصفحة بالإنجليزية" : "Read this page in English"}</a></p>` : "";
-  const gallery = photos.length ? `<section class="alt bt"><div class="wrap"><div class="eyebrow">${ar ? "صور المشروع" : "Project Photos"}</div><h2>${esc(a.h1 || post.title)}</h2>
-<div class="area-gallery">${photos.map((x, i) => `<figure><img src="${esc(x.src)}" alt="${esc(x.alt)}"${wh(x)} loading="${i ? "lazy" : "eager"}" decoding="async"><figcaption>${esc(x.alt)}</figcaption></figure>`).join("")}</div></div></section>` : "";
+  const shots = photos.length > 1 ? photos.slice(1) : photos; // the hero photo is shown above: the gallery starts with the next one
+  const gallery = shots.length ? `<section class="alt bt"><div class="wrap"><div class="eyebrow">${ar ? "صور المشروع" : "Project Photos"}</div><h2>${esc(a.h1 || post.title)}</h2>
+<div class="area-gallery">${shots.map((x, i) => `<figure><img src="${esc(x.src)}" alt="${esc(x.alt)}"${wh(x)} loading="${i ? "lazy" : "eager"}" decoding="async"><figcaption>${esc(x.alt)}</figcaption></figure>`).join("")}</div></div></section>` : "";
   const district = areas.find((x) => x.lang === post.lang && x.area.district === a.district);
   const links = (district ? tagLink(pathOf(district), ar ? `تركيب الحجر في ${place}` : `Stone cladding in ${a.district}`) : "")
     + cases.filter((x) => x.lang === post.lang && pathOf(x) !== url).slice(0, 6).map((x) => tagLink(pathOf(x), x.title)).join("")
