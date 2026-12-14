@@ -1023,9 +1023,15 @@ if (renamed.length) {
 // Google reads a page again sooner when the sitemap says it changed, but only trusts <lastmod> when it is right. Until 7 Dec
 // 2026 the hand-made pages kept old dates (the home page said 26 Nov while it changed on 6 Dec), so Google left the money
 // pages unread for a month. Now every page's date is the day its content really changed: a fingerprint of the finished page
-// (without the style/script version marks) is kept in tools/page-dates.json. A hand-made page that changed is also announced
+// (title, description, canonical, robots and <main>, without version marks; v: 2 since 14 Dec 2026) is kept in tools/page-dates.json. A hand-made page that changed is also announced
 // to the search engines, like a new post.
 const DATES = "tools/page-dates.json";
+const pageCore = (html) => {
+  const pick = (re) => (html.match(re) || [""])[0];
+  const parts = [pick(/<title[^>]*>[\s\S]*?<\/title>/i), pick(/<meta\s+name="description"[^>]*>/i), pick(/<link\s+rel="canonical"[^>]*>/i),
+    pick(/<meta\s+name="robots"[^>]*>/i), pick(/<main[\s>][\s\S]*<\/main>/i)];
+  return createHash("sha1").update(parts.join("\n").replace(/\?v=[0-9a-f]{6,12}/g, "")).digest("hex").slice(0, 16);
+};
 async function trueDates() {
   if (!(await exists("sitemap.xml"))) return [];
   const known = await readFile(p(DATES), "utf8").then(JSON.parse, () => ({}));
@@ -1039,9 +1045,11 @@ async function trueDates() {
     const had = (m[2].match(/<lastmod>([^<]+)<\/lastmod>/) || [])[1];
     let d = (path && known[path]?.d) || had || today;
     if (html !== null) {
-      const h = createHash("sha1").update(html.replace(/\?v=[0-9a-f]{6,12}/g, "")).digest("hex").slice(0, 16);
-      if (known[path]?.h && known[path].h !== h) { d = today; fresh.push(loc); } // changed since the last build
-      seen[path] = { d, h };
+      // Only the page's own content counts (title, description, canonical, robots, <main>): a menu, footer or style change
+      // on every page is not a content change, and dating all pages "today" for it teaches Google to ignore our dates.
+      const h = pageCore(html);
+      if (known[path]?.h && known[path].v === 2 && known[path].h !== h) { d = today; fresh.push(loc); } // changed since the last build
+      seen[path] = { d, h, v: 2 };
     }
     out.push(sm.slice(last, m.index), `<url><loc>${loc}</loc>${m[2].replace(/<lastmod>[^<]*<\/lastmod>/, "")}<lastmod>${d}</lastmod></url>`);
     last = m.index + m[0].length;
