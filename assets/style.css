@@ -190,6 +190,8 @@ html[dir=rtl] .track{animation-name:scrollr}
 .faq summary:after{content:"+";color:var(--muted);font-size:20px;font-weight:300}
 .faq details[open] summary:after{content:"–";color:var(--gold)}
 .faq details p{padding:0 26px 24px;color:var(--muted);font-size:15px}
+.faq details p a{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
+.faq details p a:hover{color:var(--text)}
 
 /* about */
 .badge{position:absolute;bottom:-30px;inset-inline-start:-30px;background:var(--gold);color:#1a1a1a;padding:24px 34px}
