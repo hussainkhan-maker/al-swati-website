@@ -25,7 +25,9 @@ for (const url of urls) {
   const desc = (h.match(/<meta\s+name="description"\s+content="([^"]*)"/i) || [])[1] || "";
   const h1s = (h.match(/<h1[\s>]/gi) || []).length;
   if (!title) add("bad", "no <title>"); else if (title.length > 70) add("warn", `title is ${title.length} characters (Google shows about 60)`);
-  if (!desc) add("bad", "no meta description"); else if (desc.length < 70 || desc.length > 170) add("warn", `meta description is ${desc.length} characters (best 120-160)`);
+  // 404 and redirect pages are not judged on their description length (handbook QA range 120-160 applies to real pages)
+  const skipDesc = /^404(\.html)?$/.test(file.replace(/\/index\.html$/, "")) || /http-equiv="refresh"/i.test(h);
+  if (!desc) add("bad", "no meta description"); else if (!skipDesc && (desc.length < 120 || desc.length > 160)) add("warn", `meta description is ${desc.length} characters (QA range 120-160)`);
   if (h1s !== 1) add(h1s ? "warn" : "bad", `${h1s} H1 headings (should be 1)`);
   if (!/<link\s+rel="canonical"/i.test(h)) add("warn", "no canonical link");
   const alts = [...h.matchAll(/<link\s+rel="alternate"\s+hreflang="(ar|en)"\s+href="([^"]+)"/gi)];
