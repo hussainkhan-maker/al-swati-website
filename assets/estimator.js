@@ -277,7 +277,8 @@
       if (on) go(0, false); else { f.classList.remove('ec-end'); if (dbtn) dbtn.textContent = f.getAttribute('data-see'); dockUpd(); }
     }
     if (dock && panel && 'IntersectionObserver' in window) {
-      new IntersectionObserver(function (en) { seenForm = en[0].isIntersecting; dockUpd(); }).observe(f);
+      // the form counts as on screen only once 240 px of it show above the bottom edge: a sliver behind the bottom bar must not swap the call/WhatsApp bar for the budget bar
+      new IntersectionObserver(function (en) { seenForm = en[0].isIntersecting; dockUpd(); }, { rootMargin: '0px 0px -240px 0px' }).observe(f);
       new IntersectionObserver(function (en) { seenPanel = en[0].isIntersecting; dockUpd(); }, { threshold: 0.12 }).observe(panel);
       dbtn.addEventListener('click', function () { if (wiz) go(cur + 1, true); else panel.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' }); });
       if (nav) {
