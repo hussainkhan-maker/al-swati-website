@@ -61,7 +61,9 @@ export function md(src) {
     const rows = table.filter((r) => !/^\|?\s*:?-{2,}/.test(r)).map(cells); table = null;
     if (!rows.length) return;
     const [head, ...body] = rows;
-    out.push(`<div class="table-wrap"><table><thead><tr>${head.map((c) => `<th>${inline(c)}</th>`).join("")}</tr></thead><tbody>${body.map((r) => `<tr>${r.map((c) => `<td>${inline(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`);
+    const wide = head.length > 2, arT = /[\u0600-\u06FF]/.test(head.join(" "));
+    if (wide) out.push(`<p class="tbl-swipe">${arT ? "← اسحب الجدول جانبًا لرؤية كل الأعمدة" : "Swipe the table sideways to see all columns →"}</p>`);
+    out.push(`<div class="table-wrap"><table${wide ? ' class="wide"' : ""}><thead><tr>${head.map((c) => `<th>${inline(c)}</th>`).join("")}</tr></thead><tbody>${body.map((r) => `<tr>${r.map((c) => `<td>${inline(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`);
   };
   const flushL = () => { if (list) { out.push(`<${list.tag}>${list.items.map((i) => `<li>${inline(i)}</li>`).join("")}</${list.tag}>`); list = null; } };
   for (const raw of lines) {
@@ -185,9 +187,9 @@ function mainBlock(post, twin, upgrade) {
 <div class="post-hero"><img src="${esc(imgOf(post))}" alt="${esc(post.image_alt || post.title)}" fetchpriority="high" width="1280" height="720" decoding="async"></div>
 <article class="post"${ar ? ' dir="rtl"' : ""}>${upgrade ? "" : `<a class="back" href="${list}">${ar ? "→ العودة إلى المدونة" : "← Back to Blog"}</a>`}
 <div class="bmeta"><span class="cat">${ar ? "دليل عملي" : "Guide"}</span><span>▣ ${upgrade ? (ar ? "آخر تحديث " : "Updated ") : ""}${dateText(upgrade ? post.updated_at || post.published_at : post.published_at, ar)}</span><span>👤 ${ar ? "فريق شركة السواتي للمقاولات" : "AL-Swati Contracting Team"}</span></div>
-<h1>${esc(post.title)}</h1>${post.meta_description ? `<p class="lead">${esc(post.meta_description)}</p>` : ""}
+<h1>${nb(esc(post.title))}</h1>${post.meta_description ? `<p class="lead">${nb(esc(post.meta_description))}</p>` : ""}
 ${twinLink}
-<div class="body">${calcCta(md(post.body), ar)}${related(ar, pathOf(post))}</div>${tags ? `<div class="ptags">${tags}</div>` : ""}
+<div class="body">${calcCta(nb(md(post.body)), ar)}${related(ar, pathOf(post))}</div>${tags ? `<div class="ptags">${tags}</div>` : ""}
 <p style="margin-top:40px"><a class="link-gold" href="${ar ? "/ar/contact/" : "/contact/"}">${ar ? "→ اطلب زيارة موقع مجانية وعرض سعر" : "Request a free site visit and quote →"}</a></p></article>
 </main>`;
 }
@@ -491,7 +493,7 @@ function cardPic(x) {
   return { src: "/" + f, size: jpegSize(b) };
 }
 // "C-Channel" never breaks at its hyphen in a title
-const nb = (html) => html.replace(/C-Channel/g, '<span class="nw">C-Channel</span>');
+const nb = (html) => html.replace(/(<[^>]*>)|(C-Channel|Up-Down)/g, (m, tag) => tag || `<span class="nw">${m}</span>`); // never break a term at its hyphen (text only, never inside a tag)
 
 function caseCards(cases, lang) { // cards in the Projects page grid (the page's own filters work on them)
   const ar = lang === "ar";
@@ -661,7 +663,7 @@ const card = (post, th, first = false) => {
   const img = th ? `<img src="${th.src}" alt="${esc(post.image_alt || post.title)}" ${load}${th.size ? ` width="${th.size.w}" height="${th.size.h}"` : ""} decoding="async">`
     : `<img src="${DEFAULT_IMG}" alt="${esc(post.image_alt || post.title)}" ${load} width="1280" height="720" decoding="async">`;
   return `<article class="bcard"><a href="${url}">${img}</a><div class="tx"${ar ? ' dir="rtl"' : ""}>
-<div class="bmeta"><span class="cat">${ar ? "دليل عملي" : "Guide"}</span><span>▣ ${dateText(post.published_at, ar)}</span></div><h3><a href="${url}">${esc(post.title)}</a></h3><p>${esc(post.meta_description || "")}</p>
+<div class="bmeta"><span class="cat">${ar ? "دليل عملي" : "Guide"}</span><span>▣ ${dateText(post.published_at, ar)}</span></div><h3><a href="${url}">${nb(esc(post.title))}</a></h3><p>${nb(esc(post.meta_description || ""))}</p>
 <a class="link-gold arrow" href="${url}">${ar ? "اقرأ المقال" : "Read More"} </a></div></article>`;
 };
 function between(html, open, close, inner, where) {
