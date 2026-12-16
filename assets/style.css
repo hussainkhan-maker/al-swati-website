@@ -1460,6 +1460,7 @@ html[dir=rtl] :is(body.fc-page,body.tc-page) main .fc-ask{font-family:"Tajawal",
 /* ── 2 Dec 2026 ── project photos are shown whole; a project page shows its cover photo beside the title (laptop) or under
    it (phone) instead of behind a dark layer; the home page shows recent work on its first screen; social links in the footer */
 .nw{white-space:nowrap}
+.tags span.nw{border:0;padding:0;font-size:inherit;color:inherit} /* a term kept on one line inside a link chip is text, not a chip */
 .area-gallery{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
 .area-gallery img{aspect-ratio:3/4;object-fit:contain;background:#141414;cursor:zoom-in}
 .hero.case-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.74fr);align-items:center;min-height:0;padding:124px 0 64px;background:var(--bg2)}

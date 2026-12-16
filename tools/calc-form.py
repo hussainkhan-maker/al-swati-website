@@ -146,7 +146,7 @@ for lang, pages in PAGES.items():
         m = re.search(r'<form class="est[^"]*" id="estimate-form"[\s\S]*?</form>', s)
         assert m, page
         s = s[:m.start()] + html + s[m.end():]
-        s = re.sub(r'/assets/estimator\.js(\?v=[\w.]+)?', "/assets/estimator.js?v=10", s)
+        s = re.sub(r'/assets/estimator\.js(\?v=[\w.]+)?', "/assets/estimator.js?v=11", s)
         # the style sheet's version mark is kept up to date by tools/build-site.mjs (a mark of its content)
         open(f, "w", encoding="utf8").write(s); n += 1
 print("calculator form written into", n, "pages")

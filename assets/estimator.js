@@ -195,7 +195,7 @@
       var wv = out('wall'), key = ma + sz + fx;
       if (wv && key !== wallKey) { wallKey = key; wv.innerHTML = wall(ma, sz, fx, L.metre); }
       var parts = [label('type'), label('material')]; if (ma !== 'porcelain') parts.push(ltr(label('size'))); parts.push(label('fixing'), ltr(n0(a)) + ' ' + L.m2);
-      set('summary', parts.join(' · '));
+      var sm = out('summary'); if (sm) sm.innerHTML = parts.map(function (t) { return String(t).replace(/[&<>"]/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }).join(' · ').replace(/C-Channel|Up-Down/g, '<span class="nw">$&</span>'); // the fixing name never breaks at its hyphen
       range.style.setProperty('--p', (100 * toSlider(a) / 1000) + '%');
       f.querySelectorAll('.ec-quick button').forEach(function (b) { b.classList.toggle('on', +b.getAttribute('data-a') === a); });
       last = { r: r, a: a };

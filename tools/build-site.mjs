@@ -346,7 +346,7 @@ async function areaPhotos(post) { // the owner's photos, copied once onto the si
 }
 const placeName = (a, ar) => (ar ? a.district_ar || a.district : a.district);
 const STONE_AR = { "Riyadh Limestone": "حجر الرياض", Limestone: "الحجر الجيري", Granite: "الجرانيت", Marble: "الرخام", Porcelain: "البورسلان" };
-const tagLink = (href, text) => `<a href="${href}" style="border:1px solid rgba(201,167,74,.6);color:var(--gold);font-size:13px;padding:8px 14px">${esc(text)}</a>`;
+const tagLink = (href, text) => `<a href="${href}" style="border:1px solid rgba(201,167,74,.6);color:var(--gold);font-size:13px;padding:8px 14px"><bdi>${nb(esc(text))}</bdi></a>`;
 function areaLinks(areas, lang, except) { // "Areas we serve": every published district page in this language
   return areas.filter((x) => x.lang === lang && pathOf(x) !== except)
     .map((x) => tagLink(pathOf(x), lang === "ar" ? (x.area.kind === "road" ? `تركيب الحجر على ${placeName(x.area, true)}` : `تركيب الحجر في ${placeName(x.area, true)}`) : `Stone cladding ${x.area.kind === "road" ? "on" : "in"} ${x.area.district}`)).join("");
@@ -429,8 +429,8 @@ function areaMain(post, twin, photos, tplMain, areas, cases = []) {
     + tagLink(ar ? "/ar/marble-installation-riyadh/" : "/marble-installation-riyadh/", ar ? "تركيب الرخام في الرياض" : "Marble installation in Riyadh");
   return `<main>
 <section class="hero short"><img src="${esc(hero.src)}" alt="${esc(hero.alt)}"${wh(hero)} fetchpriority="high" decoding="async">
-<div class="wrap"><div class="inner"><div class="eyebrow">${esc(stone)} · ${esc(place)}${ar ? "، الرياض" : ", Riyadh"}</div><h1>${esc(a.h1 || post.title)}</h1><div class="rule"></div>${post.meta_description ? `<p>${esc(post.meta_description)}</p>` : ""}${btns}</div></div></section>${stats}
-<section class="bt"><div class="wrap"><article class="post area-text"${ar ? ' dir="rtl"' : ""}>${twinLink}<div class="body">${md(post.body)}</div></article></div></section>
+<div class="wrap"><div class="inner"><div class="eyebrow">${esc(stone)} · ${esc(place)}${ar ? "، الرياض" : ", Riyadh"}</div><h1>${nb(esc(a.h1 || post.title))}</h1><div class="rule"></div>${post.meta_description ? `<p>${esc(post.meta_description)}</p>` : ""}${btns}</div></div></section>${stats}
+<section class="bt"><div class="wrap"><article class="post area-text"${ar ? ' dir="rtl"' : ""}>${twinLink}<div class="body">${nb(md(post.body))}</div></article></div></section>
 ${gallery}
 <section class="bt"><div class="wrap"><div class="eyebrow">${ar ? "مناطق نخدمها" : "Areas We Serve"}</div><h2>${ar ? "تركيب الحجر في أحياء الرياض" : "Stone Cladding Across Riyadh"}</h2><div class="tags">${others}</div></div></section>
 </main>`;
@@ -466,7 +466,7 @@ function areaPage(tpl, post, twin, photos, areas, cases = []) { // a district pa
 const CASE_TPL = { en: "projects/index.html", ar: "ar/projects/index.html" };
 const CASE_IMG = "images/cases";
 const isCase = (x) => x?.area?.type === "case";
-const BUILD_NAME = { villa: ["Villa", "فيلا"], compound: ["Residential compound", "مجمع سكني"], commercial: ["Commercial building", "مبنى تجاري"], tower: ["Tower", "برج"], villas: ["Villas", "فلل"], government: ["Government building", "مبنى حكومي"] };
+const BUILD_NAME = { villa: ["Villa", "فيلا"], compound: ["Residential compound", "مجمع سكني"], commercial: ["Commercial building", "مبنى تجاري"], tower: ["Tower", "برج"], towers: ["Towers", "أبراج"], villas: ["Villas", "فلل"], government: ["Government building", "مبنى حكومي"] };
 const n0 = (v) => Number(v || 0).toLocaleString("en-US");
 const casePhoto = (x) => casePic(x).src;
 function casePic(x) { // the cover photo of a case study, with its size so the page keeps the space while it loads
@@ -629,8 +629,8 @@ function caseMain(post, twin, photos, areas, cases) {
   return `<main>
 <section class="hero short case-hero"><img src="${esc(hero.src)}" alt="${esc(hero.alt)}"${wh(hero)} fetchpriority="high" decoding="async">
 <div class="wrap"><div class="inner"><div class="eyebrow">${ar ? "دراسة حالة" : "Case Study"} · ${esc(place)}${ar ? "، الرياض" : ", Riyadh"}</div><h1${(a.h1 || post.title).length > 58 ? ' class="long"' : ""}>${nb(esc(a.h1 || post.title))}</h1><div class="rule"></div>${post.meta_description ? `<p>${esc(post.meta_description)}</p>` : ""}<div class="btns"><a class="btn btn-gold" href="${pre}/contact/"><span>${ar ? "اطلب مشروعًا مماثلًا" : "Start a Similar Project"}</span><span class="arrow"></span></a><a class="btn btn-line" href="${pre}/projects/"><span>${ar ? "جميع المشاريع" : "All Projects"}</span><span class="chev"></span></a></div></div></div></section>
-<section class="bt"><div class="wrap"><dl class="case-facts">${facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl></div></section>
-<section class="bt"><div class="wrap"><article class="post area-text"${ar ? ' dir="rtl"' : ""}>${twinLink}<div class="body">${md(post.body)}</div></article></div></section>
+<section class="bt"><div class="wrap"><dl class="case-facts">${facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${nb(esc(v))}</dd></div>`).join("")}</dl></div></section>
+<section class="bt"><div class="wrap"><article class="post area-text"${ar ? ' dir="rtl"' : ""}>${twinLink}<div class="body">${nb(md(post.body))}</div></article></div></section>
 ${gallery}
 <section class="bt"><div class="wrap"><div class="eyebrow">${ar ? "اقرأ أيضًا" : "More"}</div><h2>${ar ? "مشاريع وخدمات في الرياض" : "More Projects and Services in Riyadh"}</h2><div class="tags">${links}</div></div></section>
 </main>`;

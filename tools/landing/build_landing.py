@@ -134,7 +134,7 @@ def build(key, lang):
     main = '<main>\n' + P['main'](lang) + '\n</main>'
     tail = t[t.find('</main>') + len('</main>'):]
     if not T.get('sys3d'): tail = tail.replace('<script src="/assets/sys3d.js" defer></script>\n', '')
-    if T.get('calc') and 'estimator.js' not in tail: tail = tail.replace('<script src="/assets/main.js', '<script src="/assets/estimator.js?v=10" defer></script>\n<script src="/assets/main.js', 1)
+    if T.get('calc') and 'estimator.js' not in tail: tail = tail.replace('<script src="/assets/main.js', '<script src="/assets/estimator.js?v=11" defer></script>\n<script src="/assets/main.js', 1)
     if T.get('calc'): tail = re.sub(r'<aside class="calc-band".*?</aside>\n?', '', tail, flags=re.S); body = re.sub(r'<aside class="calc-band".*?</aside>\n?', '', body, flags=re.S)
     page = head + body + main + tail
     out = os.path.join(ROOT, P['path'].lstrip('/'), 'index.html'); os.makedirs(os.path.dirname(out), exist_ok=True)
