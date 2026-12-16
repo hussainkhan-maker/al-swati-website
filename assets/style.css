@@ -277,6 +277,7 @@ html[dir=rtl] .ti:nth-child(odd){text-align:left}
 .post .body table.wide{min-width:560px}/* 3+ columns scroll on phones; 2-column tables fit the screen */
 .post .body .tbl-swipe{display:none;margin:8px 0 -2px;color:var(--gold);font-size:13px;font-weight:600}
 @media (max-width:620px){.post .body .tbl-swipe{display:block}}
+@media (max-width:620px){.post .body table:not(.wide) th{white-space:normal}}/* 2-column tables: long headers wrap on phones */
 .post .body th,.post .body td{padding:12px 14px;text-align:start;vertical-align:top;border-bottom:1px solid var(--line);color:rgba(245,245,245,.82)}
 .post .body th{background:var(--bg3);color:var(--gold);font-weight:600;white-space:nowrap}
 .post .body tr:last-child td{border-bottom:0}
