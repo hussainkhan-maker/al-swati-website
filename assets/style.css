@@ -873,7 +873,7 @@ html[dir=rtl] .fc-det-t h3{font-family:"Tajawal",sans-serif;font-weight:700;font
 @media(max-width:1000px){.fc-gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.fc-gal{grid-template-columns:1fr}}
 
-.gal figcaption a{color:inherit;text-decoration:none}.gal figcaption a:hover{color:var(--gold)}
+.gal figcaption a{color:inherit;text-decoration:none;display:block;padding:13px 0;margin:-13px 0}.gal figcaption a:hover{color:var(--gold)}
 
 /* ───────── Cost calculator, second design (form.est.est2): choices you can see, a live wall, where the money goes ───────── */
 .est2{grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);border-color:rgba(201,167,74,.3);background:linear-gradient(180deg,#1e1e1e,#191919);counter-reset:ecstep}
