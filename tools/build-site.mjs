@@ -751,6 +751,8 @@ const LANDING = [
   ['<li><a href="/ar/marble-installation-riyadh/">تركيب الرخام</a></li>', '<li><a href="/ar/riyadh-stone-installation/">تركيب حجر الرياض</a></li><li><a href="/ar/porcelain-facades-riyadh/">واجهات البورسلان</a></li>'],
   ['<li><a href="/stone-cladding-cost-calculator/">Cost Calculator</a></li>', '<li><a href="/blog/mechanical-stone-installation-price-riyadh-guide/">Price per m²</a></li>'],
   ['<li><a href="/ar/stone-cladding-cost-calculator/">حاسبة التكلفة</a></li>', '<li><a href="/ar/blog/stone-installation-price-riyadh/">سعر متر تركيب الحجر</a></li>'],
+  // the Blog in the English footer's quick links (18 Dec 2026), as the Arabic footer already has المدونة after من نحن
+  ['<li><a href="/about/">About</a></li>', '<li><a href="/blog/">Blog</a></li>'],
 ];
 function withLanding(h) {
   h = h.split('<li><a href="/services/#stone-installation">Porcelain Facades</a></li>\n').join(""); // the old footer item: now its own page
