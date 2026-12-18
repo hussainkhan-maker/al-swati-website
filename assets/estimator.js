@@ -34,7 +34,7 @@
   var MIN = 50, MAX = 5000, WA = '966511826313';
   // the ERP gets the choices in English, whichever language the visitor used
   var EN = { villa: 'Luxury Villa Facade', tower: 'Commercial Tower', building: 'Building', white: 'Riyadh White Stone', limestone: 'Riyadh Limestone (Beige/Yellow)',
-    granite: 'Granite', travertine: 'Travertine Marble', riyadh: 'Riyadh White Stone', marble: 'Travertine Marble', porcelain: 'Large-Format Porcelain', updown: 'Up-Down brackets', rail: 'Vertical C-Channel Rail', kerf: 'Kerf Rail System', undercut: 'Undercut System' };
+    granite: 'Granite', travertine: 'Travertine Marble', riyadh: 'Riyadh White Stone', marble: 'Travertine Marble', porcelain: 'Large-Format Porcelain', updown: 'Up-Down brackets', rail: 'Vertical steel C-Channel', kerf: 'Kerf Rail System', undercut: 'Undercut System' };
   // the same public address and key as assets/main.js: estimates go into the ERP (Queries) like the quote form
   var ERP = 'https://keweaoogdnxietvyerhj.supabase.co/functions/v1/seo',
     KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imtld2Vhb29nZG54aWV0dnllcmhqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQwNTM5MjIsImV4cCI6MjEwOTYyOTkyMn0.KXMRTzdJVvtWSwaiRou6OQbU1AjJUtir_643diGPSBM';

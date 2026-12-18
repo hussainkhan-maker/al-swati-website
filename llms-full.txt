@@ -40,7 +40,7 @@ Every panel hangs on its own mechanical fixings; no panel is bedded on cement mo
 | --- | --- | --- |
 | Up-Down angle brackets | Metal angles engage kerfs cut in the top and bottom edges of each panel; the brackets bolt to the wall | Low and medium rise, regular coursing, solid backup wall, stone of 30 mm and more |
 | PEN (pin) fixing | A bracket carries a pin that enters holes drilled in the edges of two adjacent panels; the hardware is hidden in the joint | Hand-set stone of 30 mm and more on concrete or solid masonry |
-| Vertical C-Channel rails | Vertical channels set plumb and level on wall brackets; the stone brackets bolt to the channels | Hollow block or weak infill walls, large cavities and tall storeys |
+| Vertical steel C-Channels | Vertical channels set plumb and level on wall brackets; the stone brackets bolt to the channels | Hollow block or weak infill walls, large cavities and tall storeys |
 | Kerf rail system | The blade of a horizontal rail slides into a groove along the panel's top and bottom edges | Regular grids of equal panels and rail-based ventilated facades; stone of 30 mm and more |
 | Undercut anchors | An anchor locks by shape into an undercut hole drilled in the back of the panel (not through it); a hanger on it hooks onto a horizontal rail | Thin hard stone, porcelain, large panels and facades where single panels must be replaceable |
 
@@ -77,7 +77,7 @@ Indicative ranges in SAR per square metre for supply and installation on Up-Down
 | Large-format porcelain | 265-340 |
 | Sandstone | On request |
 
-- Other fixing systems cost more. For Riyadh white stone: about 350-410 with C-Channel rails, 485-545 with the kerf rail system and 530-590 with undercut anchors.
+- Other fixing systems cost more. For Riyadh white stone: about 350-410 with steel C-Channels, 485-545 with the kerf rail system and 530-590 with undercut anchors.
 - Commercial towers add about 20-25 SAR per m² for safety scaffolding.
 - Shop drawings are quoted separately when a project needs them.
 - What moves the price: stone grade and thickness, panel size, fixing system, building height and access, and quantity.
@@ -111,7 +111,7 @@ Natural stone is typically 30 mm, thicker on demand. Marble and granite are ofte
 The project engineer calculates the wind load for each project to the current Saudi Building Code SBC 301. AL-Swati installs to approved shop drawings supplied by the consultant or main contractor, or to shop drawings prepared by the project's facade engineer within its scope.
 
 ### Which fixing systems does AL-Swati install?
-Up-Down angle brackets, PEN pin fixing, vertical C-Channel rails, kerf rails and undercut anchors. Brackets are stainless or hot-dip galvanised steel according to the project specification. AL-Swati can install systems from Hilti, fischer and Rockany.
+Up-Down angle brackets, PEN pin fixing, vertical steel C-Channels, kerf rails and undercut anchors. Brackets are stainless or hot-dip galvanised steel according to the project specification. AL-Swati can install systems from Hilti, fischer and Rockany.
 
 ### Which manufacturers' systems does AL-Swati install?
 AL-Swati installs fixing systems from Hilti, fischer and Rockany, and local or imported accessories, as the project specification names. Product approvals belong to the manufacturer and are submitted with the material submittal. Undercut experience: Hilti undercut anchors on 30 mm natural stone and on 20 mm porcelain.

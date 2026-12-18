@@ -125,7 +125,7 @@ def price_main(lang):
                     ['نظام Kerf', rng((485,545),True), 'شفرة مجرى أفقي تدخل في شق على طول حافتي اللوح', 'الشبكات المنتظمة من ألواح متساوية والواجهات المهوّاة'],
                     ['مراسي Undercut', rng((530,590),True), 'مرساة مخفية في ظهر اللوح يُعلَّق مشبكها على مجرى', 'الحجر الصلب الرقيق والبورسلان والألواح الكبيرة']] if ar else
                    [['Up-Down brackets', '230–280', 'Angles on the wall locate in grooves in the top and bottom edges', 'Villas, low and mid-rise buildings, a solid wall behind'],
-                    ['C-Channel rails', '350–410', 'Vertical steel channels on wall brackets; the stone brackets bolt to them', 'Hollow or weak block walls, deep cavities, tall storeys'],
+                    ['Steel C-Channels', '350–410', 'Vertical steel channels on wall brackets; the stone brackets bolt to them', 'Hollow or weak block walls, deep cavities, tall storeys'],
                     ['Kerf rail', '485–545', 'The blade of a horizontal rail runs in a slot along both edges', 'Regular grids of equal panels, ventilated facades'],
                     ['Undercut anchors', '530–590', 'A hidden anchor in the back of the panel; its clip hangs on a rail', 'Thin hard stone, porcelain and large panels']]),
                   note=B.taglinks([(f'{pre}/technical-specs/', 'المواصفات الفنية لكل نظام ←' if ar else 'Technical specs of each system →'),
@@ -222,12 +222,12 @@ def stone_main(lang):
                         ('Honed or chiselled', 'Honed for main walls and fins, chiselled for bases and piers at street level, where it shows dust and small marks less.')]),
                       alt=True, after=B.taglinks([(f'{pre}/blog/riyadh-stone-facades/', 'دليل ألوان وأنواع حجر الرياض ←' if ar else 'Guide to Riyadh stone colours and types →')]))
     sysx = B.systems('أنظمة التثبيت' if ar else 'Fixing systems', 'كيف نثبّت حجر الرياض' if ar else 'How we fix Riyadh stone',
-                     'للفلل غالباً زوايا Up-Down أو دبابيس PEN على الجدار مباشرة، وللأبراج والجدران الضعيفة مجاري C-Channel.' if ar else 'Villas mostly take Up-Down brackets or PEN pins straight on the wall; towers and weak walls take C-Channel rails.',
+                     'للفلل غالباً زوايا Up-Down أو دبابيس PEN على الجدار مباشرة، وللأبراج والجدران الضعيفة مجاري C-Channel.' if ar else 'Villas mostly take Up-Down brackets or PEN pins straight on the wall; towers and weak walls take steel C-Channels.',
                      ['updown', 'pen', 'cchannel'], lang, alt=False,
                      links=B.taglinks([(f'{pre}/technical-specs/', 'المواصفات الفنية ←' if ar else 'Technical specs →'), (f'{pre}/for-consultants/fixing-systems/', 'مقارنة أنظمة التثبيت ←' if ar else 'Fixing systems compared →')]))
     cmp = B.table('المقارنة' if ar else 'Comparison', 'زوايا Up-Down أم دبابيس PEN أم C-Channel لحجر الرياض؟' if ar else 'Up-Down, PEN or C-Channel for Riyadh stone?',
                   'أسعار حجر الرياض توريداً وتركيباً لواجهة فيلا، ريال للمتر المربع بدون الضريبة.' if ar else 'Riyadh stone supplied and installed on a villa facade, SAR per m² without VAT.',
-                  (['', 'زوايا Up-Down', 'دبابيس PEN', 'مجاري C-Channel'] if ar else ['', 'Up-Down brackets', 'PEN pins', 'C-Channel rails']),
+                  (['', 'زوايا Up-Down', 'دبابيس PEN', 'مجاري C-Channel'] if ar else ['', 'Up-Down brackets', 'PEN pins', 'Steel C-Channels']),
                   ([['كيف يُحمل اللوح', 'زوايا تدخل في مجرى بحافتي اللوح العلوية والسفلية', 'دبابيس في ثقوب بحواف اللوح', 'زوايا الحجر مربوطة على مجارٍ حديد رأسية'],
                     ['ما يظهر من الخارج', 'لا شيء بعد التركيب', 'لا شيء: الدبابيس خلف وجه الحجر', 'لا شيء بعد التركيب'],
                     ['الجدار المناسب', 'جدار خرسانة أو بلك مصمت', 'خرسانة أو بلك مصمت، وحجر 30 مم فأكثر', 'جدار بلك مفرغ أو ضعيف، أو فراغ كبير خلف الحجر'],
@@ -263,14 +263,14 @@ STONE_EN['main'] = stone_main; STONE_AR['main'] = stone_main
 PORC_EN = dict(
     path='/porcelain-facades-riyadh/',
     title='Porcelain Facade Cladding in Riyadh | AL-Swati',
-    desc='Porcelain facade cladding in Riyadh: panels on Up-Down brackets, C-Channel rails or undercut anchors, with a ventilated gap. From SAR 265–340 per m².',
+    desc='Porcelain facade cladding in Riyadh: panels on Up-Down brackets, steel C-Channels or undercut anchors, with a ventilated gap. From SAR 265–340 per m².',
     crumb='Porcelain Facade Cladding in Riyadh', crumbs=[('Services', 'https://al-swaticontracting.com/services/')],
     service='Porcelain facade cladding in Riyadh', service_type='Porcelain facade cladding with mechanical fixing', hero_alt=IMG['vil02'][3],
     faq=[
         ('Is porcelain suitable for Riyadh\'s heat?',
          'Yes, when the product is made for exterior facades. Porcelain is a dense ceramic fired at high temperature: it resists fading in strong sun and absorbs very little water. On a mechanical fixing with a ventilated gap and movement joints, the panels can move with the daily heat without cracking.'),
         ('How is porcelain fixed to an exterior wall?',
-         'Mechanically, never by adhesive alone. We fix it on Up-Down brackets that locate in grooves in the panel edges, on C-Channel rails (vertical steel channels on wall brackets) or with undercut anchors set into the back of each panel, with a ventilated gap behind it. The project engineer chooses the system for the panel size and the wall.'),
+         'Mechanically, never by adhesive alone. We fix it on Up-Down brackets that locate in grooves in the panel edges, on steel C-Channels (vertical steel channels on wall brackets) or with undercut anchors set into the back of each panel, with a ventilated gap behind it. The project engineer chooses the system for the panel size and the wall.'),
         ('Up-Down, C-Channel or undercut anchors for porcelain?',
          'Up-Down brackets are the most economical where the wall is solid: SAR 265–340 per m² supplied and installed; our porcelain project in Al Sahafa uses them. C-Channel suits weak walls, deep cavities and towers: SAR 385–470. Undercut anchors hide every fixing and suit thin hard panels and large formats: SAR 570–650. All prices are for a villa facade, without VAT.'),
         ('How much is porcelain cladding per m² with installation?',
@@ -307,7 +307,7 @@ def porc_main(lang):
     hero = B.hero('بورسلان · تركيب ميكانيكي · الرياض' if ar else 'Porcelain · Mechanical Fixing · Riyadh',
                   'تركيب واجهات بورسلان بالرياض' if ar else 'Porcelain Facade Cladding in Riyadh',
                   (f'نركّب واجهات البورسلان كبير المقاس في الرياض بالتثبيت الميكانيكي على زوايا Up-Down أو مجاري C-Channel أو بمراسي Undercut، مع فراغ هوائي خلف الألواح وفواصل تسمح بتمددها في حرارة الصيف. ويبدأ سعر المتر من {rng((265,340),True)} ريالاً على Up-Down توريداً وتركيباً بدون الضريبة.' if ar else
-                   'We install large-format porcelain facades in Riyadh with mechanical fixing on Up-Down brackets, C-Channel rails or undercut anchors, with a ventilated gap behind the panels and joints that let them move in the summer heat. It costs from SAR 265–340 per m² on Up-Down, supplied and installed, without VAT.'),
+                   'We install large-format porcelain facades in Riyadh with mechanical fixing on Up-Down brackets, steel C-Channels or undercut anchors, with a ventilated gap behind the panels and joints that let them move in the summer heat. It costs from SAR 265–340 per m² on Up-Down, supplied and installed, without VAT.'),
                   img, alt, w, h,
                   [B.wa_btn(lang, 'اطلب عرض سعر على واتساب' if ar else 'Get a quote on WhatsApp'), B.call_btn(lang)])
     intro = B.split('بورسلان للواجهات' if ar else 'Porcelain for facades',
@@ -342,7 +342,7 @@ def porc_main(lang):
                     ['Undercut', rng((570,650),True), rng((530,590),True)]] if ar else
                    [['Look', 'Even in colour and size, in stone, travertine or wood looks', 'Natural: each panel differs slightly in shade and texture'],
                     ['Panel size', 'Large format as standard', '30 × 60 cm base, larger on request'],
-                    ['Usual fixing', 'Up-Down brackets, C-Channel rails or undercut anchors', 'Up-Down brackets or PEN pins; C-Channel on towers'],
+                    ['Usual fixing', 'Up-Down brackets, steel C-Channels or undercut anchors', 'Up-Down brackets or PEN pins; C-Channel on towers'],
                     ['Care', 'Water and a mild detergent, no regular sealing or polishing', 'Water, a mild cleaner and a soft brush; benefits from a breathable sealer'],
                     ['Up-Down', '265–340', '230–280'], ['C-Channel', '385–470', '350–410'], ['Undercut', '570–650', '530–590']]),
                   note=B.taglinks([(PRICE_AR['path'] if ar else PRICE_EN['path'], 'جدول الأسعار الكامل ←' if ar else 'Full price list →'), (f'{pre}/riyadh-stone-installation/', 'تركيب حجر الرياض ←' if ar else 'Riyadh stone facades →'),
