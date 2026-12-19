@@ -349,6 +349,7 @@ const STONE_AR = { "Riyadh Limestone": "حجر الرياض", Limestone: "الح
 const tagLink = (href, text) => `<a href="${href}" style="border:1px solid rgba(201,167,74,.6);color:var(--gold);font-size:13px;padding:8px 14px"><bdi>${nb(esc(text))}</bdi></a>`;
 function areaLinks(areas, lang, except) { // "Areas we serve": every published district page in this language
   return areas.filter((x) => x.lang === lang && pathOf(x) !== except)
+    .sort((a, b) => String(a.area.district || "").localeCompare(String(b.area.district || "")) || pathOf(a).localeCompare(pathOf(b))) // fixed order (ranking doctor 19 Dec 2026): a re-published district page must not reorder these links and re-date the money pages in the sitemap
     .map((x) => tagLink(pathOf(x), lang === "ar" ? (x.area.kind === "road" ? `تركيب الحجر على ${placeName(x.area, true)}` : `تركيب الحجر في ${placeName(x.area, true)}`) : `Stone cladding ${x.area.kind === "road" ? "on" : "in"} ${x.area.district}`)).join("");
 }
 function areasBlock(areas, lang) { // the section on the "Stone cladding in Riyadh" page that links to every district page
