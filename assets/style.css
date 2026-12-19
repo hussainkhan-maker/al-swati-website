@@ -243,8 +243,10 @@ html[dir=rtl] .ti:nth-child(odd){text-align:left}
 .share .sb a:hover,.share .sb button:hover{border-color:var(--gold);color:var(--gold)}
 
 /* blog */
-.bloghero{background:#f5f5f5;color:#1a1a1a;padding:150px 0 70px}
-.bloghero .lead{color:#444}
+.bloghero{background:var(--bg);color:var(--text);padding:150px 0 70px;border-bottom:1px solid var(--line)}
+.bloghero p,.bloghero .lead{color:rgba(245,245,245,.82);font-size:19px;max-width:640px}
+.bloghero h1{margin-bottom:18px}
+.bloghero p a{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
 .bgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 .bcard{background:var(--bg2);border:1px solid var(--line);display:flex;flex-direction:column}
 .bcard{min-width:0}
