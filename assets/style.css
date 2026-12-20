@@ -1546,3 +1546,5 @@ html[dir=rtl] .ec-steps button{font:500 12px/1.25 "Tajawal",sans-serif}
 
 .fbot .fsep{font-style:normal}
 @media (max-width:640px){.fbot .fsep{display:none}}
+/* about hero: the lattice photo is busy, so phones get a darker overlay under the label and lead text (Inspector 19 Dec 2026) */
+@media (max-width:700px){.hero.dim:before,html[dir=rtl] .hero.dim:before{background:linear-gradient(180deg,rgba(0,0,0,.84),rgba(0,0,0,.74))}}
