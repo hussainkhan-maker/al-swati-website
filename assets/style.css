@@ -32,6 +32,7 @@ section{padding:100px 0}
 .btn-gold:hover{background:var(--gold-d)}
 .btn-line{border-color:rgba(245,245,245,.5);color:var(--text)}
 .btn-line:hover{border-color:var(--gold);color:var(--gold)}
+button.btn-line{background-color:transparent}
 .btns{display:flex;flex-wrap:wrap;gap:16px;margin-top:36px}
 .arrow:after{content:"→"}
 html[dir=rtl] .arrow:after{content:"←"}
