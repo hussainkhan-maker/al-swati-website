@@ -1536,6 +1536,7 @@ html[dir=rtl] .ec-steps button{font:500 12px/1.25 "Tajawal",sans-serif}
   .tags a{display:inline-flex;align-items:center;min-height:40px}
   .share .sb a,.share .sb button{padding:11px 16px}
   .link-gold,.est-crumbs a{padding-block:10px;margin-block:-10px}
+  .h-work .h-work-t{padding-block:10px;margin-block:-10px 2px}
   .bcard .link-gold{margin-top:10px}
   .fc-card .link-gold{margin-top:8px}
   .cta-split .contact-lines a{min-height:40px;margin-bottom:0}

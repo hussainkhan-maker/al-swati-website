@@ -25,7 +25,7 @@ def normal(height, strength):
 def save(name, img, q=84):
     f = f"assets/3d/{name}.webp"; cv2.imwrite(f, img, [cv2.IMWRITE_WEBP_QUALITY, q]); print(name, img.shape[:2], os.path.getsize(f) // 1024, "KB")
 
-st = seamless("images/stones/stone-limestone-beige.jpg", 1024, gain=1.12, sat=0.9)
+st = seamless("tools/originals/stones/stone-limestone-beige.jpg", 1024, gain=1.12, sat=0.9)   # the 1000 px original; the site copy in images/stones is a 640 px swatch
 save("stone", st, 80); save("stone_n", cv2.resize(normal(cv2.cvtColor(st, cv2.COLOR_BGR2GRAY), 0.007), (512, 512), interpolation=cv2.INTER_AREA), 82)
 save("marble", seamless("images/stones/stone-marble.jpg", 1024, gain=1.05), 80)
 
