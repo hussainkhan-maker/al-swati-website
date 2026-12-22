@@ -10,7 +10,7 @@ D = dict(gap=40, stone=30, kerfW=4, kerfD=15, th=3, leg=55, tongue=12, joint=8, 
 INK, STEEL = "#1a1a1a", "#3b424a"
 
 T = {
- "en": dict(nfc="TYPICAL DETAIL · FOR REFERENCE ONLY · NOT FOR CONSTRUCTION", nts="Vertical section · not to scale · sizes per the project engineer", typ="30 TYP.", cav="CAVITY", jt="JOINT",
+ "en": dict(nfc="TYPICAL DETAIL · FOR REFERENCE ONLY · NOT FOR CONSTRUCTION", co="AL-SWATI CONTRACTING", nts="Vertical section · not to scale · sizes per the project engineer", typ="30 TYP.", cav="CAVITY", jt="JOINT",
    wall="Structural wall (reinforced concrete)", beam="Slab edge or beam (reinforced concrete)", anchor="Wall anchor, type and size per the engineer's calculation", stone="Stone panel, typically 30 mm", panel="Stone or porcelain panel", cavity="Ventilated cavity, no mortar", joint="Joint per the shop drawings",
    updown=("UP-DOWN ANGLE FIXING", ["Up-Down angle, stainless or hot-dip galvanised steel per the specification; slotted hole for adjustment", "Up-tongue in the kerf of the upper panel; the panel bears on the blade", "Down-tongue in the kerf of the lower panel, clear under the blade"]),
    pen=("PEN (PIN) FIXING", ["Bracket, stainless or hot-dip galvanised steel per the specification", "Pin through the blade: half in the panel above, half in the panel below", "Hole drilled in the panel edge; hardware hidden in the joint"]),
@@ -22,7 +22,7 @@ T = {
    kerfelev=("KERF RAIL: ELEVATION", "Elevation · schematic", ["Stone panel", "Continuous rail in the horizontal joint (hidden)", "Kerf sawn along the whole top and bottom edge of the panel", "Rail fixing to the wall or to vertical profiles", "Vertical joint"]),
    corners=("EXTERNAL CORNERS: FOUR WAYS", "Plan (horizontal section) · schematic", ["Structure at the corner", "Cavity", "Stone panel", "Fixings on each side of the corner: each leg is carried on its own"], ["A · BUTT JOINT", "B · MITRE", "C · QUIRK MITRE", "D · SOLID CORNER PIECE"]),
    undercut=("UNDERCUT ANCHOR ON RAIL", ["Horizontal aluminium rail, screwed to the vertical profiles", "Undercut anchor locked by shape in a hole in the BACK of the panel; the face stays whole", "Hanger (aluminium clip) on the anchor: its hook sits in the rail's channel; each panel hangs on its own", "Vertical profile on wall brackets, fixed to the structure", "Adjusting screw on the hanger: it bears on the rail and sets the panel's level"])),
- "ar": dict(nfc="تفصيلة نموذجية · للاسترشاد فقط · ليست للتنفيذ", nts="قطاع رأسي · بدون مقياس رسم · المقاسات حسب مهندس المشروع", typ="30 غالباً", cav="فراغ", jt="فاصل",
+ "ar": dict(nfc="تفصيلة نموذجية · للاسترشاد فقط · ليست للتنفيذ", co="شركة السواتي للمقاولات", nts="قطاع رأسي · بدون مقياس رسم · المقاسات حسب مهندس المشروع", typ="30 غالباً", cav="فراغ", jt="فاصل",
    wall="جدار إنشائي (خرسانة مسلحة)", beam="حافة البلاطة أو الكمرة (خرسانة مسلحة)", anchor="انكر في الجدار، نوعه ومقاسه حسب حساب المهندس", stone="لوح حجر، 30 مم غالباً", panel="لوح حجر أو بورسلان", cavity="فراغ مهوّى، بدون مونة", joint="فاصل حسب المخططات التنفيذية",
    updown=("التثبيت بزوايا Up-Down", ["زاوية Up-Down من الستانلس ستيل أو الحديد المجلفن على الساخن حسب المواصفة، بثقب طولي للضبط", "اللسان العلوي في شق اللوح العلوي، واللوح يرتكز على الزاوية", "اللسان السفلي في شق اللوح السفلي، مع خلوص تحت الزاوية"]),
    pen=("التثبيت بالدبابيس PEN", ["زاوية حاملة من الستانلس ستيل أو الحديد المجلفن على الساخن حسب المواصفة", "دبوس يمر في الزاوية: نصفه في اللوح العلوي ونصفه في اللوح السفلي", "ثقب في حافة اللوح، والمكونات مخفية في الفاصل"]),
@@ -99,7 +99,7 @@ class Draw:
                 f'<g transform="translate({f(ox)} {f(oy)}) scale({u})"><g clip-path="url(#cp)">{"".join(self.clipped)}</g>{"".join(self.g)}</g><rect x="7" y="7" width="{w - 14}" height="62" fill="#fff"/>'
                 f'<text x="{w / 2}" y="38" font-size="19" font-weight="700" text-anchor="middle" class="{"ar" if self.ar else "en"}">{title}</text>'
                 f'<text x="{w / 2}" y="58" font-size="11.5" text-anchor="middle" class="{"ar" if self.ar else "en"}">{sub or t["nts"]}</text>{leg}'
-                f'<path d="M6 {f(h - 32)} H{w - 6}" stroke="{INK}" stroke-width="1"/><text x="{w / 2}" y="{f(h - 14)}" font-size="11" font-weight="700" text-anchor="middle" class="{"ar" if self.ar else "en"}">{t["nfc"]} · AL-SWATI CONTRACTING</text></svg>')
+                f'<path d="M6 {f(h - 32)} H{w - 6}" stroke="{INK}" stroke-width="1"/><text x="{w / 2}" y="{f(h - 14)}" font-size="11" font-weight="700" text-anchor="middle" class="{"ar" if self.ar else "en"}">{t["nfc"]} · {t["co"]}</text></svg>')
         for k in ("h-stone", "h-conc", "h-block", "cp", "cc0", "cc1", "cc2", "cc3"): out = out.replace(f'id="{k}"', f'id="{k}-{uid}"').replace(f'url(#{k})', f'url(#{k}-{uid})')
         return out
 

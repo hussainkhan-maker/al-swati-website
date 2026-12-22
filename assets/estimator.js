@@ -56,7 +56,7 @@
   // shop drawings, calculation, approval and one site visit a week: 5% of the estimate, never under 6,000 SAR (owner's decision, 27 Nov 2026)
   var ENG = { share: 0.05, min: 6000 };
   // steel frame behind the stone, the owner's own selling rates per m² (27 Nov 2026): supply and installation in 2 mm sections, or
-  // installation only when the client supplies the steel. Branded anchors (Hilti, Fischer) are quoted with the project.
+  // installation only when the client supplies the steel. Branded anchors (Hilti, fischer) are quoted with the project.
   var FRAME = { none: 0, supply: 250, install: 125 };
   EN.none = 'None'; EN.supply = 'Steel frame: supply and installation'; EN.install = 'Steel frame: installation only';
   var IMG = { white: 'stone-limestone-white', limestone: 'stone-limestone-beige', granite: 'stone-granite', travertine: 'stone-travertine', porcelain: 'stone-porcelain', riyadh: 'stone-limestone-white', marble: 'stone-travertine' };

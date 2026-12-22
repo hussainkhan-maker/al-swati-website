@@ -225,7 +225,7 @@ def pages(h):
                  ["Undercut anchors", "Four hangers on the back of a panel on our current work (panels of 410 × 700 mm). The number per panel comes from the anchor's assessment and the engineer."],
                  ["Joints", "Open joints of 3 mm or 5 mm, kept uniform with cross-shaped spacers at the panel corners."],
                  ["Pin holes and kerfs", "Filled at the fixing with a two-part stone adhesive (resin and hardener). The product is submitted for approval with the materials."],
-                 ["Anchors", "Into concrete or solid masonry. In hollow block only as the engineer and the anchor maker's instructions allow. Anchors are Hilti, Fischer or an approved equal that meets the project's requirements; holes are cleaned as the maker instructs."],
+                 ["Anchors", "Into concrete or solid masonry. In hollow block only as the engineer and the anchor maker's instructions allow. Anchors are Hilti, fischer or an approved equal that meets the project's requirements; holes are cleaned as the maker instructs."],
                  ["First course", "Set on a starter angle at the base, levelled before any stone goes up."],
                  ["Reveals, sills and copings", "Held by the same mechanical means: brackets from the channel, or a kerf in the piece."],
                  ["Movement joints", "Where the engineer shows them on the drawings."],
