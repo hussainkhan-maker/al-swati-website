@@ -150,6 +150,8 @@ def pages(h):
         title="Stone Cladding Fixing Details: Typical Sections | AL-Swati",
         desc="Typical details of mechanically fixed stone cladding: Up-Down, PEN, C-Channel, kerf rail and undercut sections, corners, load path and steel substructure.",
         crumb="Typical details", eyebrow="Reference drawings", h1="Typical Fixing Details",
+        cta=("Need the method statement or the spec sheet for your project?", "Send us your drawings or facade sizes on WhatsApp or by email. We will reply as soon as possible.",
+             "Hello, I am writing from the Typical Fixing Details page of your website. I need the method statement or the spec sheet for my project.", "Method statement or spec sheet for my project (Typical Fixing Details page)"),
         lead="Reference drawings of the fixing systems we install: where the anchor sits in the structure, how the bracket carries the panel, and how the load reaches the slabs, beams and columns. They are typical details for discussion at design stage, not for construction.",
         sections=[
             ("Load path", "Where the Load Goes",

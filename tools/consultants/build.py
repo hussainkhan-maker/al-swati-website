@@ -199,6 +199,16 @@ def page(lang, slug, pg, titles):
     nav += f'<div class="fc-prose"><h3>{t["reach_h"]}</h3><p>{t["reach_p"]}</p></div><div class="fc-reach"><a class="btn btn-gold" href="tel:+966511826313"><span>✆ <bdi dir="ltr">+966 51 182 6313</bdi></span></a><a class="btn btn-line" href="https://wa.me/966511826313" target="_blank" rel="noopener"><span>{t["wa"]}</span></a><a class="btn btn-line" href="mailto:info@al-swaticontracting.com"><span>info@al-swaticontracting.com</span></a>'
     if slug != "send-drawings": nav += f'<a class="btn btn-line" href="{t["pre"]}/{BASE}/send-drawings/"><span>{t["form"]}</span><span class="arrow"></span></a>'
     nav += "</div></div></section>"
+    # a contact block for a page that is read a lot but brings no contact: once near the top, once after the last section (pg["cta"] = heading, line, WhatsApp text, email subject)
+    cta_top = cta_end = ""
+    if pg.get("cta"):
+        from urllib.parse import quote
+        ch, cp, cw, cs = pg["cta"]
+        cbtn = f'<div class="fc-reach"><a class="btn btn-gold" href="https://wa.me/966511826313?text={quote(cw)}" target="_blank" rel="noopener"><span>{t["wa"]} <bdi dir="ltr">+966 51 182 6313</bdi></span></a><a class="btn btn-line" href="mailto:info@al-swaticontracting.com?subject={quote(cs)}"><span>info@al-swaticontracting.com</span></a></div>'
+        cta_top = f'<div class="fc-cta"><p class="fc-cta-h">{ch}</p><p>{cp}</p>{cbtn}</div>'
+        cta_end = f'<section class="fc-sec bt{" alt" if n % 2 == 0 else ""}"><div class="wrap"><div class="fc-cta"><h2>{ch}</h2><p>{cp}</p>{cbtn}</div></div></section>'
+        n += 1
+        nav = nav.replace('<section class="fc-sec bt alt">', '<section class="fc-sec bt">', 1) if n % 2 else nav.replace('<section class="fc-sec bt">', '<section class="fc-sec bt alt">', 1)
     crumbs = f'<nav class="est-crumbs" aria-label="{t["aria"]}"><a href="{t["homeurl"]}">{t["home"]}</a><span aria-hidden="true">/</span>'
     bl = [{"@type": "ListItem", "position": 1, "name": t["home"], "item": SITE + t["homeurl"]}, {"@type": "ListItem", "position": 2, "name": t["crumb"], "item": SITE + f"{t['pre']}/{BASE}/"}]
     if slug:
@@ -258,13 +268,14 @@ def page(lang, slug, pg, titles):
 {crumbs}
 <div class="eyebrow">{pg["eyebrow"]}</div><h1>{pg["h1"]}</h1><div class="rule"></div><p class="lead">{lead}</p>
 {ways}
-{pg.get("btns", "") if slug else ""}
+{pg.get("btns", "") if slug else ""}{cta_top}
 <dl class="fc-tb"><div><dt>{quick.TB[lang]["status"][0]}</dt><dd>{quick.TB[lang]["status"][1]}</dd></div><div><dt>{quick.TB[lang]["design"][0]}</dt><dd>{quick.TB[lang]["design"][1]}</dd></div><div><dt>{quick.TB[lang]["upd"]}</dt><dd>{t["date"]}</dd></div><div><dt>{quick.TB[lang]["sheet"]}</dt><dd dir="ltr">{ORDER.index(slug) + 1:02d} / {len(ORDER):02d}</dd></div></dl>
 {quickbox}
 </div></section>
 {jumpbar}
 {"".join(secs)}
 {src}
+{cta_end}
 {nav}
 </main>
 {footer}

@@ -1550,3 +1550,10 @@ html[dir=rtl] .ec-steps button{font:500 12px/1.25 "Tajawal",sans-serif}
 @media (max-width:640px){.fbot .fsep{display:none}}
 /* about hero: the lattice photo is busy, so phones get a darker overlay under the label and lead text (Inspector 19 Dec 2026) */
 @media (max-width:700px){.hero.dim:before,html[dir=rtl] .hero.dim:before{background:linear-gradient(180deg,rgba(0,0,0,.84),rgba(0,0,0,.74))}}
+/* contact block on a technical page (top of the page and after the last section) */
+.fc-cta{margin-top:30px;border:1px solid rgba(201,167,74,.45);border-inline-start:3px solid var(--gold);background:var(--bg2);padding:22px 24px 24px}
+.fc-sec .fc-cta{margin-top:0;max-width:860px}
+.fc-cta h2,.fc-cta .fc-cta-h{margin:0 0 8px;font-size:22px;line-height:1.3;font-weight:600;color:var(--text)}
+.fc-cta p{margin:0;font-size:15.5px;line-height:1.65;color:var(--muted)}
+.fc-cta .fc-reach{margin-top:18px}
+@media (max-width:640px){.fc-cta{padding:18px 16px 20px}.fc-cta h2,.fc-cta .fc-cta-h{font-size:19px}}
